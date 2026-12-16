@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4efe5">
+  <meta name="description" content="PAROLA 意大利语语法互动学堂：依据《Grammatica Pratica della Lingua Italiana》34 个单元打造，中意双语讲解、互动练习、41 段原书配套听力，边听边学。">
+  <title>PAROLA · 意大利语语法互动学堂</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <!-- SVG icon sprite -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4.5h6a4 4 0 0 1 4 4V21a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V21a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-headphones" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2z"/><path d="M21 14h-3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2z"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/><path d="M9 18h6"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-2.7 7-7 0-3-1.5-5.5-4-7.5.3 2-.8 3.3-2 4 .3-4-1.5-7.5-4.5-9.5.3 3.5-.5 5.5-2 7.5C5.2 11.4 5 13 5 15c0 4.3 3 7 7 7z"/><path d="M12 22c-2 0-3.5-1.5-3.5-3.5 0-1.6 1-2.8 2.5-4 .3 1.5 1.3 2.3 2.3 2.8.8.5 1.2 1.2 1.2 2 0 1.5-1.1 2.7-2.5 2.7z"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16"/><path d="m14 6 6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="m10 6-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.2"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.2"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16.5 8.5a5 5 0 0 1 0 7"/><path d="M19 6a8.5 8.5 0 0 1 0 12"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16 9.5"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.3"/><path d="M3 4v5h5"/></symbol>
+    <symbol id="i-bulb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="m19 15 .8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/><path d="m5 15 .6 1.4L7 17l-1.4.6L5 19l-.6-1.4L3 17l1.4-.6z"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 7.5h.01"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4"/><path d="M17 6h3a3 3 0 0 1-3 4"/><path d="M12 15v5"/><path d="M8 20h8"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="m6 7 1 13h10l1-13"/><path d="M10 11v5M14 11v5"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4"/><path d="M5 5c4-2 8 2 14 0v9c-6 2-10-2-14 0"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="主导航">
+      <a class="brand" href="#/" aria-label="PAROLA 首页">
+        <span class="brand-mark">P</span>
+        <span class="brand-text">
+          <span class="brand-name">PAROLA</span>
+          <span class="brand-sub">意语语法学堂</span>
+        </span>
+      </a>
+      <div class="side-scroll">
+        <div class="side-label">学习</div>
+        <nav class="side-nav" id="sideNav">
+          <a class="side-link" href="#/" data-nav="home"><svg class="ic"><use href="#i-home"/></svg><span>学习首页</span></a>
+          <a class="side-link" href="#/course" data-nav="course"><svg class="ic"><use href="#i-book"/></svg><span>课程地图</span><span class="count">34</span></a>
+          <a class="side-link" href="#/listening" data-nav="listening"><svg class="ic"><use href="#i-headphones"/></svg><span>听力精练</span><span class="count">41</span></a>
+          <a class="side-link" href="#/tests" data-nav="tests"><svg class="ic"><use href="#i-clipboard"/></svg><span>自测中心</span><span class="count">7</span></a>
+        </nav>
+        <div class="side-label">我的</div>
+        <nav class="side-nav" id="sideNav2">
+          <a class="side-link" href="#/progress" data-nav="progress"><svg class="ic"><use href="#i-chart"/></svg><span>学习记录</span></a>
+          <a class="side-link" href="#/review" data-nav="review"><svg class="ic"><use href="#i-pencil"/></svg><span>错题本</span><span class="count" id="wrongCount">0</span></a>
+        </nav>
+      </div>
+      <div class="side-plan" id="sidePlan">
+        <div class="side-plan-top"><span>Il tuo percorso</span><span>✦</span></div>
+        <div class="side-plan-num" id="sidePlanNum">0<small>/ 34 单元</small></div>
+        <div class="side-plan-bar"><i id="sidePlanBar" style="width:0%"></i></div>
+        <div class="side-plan-note" id="sidePlanNote">从第一单元开始，把语法变成开口的底气。</div>
+      </div>
+      <div class="side-foot">
+        依据 <i>Nuova Grammatica pratica della lingua italiana</i> 34 个单元编排 · A1–B2
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <button class="menu-btn" id="menuBtn" aria-label="打开导航菜单" aria-expanded="false"><svg class="ic"><use href="#i-menu"/></svg></button>
+        <div class="topbar-crumb" id="crumb"></div>
+        <div class="topbar-actions">
+          <button class="search-trigger" id="searchTrigger" aria-label="搜索课程、知识点或听力">
+            <svg class="ic" style="width:17px;height:17px"><use href="#i-search"/></svg>
+            <span>搜索单元、知识点、听力…</span>
+            <kbd>Ctrl K</kbd>
+          </button>
+          <div class="streak-pill" id="streakPill" title="连续学习天数">
+            <svg class="ic"><use href="#i-flame"/></svg><span id="streakText">1 天</span>
+          </div>
+        </div>
+      </header>
+      <main class="main" id="main" tabindex="-1">
+        <div id="view" class="view"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Persistent audio player -->
+  <div class="player" id="player" role="region" aria-label="听力播放器">
+    <div class="player-cover" id="playerCover" title="打开听力原文"><small>TRACK</small><b id="playerNum">01</b></div>
+    <button class="player-play" id="playerPlay" aria-label="播放或暂停"><svg class="ic"><use href="#i-play"/></svg></button>
+    <div class="player-info" id="playerInfo"><b id="playerTitle">—</b><span id="playerSub">—</span></div>
+    <div class="player-mid">
+      <span class="player-time" id="playerCur">0:00</span>
+      <div class="player-seek" id="playerSeek">
+        <div class="rail"><i id="playerRail"></i></div>
+        <input type="range" id="playerRange" min="0" max="1000" value="0" aria-label="播放进度">
+      </div>
+      <span class="player-time" id="playerDur">0:00</span>
+    </div>
+    <button class="player-speed" id="playerSpeed" title="切换播放速度">1.0×</button>
+    <button class="player-close" id="playerClose" aria-label="关闭播放器"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+
+  <!-- Mobile bottom nav -->
+  <nav class="mobile-nav" aria-label="底部导航">
+    <a class="mnav-link" href="#/" data-mnav="home"><svg class="ic"><use href="#i-home"/></svg><span>首页</span></a>
+    <a class="mnav-link" href="#/course" data-mnav="course"><svg class="ic"><use href="#i-book"/></svg><span>课程</span></a>
+    <a class="mnav-link" href="#/listening" data-mnav="listening"><svg class="ic"><use href="#i-headphones"/></svg><span>听力</span></a>
+    <a class="mnav-link" href="#/tests" data-mnav="tests"><svg class="ic"><use href="#i-clipboard"/></svg><span>自测</span></a>
+  </nav>
+
+  <!-- Search overlay -->
+  <div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="search-modal">
+      <div class="search-top">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="搜索：冠词、congiuntivo、听力、第 12 单元…" autocomplete="off" spellcheck="false">
+        <span class="search-esc">ESC</span>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+      <div class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/audio-data.js"></script>
+  <script src="assets/js/units-a1.js"></script>
+  <script src="assets/js/units-a2.js"></script>
+  <script src="assets/js/units-b1.js"></script>
+  <script src="assets/js/units-b2.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

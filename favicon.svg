@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#11654c"/>
+  <text x="32" y="44" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" font-weight="700" fill="#ffffff">P</text>
+  <rect x="0" y="55" width="21.3" height="9" fill="#1c8a64"/>
+  <rect x="21.3" y="55" width="21.4" height="9" fill="#f4ecd8"/>
+  <rect x="42.7" y="55" width="21.3" height="9" fill="#cf5238"/>
+</svg>
