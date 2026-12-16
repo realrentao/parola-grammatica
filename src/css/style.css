@@ -3,20 +3,7 @@
    Design language: warm editorial paper, Italian tricolore accents, serif display
    ========================================================================== */
 
-@font-face {
-  font-family: 'Fraunces';
-  src: url('../fonts/fraunces.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Manrope';
-  src: url('../fonts/manrope.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
+/* 注：@font-face（Fraunces / Manrope 子集，base64 内嵌）由 tools/build.mjs 写入 assets/css/app.css */
 
 :root {
   --bg: #f4efe5;
@@ -986,6 +973,20 @@ svg { display: block; }
   .hero-copy h1 { font-size: 30px; }
   .unit-tab { font-size: 12.5px; gap: 5px; }
 }
+/* 路由懒加载 / 重试状态 */
+.route-loading {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+  min-height: 46vh; color: var(--ink-3); font-size: 14px; font-weight: 600; text-align: center; letter-spacing: .01em;
+}
+.route-loading.route-error { flex-direction: row; flex-wrap: wrap; gap: 10px 14px; }
+.route-loading.route-error .ic { width: 20px; height: 20px; color: var(--terra); }
+.spinner {
+  width: 26px; height: 26px; flex: none; border-radius: 50%; display: inline-block;
+  border: 2.5px solid var(--line); border-top-color: var(--green); animation: parola-spin .8s linear infinite;
+}
+.spinner.sm { width: 15px; height: 15px; border-width: 2px; vertical-align: -2px; margin-right: 6px; }
+@keyframes parola-spin { to { transform: rotate(360deg); } }
+.search-empty .spinner { margin: 0 auto; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }

@@ -4,11 +4,56 @@
 (function () {
   'use strict';
 
-  /* ---------- Data & constants ---------- */
+  /* ---------- Data & constants ----------
+     核心包（assets/js/core.js）只带 34 个单元的“目录级”元数据和 41 段听力的标题级元数据；
+     单元讲解/练习/测验正文（按级别）与听力原文/译文/词汇按需懒加载。 */
   const UNITS = (window.GRAMMAR_UNITS || []).slice().sort((a, b) => a.id - b.id);
-  const AUDIO = (window.GRAMMAR_AUDIO || []).slice().sort((a, b) => a.id - b.id);
   const UNIT_BY_ID = Object.fromEntries(UNITS.map(u => [u.id, u]));
+  const AUDIO = (window.GRAMMAR_AUDIO || []).slice().sort((a, b) => a.id - b.id);
   const AUDIO_BY_ID = Object.fromEntries(AUDIO.map(a => [a.id, a]));
+
+  const JS_BASE = 'assets/js/';
+  const loadedLevels = {};
+  const levelTasks = {};
+  let audioLoaded = false, audioTask = null;
+
+  function loadScriptOnce(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = () => resolve();
+      s.onerror = () => { s.remove(); reject(new Error('Failed to load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+  function loadLevel(level) {
+    if (loadedLevels[level]) return Promise.resolve();
+    if (levelTasks[level]) return levelTasks[level];
+    levelTasks[level] = loadScriptOnce(JS_BASE + 'units-' + String(level).toLowerCase() + '.js').then(() => {
+      const full = window.GRAMMAR_UNITS_FULL || {};
+      Object.keys(full).forEach(id => { const meta = UNIT_BY_ID[id]; if (meta) Object.assign(meta, full[id]); });
+      loadedLevels[level] = true;
+    }).catch(err => { levelTasks[level] = null; throw err; });
+    return levelTasks[level];
+  }
+  function loadAudio() {
+    if (audioLoaded) return Promise.resolve();
+    if (audioTask) return audioTask;
+    audioTask = loadScriptOnce(JS_BASE + 'audio-data.js').then(() => {
+      (window.GRAMMAR_AUDIO_FULL || []).forEach(full => { const meta = AUDIO_BY_ID[full.id]; if (meta) Object.assign(meta, full); });
+      audioLoaded = true;
+    }).catch(err => { audioTask = null; throw err; });
+    return audioTask;
+  }
+  function levelsOfTest(testId) {
+    if (Number(testId) === 8) return Object.keys(LEVELS);
+    const t = TEST_BY_ID[testId];
+    if (!t) return [];
+    const set = {};
+    for (let uid = t.range[0]; uid <= t.range[1]; uid++) { const m = UNIT_BY_ID[uid]; if (m) set[m.level] = 1; }
+    return Object.keys(set);
+  }
+  function allLevelsLoaded() { return UNITS.every(u => loadedLevels[u.level]); }
   const LEVELS = {
     A1: { name: 'A1', it: 'Fondamenta', zh: '打下地基', desc: '名词、冠词、最基础的动词与形容词', range: [1, 5] },
     A2: { name: 'A2', it: 'Comunicare', zh: '日常沟通', desc: '不规则动词、近过去时、代词与常用表达', range: [6, 15] },
@@ -36,6 +81,7 @@
   }
   let state = loadState();
   let ui = { homeLevel: null, courseFilter: 'all', listenFilter: 'all' };
+  let routeToken = 0;
   let activeQuiz = null;
   let quizResult = null;
   let quizTimer = null;
@@ -83,7 +129,7 @@
   function unitLabel(u) { return `第 ${u.id} 单元 · ${u.titleZh}`; }
 
   /* ---------- Progress helpers ---------- */
-  function exTotal(ex) { return ex.type === 'match' ? ex.pairs.length : ex.items.length; }
+  function exTotal(ex) { return ex.n != null ? ex.n : (ex.type === 'match' ? ex.pairs.length : ex.items.length); }
   function unitAudio(u) { return AUDIO.find(a => a.unit === u.id); }
   function unitProgress(u) {
     let p = 0;
@@ -1341,6 +1387,22 @@
     renderQuizRunner();
   }
   function startTestQuiz(testId) {
+    const token = routeToken;
+    const levels = levelsOfTest(testId);
+    const missing = levels.filter(l => !loadedLevels[l]);
+    if (missing.length) {
+      const btn = $(`[data-start-test="${testId}"]`);
+      if (btn) { btn.disabled = true; btn.innerHTML = `<span class="spinner sm" aria-hidden="true"></span>正在准备题目…`; }
+      Promise.all(missing.map(loadLevel)).then(() => {
+        if (token !== routeToken) return;
+        startTestQuiz(testId);
+      }).catch(() => {
+        if (token !== routeToken) return;
+        toast('题库加载失败，请检查网络后重试', 'info');
+        renderRoute();
+      });
+      return;
+    }
     if (Number(testId) === 8) {
       const all = buildTestQuiz({ id: 8, range: [1, 34], n: 20, minutes: 20, title: 'B2 结业模拟考', level: 'B2' });
       activeQuiz = { ...all, answers: {}, index: 0, startTime: Date.now(), back: '#/tests', isGrand: true };
@@ -1586,6 +1648,29 @@
      SEARCH
      ========================================================================== */
   let searchIndexCache = null;
+  let searchIndexLoading = false;
+  function ensureSearchIndex(box) {
+    if (searchIndexCache) return true;
+    if (!allLevelsLoaded() || !audioLoaded) {
+      if (!searchIndexLoading) {
+        searchIndexLoading = true;
+        const Need = Object.keys(LEVELS).filter(l => !loadedLevels[l]).map(loadLevel).concat([loadAudio()]);
+        Promise.all(Need).then(() => {
+          searchIndexLoading = false;
+          const ov = $('#searchOverlay'), inp = $('#searchInput');
+          if (ov.classList.contains('open') && inp.value.trim()) renderSearchResults(inp.value);
+        }).catch(() => {
+          searchIndexLoading = false;
+          const b = $('#searchResults');
+          if (b) b.innerHTML = `<div class="search-empty">${ico('info')}<div style="margin-top:8px">内容索引加载失败，请检查网络后重试。</div></div>`;
+        });
+      }
+      box.innerHTML = `<div class="search-empty"><span class="spinner" aria-hidden="true"></span><div style="margin-top:10px">正在整理全站内容…</div></div>`;
+      searchHits = [];
+      return false;
+    }
+    return true;
+  }
   function buildSearchIndex() {
     if (searchIndexCache) return searchIndexCache;
     const idx = [];
@@ -1631,6 +1716,7 @@
         <div class="search-result" data-goto="#/tests"><span class="sr-ic">${ico('clipboard')}</span><div class="sr-txt"><b>自测中心</b><span>7 个阶段自测 + 综合模拟</span></div><span class="sr-kind">页面</span></div>`;
       return;
     }
+    if (!ensureSearchIndex(box)) return;
     const tokens = q.split(/\s+/).filter(Boolean);
     const idx = buildSearchIndex();
     const scored = [];
@@ -1705,13 +1791,49 @@
   /* ==========================================================================
      ROUTER & EVENTS
      ========================================================================== */
+  function routeNeeds(top, parts) {
+    const levels = []; let audio = false;
+    if (top === 'unit') {
+      const u = UNIT_BY_ID[Number(parts[1])];
+      if (u) { levels.push(u.level); if ((parts[2] || 'learn') === 'listening') audio = true; }
+    } else if (top === 'listening') audio = true;
+    return { levels, audio };
+  }
+  function showRouteLoading(top, parts) {
+    let label = '正在加载内容…';
+    if (top === 'unit') {
+      const u = UNIT_BY_ID[Number(parts[1])];
+      label = u ? `正在打开第 ${u.id} 单元 · ${u.titleZh}…` : label;
+    } else if (top === 'listening') label = '正在加载 41 段听力材料…';
+    $('#view').innerHTML = `<div class="route-loading" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>${esc(label)}</span></div>`;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    updateChrome();
+  }
+  function showRouteError() {
+    $('#view').innerHTML = `<div class="route-loading route-error" role="alert">${ico('info')}<span>内容加载失败，请检查网络后重试。</span><button class="btn btn-primary btn-sm" type="button" data-retry-route="1">${ico('rotate')}重试</button></div>`;
+  }
   function renderRoute() {
     clearQuizTimer();
     activeQuiz = null;
     quizResult = null;
     closeSearch();
     closeSidebar();
+    const token = ++routeToken;
     const { parts } = parseHash();
+    const top = parts[0] || '';
+    const need = routeNeeds(top, parts);
+    const missingLevels = need.levels.filter(l => !loadedLevels[l]);
+    const missingAudio = need.audio && !audioLoaded;
+    if (missingLevels.length || missingAudio) {
+      showRouteLoading(top, parts);
+      Promise.all(missingLevels.map(loadLevel).concat(need.audio ? [loadAudio()] : []))
+        .then(() => { if (token === routeToken) renderRouteNow(parts); })
+        .catch(() => { if (token === routeToken) showRouteError(); });
+      return;
+    }
+    renderRouteNow(parts);
+  }
+  function renderRouteNow(parts) {
     const top = parts[0] || '';
     let html = '';
     if (!top) html = renderHome();
@@ -1737,6 +1859,8 @@
   function setupViewEvents() {
     const view = $('#view');
     view.addEventListener('click', e => {
+      // Retry lazy-loaded chunk after a network failure
+      if (e.target.closest('[data-retry-route]')) { renderRoute(); return; }
       // Home level tabs
       const hl = e.target.closest('[data-home-level]');
       if (hl) { ui.homeLevel = hl.dataset.homeLevel; renderRoute(); return; }
@@ -1863,6 +1987,18 @@
     if (!location.hash) location.hash = '#/';
     window.addEventListener('hashchange', renderRoute);
     renderRoute();
+    // 首屏渲染完成后，空闲时预取“下一单元”所在级别的正文，点进去就不用等。
+    const warm = () => {
+      const nu = nextUnit();
+      const lv = nu ? nu.level : 'A1';
+      if (!loadedLevels[lv]) loadLevel(lv).catch(() => {});
+    };
+    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3500 }); else setTimeout(warm, 1800);
+    // Service Worker：再次访问时核心资源直接走本地缓存（也支持离线打开）；file:// 下跳过。
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      const reg = () => { navigator.serviceWorker.register('sw.js').catch(() => {}); };
+      if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg, { once: true });
+    }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

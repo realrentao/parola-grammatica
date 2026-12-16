@@ -1,0 +1,14 @@
+{
+  "name": "parola-grammatica",
+  "version": "1.0.0",
+  "private": true,
+  "description": "PAROLA · 意大利语语法互动学堂 —— 纯静态站的源码与构建脚本",
+  "scripts": {
+    "fonts": "python tools/subset_fonts.py",
+    "build": "node tools/build.mjs"
+  },
+  "devDependencies": {
+    "csso": "^5.0.5",
+    "terser": "^5.51.4"
+  }
+}

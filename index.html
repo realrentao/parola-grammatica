@@ -7,8 +7,10 @@
   <meta name="description" content="PAROLA 意大利语语法互动学堂：依据《Grammatica Pratica della Lingua Italiana》34 个单元打造，中意双语讲解、互动练习、41 段原书配套听力，边听边学。">
   <title>PAROLA · 意大利语语法互动学堂</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/fonts.css">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="preload" href="assets/js/core.js" as="script">
+  <link rel="stylesheet" href="assets/css/app.css">
+  <link rel="preload" href="assets/css/fonts.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="assets/css/fonts.css"></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main">跳到主要内容</a>
@@ -103,7 +105,44 @@
         </div>
       </header>
       <main class="main" id="main" tabindex="-1">
-        <div id="view" class="view"></div>
+        <!-- 首屏占位：与 renderHome() 输出的首屏一致，样式到位即可先画出首屏；
+             等 core.js 执行后由首页渲染结果整体替换（仅多出统计卡与下方内容）。 -->
+        <div id="view" class="view">
+          <div class="hero">
+            <div class="hero-copy">
+              <div class="eyebrow">Il tuo percorso · A1 → B2</div>
+              <h1><span id="bootGreet">Buongiorno，涛哥。</span><br>把语法，变成<br><em>开口的底气。</em></h1>
+              <p>34 个单元，从最基础的名词与冠词一路走到虚拟式和间接引语。每一页都有中文讲解、互动练习，以及教材配套的 41 段原声听力——边听，边学，边用。</p>
+              <div class="hero-cta">
+                <a class="btn btn-primary btn-lg" href="#/course">开始学习<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                <a class="btn btn-outline btn-lg" href="#/course">浏览全部单元</a>
+              </div>
+              <div class="hero-meta">
+                <span><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg>34 个单元</span>
+                <span><svg class="ic" aria-hidden="true"><use href="#i-headphones"/></svg>41 段原声听力</span>
+                <span><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg>600+ 道互动题</span>
+                <span><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>每单元约 20 分钟</span>
+              </div>
+            </div>
+            <div class="hero-art">
+              <div class="phrase-card">
+                <svg class="arches" viewBox="0 0 240 160" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true">
+                  <path d="M10 160V90a40 40 0 0 1 80 0v70"/><path d="M90 160V70a45 45 0 0 1 90 0v90"/><path d="M180 160V50a35 35 0 0 1 70 0v110"/>
+                  <path d="M0 160h240M0 120h240"/>
+                </svg>
+                <div>
+                  <div class="phrase-label"><span class="it">Proverbio del giorno</span><span>Vol. 01</span></div>
+                  <div class="phrase-it">«Sbagliando s’impara.»</div>
+                  <div class="phrase-zh">在错误中学习。——别怕做错，每一道错题都是通往流利的台阶。</div>
+                </div>
+                <div class="phrase-foot">
+                  <span>意大利谚语 · 适合 A1–B2</span>
+                  <a href="#/review">去错题本看看 <svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </main>
     </div>
   </div>
@@ -148,11 +187,11 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="assets/js/audio-data.js"></script>
-  <script src="assets/js/units-a1.js"></script>
-  <script src="assets/js/units-a2.js"></script>
-  <script src="assets/js/units-b1.js"></script>
-  <script src="assets/js/units-b2.js"></script>
-  <script src="assets/js/app.js"></script>
+  <!-- 首屏占位按时间设置问候语（几十字节，不阻塞） -->
+  <script>document.getElementById('bootGreet').textContent=(function(h){return h<12?'Buongiorno':(h<18?'Buon pomeriggio':'Buonasera')})(new Date().getHours())+'，涛哥。';</script>
+
+  <!-- 应用核心包（含 34 单元目录元数据 + 41 段听力标题级元数据）；
+       单元正文与听力原文按需从 assets/js/units-*.js、audio-data.js 懒加载 -->
+  <script src="assets/js/core.js"></script>
 </body>
 </html>

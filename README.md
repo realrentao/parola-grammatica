@@ -17,31 +17,60 @@
 | 学习辅助 | 错题本（自动收录、重练答对自动移出）、学习记录（进度、连续天数、动态）、`Ctrl+K` 全站搜索 |
 | 数据存储 | 学习进度保存在浏览器 `localStorage`（键 `parola_state_v1`），无需注册 |
 
-## 技术说明
+## 性能设计
 
-- 纯静态站点：HTML + CSS + 原生 JavaScript，hash 路由，无构建步骤、无外部依赖。
-- 所有 41 段 MP3 放在 `assets/audio/track01.mp3 … track41.mp3`，由底部全局单例播放器统一播放（播放 / 暂停、进度条、0.75–1.5 倍速，切换页面不断播）。
-- 字体 Fraunces / Manrope 以 base64 内嵌在 `assets/css/fonts.css`，因此直接双击 `index.html` 也能完整显示。
-- 适配桌面端与移动端（窄屏为抽屉导航 + 底部标签栏），支持 `prefers-reduced-motion`。
+首屏只需 3 个请求（`index.html` + `assets/css/app.css` + `assets/js/core.js`，合计约 50KB gzip），其余全部按需：
+
+- **目录元数据进核心包**：`core.js` 只带 34 个单元的标题、级别、题量、时长和 41 段听力的标题级信息（压缩后约 31KB）；首页、课程地图、学习记录、自测中心、错题本都不需要正文数据。
+- **按级别懒加载单元正文**：讲解 / 练习 / 测验正文拆成 `assets/js/units-a1..b2.js`，进入某级别的单元时才加载；首页渲染完成后空闲时预取“下一单元”所属级别。
+- **听力全文懒加载**：原文、译文、词汇与听力小题在 `assets/js/audio-data.js`，只在进入听力精练 / 单元听力 / 搜索时加载。
+- **字体子集内嵌**：Fraunces 固定 `opsz=48`、Manrope 裁到站内用到的拉丁字符，base64 内嵌进 `assets/css/fonts.css`（约 45KB gzip），用 `preload + onload` 异步应用，不阻塞首屏。
+- **首屏占位**：`index.html` 内预置与首页一致的 Hero 结构，CSS 到位即可先画出首屏，`core.js` 执行后替换为完整首页。
+- **Service Worker**：首次访问后核心资源写入本地缓存，再次访问直接命中缓存（近乎零等待），并支持离线查看已缓存内容；音频不走 SW 缓存。资源改动后重新 `npm run build` 即会更换缓存版本号。
 
 ## 目录结构
 
 ```
-index.html               页面外壳（侧边栏、顶栏、视图容器、播放器、搜索弹窗）
+index.html                页面外壳 + 首屏占位（加载 app.css 与 core.js）
 favicon.svg
-assets/
-  css/style.css          全部样式与响应式断点
-  css/fonts.css          内嵌字体
-  js/audio-data.js       41 段听力数据（原文、译文、词汇、小题）
-  js/units-a1.js         单元 1–5
-  js/units-a2.js         单元 6–15
-  js/units-b1.js         单元 16–25
-  js/units-b2.js         单元 26–34
-  js/app.js              路由、渲染、练习判分、测验引擎、搜索、播放器
-  audio/track01–41.mp3   配套音频
+sw.js                     Service Worker（构建时写入缓存版本号）
+package.json              构建依赖（terser / csso）
+
+assets/                   —— 构建产物 + 静态资源，直接上线 ——
+  css/app.css             压缩后的全部样式
+  css/fonts.css           base64 内嵌的字体子集
+  js/core.js              34 单元元数据 + 41 听力元数据 + 应用逻辑（压缩）
+  js/units-a1..b2.js      按级别懒加载的单元正文
+  js/audio-data.js        懒加载的听力全文
+  audio/track01..41.mp3   41 段配套原声
+  fonts/*.woff2           原始字体与子集（构建时使用）
+
+src/                      —— 源码，改内容改这里 ——
+  js/app.js               路由、渲染、练习判分、测验引擎、懒加载、搜索、播放器
+  js/units-a1..b2.js      单元数据（讲解 / 练习 / 测验）
+  js/audio-data.js        听力数据（原文 / 译文 / 词汇 / 小题）
+  css/style.css           全部样式（不含 @font-face）
+  sw.js                   Service Worker 源码（__VERSION__ 占位）
+
+tools/
+  build.mjs               打包：压缩 JS/CSS、拆分懒加载块、内嵌字体、生成 sw.js
+  subset_fonts.py         字体子集化（Fraunces 固定 opsz=48，Manrope 裁字符）
 ```
+
+## 修改内容后如何重新构建
+
+```bash
+cd site
+npm install                    # 仅首次：安装 terser、csso
+# 改 src/ 下的文件（或 index.html 里的文字 / 首屏占位）
+npm run build                  # 生成 assets/css/*、assets/js/*、sw.js
+python tools/subset_fonts.py   # 仅当新增拉丁字符时（需 pip install fonttools brotli）
+git add -A && git commit && git push   # 推送到 main 后 GitHub Pages 自动部署
+```
+
+> 注意：直接编辑 `assets/` 下的 `app.css`、`fonts.css`、`core.js`、`units-*.js`、`audio-data.js` 或 `sw.js`，下次构建会被覆盖；请改 `src/`。
 
 ## 本地打开
 
-- 直接双击 `index.html` 即可（推荐 Chrome / Edge）。
-- 或在本目录运行 `python -m http.server 8765`，访问 `http://127.0.0.1:8765/`。
+- 直接双击 `index.html` 即可（Chrome / Edge；无需服务器，懒加载块也能正常加载）。
+- 或在本目录运行 `python -m http.server 8765`，访问 `http://127.0.0.1:8765/`（此时 Service Worker 生效）。
