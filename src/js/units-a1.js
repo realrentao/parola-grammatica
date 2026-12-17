@@ -59,6 +59,67 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     {
       id: '1-3', type: 'match', title: '单数配复数', instruction: '先点左边的单数，再点右边对应的复数。',
       pairs: [ { l: 'il film', r: 'i film' }, { l: 'la città', r: 'le città' }, { l: 'il fiore', r: 'i fiori' }, { l: 'la lezione', r: 'le lezioni' }, { l: 'il problema', r: 'i problemi' }, { l: 'il bar', r: 'i bar' } ]
+    },
+    {
+      id: '1-4', type: 'choice', title: '阴性还是阳性', instruction: '判断下列名词是阳性（maschile）还是阴性（femminile）。',
+      items: [
+        { q: '<span class="it">ristorante</span> 是？', options: ['maschile', 'femminile'], a: 0, explain: 'ristorante 以 -ante 结尾，是阳性名词：il ristorante。' },
+        { q: '<span class="it">pizza</span> 是？', options: ['maschile', 'femminile'], a: 1, explain: 'pizza 以 -a 结尾，是阴性名词：la pizza。' },
+        { q: '<span class="it">formaggio</span> 是？', options: ['maschile', 'femminile'], a: 0, explain: 'formaggio 以 -o 结尾，是阳性名词：il formaggio。' },
+        { q: '<span class="it">birra</span> 是？', options: ['maschile', 'femminile'], a: 1, explain: 'birra 以 -a 结尾，是阴性名词：la birra。' },
+        { q: '<span class="it">prosciutto</span> 是？', options: ['maschile', 'femminile'], a: 0, explain: 'prosciutto 以 -o 结尾，是阳性名词：il prosciutto。' },
+        { q: '<span class="it">verdura</span> 是？', options: ['maschile', 'femminile'], a: 1, explain: 'verdura 以 -a 结尾，是阴性名词：la verdura。' }
+      ]
+    },
+    {
+      id: '1-5', type: 'choice', title: '安娜的购物清单', instruction: 'Anna 在超市采购，把清单上的名词放进正确的栏目：maschile（阳性）还是 femminile（阴性）。',
+      items: [
+        { q: '<span class="it">vino</span> →', options: ['maschile', 'femminile'], a: 0, explain: 'il vino，阳性（书上的示例）。' },
+        { q: '<span class="it">aranciata</span> →', options: ['maschile', 'femminile'], a: 1, explain: 'l’aranciata，阴性（书上的示例）。' },
+        { q: '<span class="it">pasta</span> →', options: ['maschile', 'femminile'], a: 1, explain: 'la pasta，阴性。' },
+        { q: '<span class="it">formaggio</span> →', options: ['maschile', 'femminile'], a: 0, explain: 'il formaggio，阳性。' },
+        { q: '<span class="it">birra</span> →', options: ['maschile', 'femminile'], a: 1, explain: 'la birra，阴性。' },
+        { q: '<span class="it">acqua</span> →', options: ['maschile', 'femminile'], a: 1, explain: 'l’acqua，阴性。' },
+        { q: '<span class="it">prosciutto</span> →', options: ['maschile', 'femminile'], a: 0, explain: 'il prosciutto，阳性。' },
+        { q: '<span class="it">gelato</span> →', options: ['maschile', 'femminile'], a: 0, explain: 'il gelato，阳性。' },
+        { q: '<span class="it">frutta</span> →', options: ['maschile', 'femminile'], a: 1, explain: 'la frutta，阴性。' },
+        { q: '<span class="it">verdura</span> →', options: ['maschile', 'femminile'], a: 1, explain: 'la verdura，阴性。' },
+        { q: '<span class="it">marmellata</span> →', options: ['maschile', 'femminile'], a: 1, explain: 'la marmellata，阴性。' },
+        { q: '<span class="it">olio</span> →', options: ['maschile', 'femminile'], a: 0, explain: 'l’olio，阳性。' },
+        { q: '<span class="it">burro</span> →', options: ['maschile', 'femminile'], a: 0, explain: 'il burro，阳性。' },
+        { q: '<span class="it">panna</span> →', options: ['maschile', 'femminile'], a: 1, explain: 'la panna，阴性。' }
+      ]
+    },
+    {
+      id: '1-6', type: 'choice', title: '连 Marco 还是 Anna', instruction: '阳性名词连 Marco，阴性名词连 Anna。选择每个词应该连向谁。',
+      items: [
+        { q: '<span class="it">marito</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'il marito（丈夫）是阳性，连 Marco（书上的示例）。' },
+        { q: '<span class="it">moglie</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'la moglie（妻子）是阴性，连 Anna（书上的示例）。' },
+        { q: '<span class="it">ragazza</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'la ragazza（女孩）是阴性，连 Anna。' },
+        { q: '<span class="it">studente</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'lo studente（男学生）是阳性，连 Marco。' },
+        { q: '<span class="it">studentessa</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'la studentessa（女学生）是阴性，连 Anna。' },
+        { q: '<span class="it">commesso</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'il commesso（男店员）是阳性，连 Marco。' },
+        { q: '<span class="it">cameriera</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'la cameriera（女服务员）是阴性，连 Anna。' },
+        { q: '<span class="it">cameriere</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'il cameriere（男服务员）是阳性，连 Marco。' },
+        { q: '<span class="it">italiano</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'italiano（意大利人，阳性）连 Marco。' },
+        { q: '<span class="it">italiana</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'italiana（意大利人，阴性）连 Anna。' },
+        { q: '<span class="it">segretario</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'il segretario（男秘书）是阳性，连 Marco。' },
+        { q: '<span class="it">segretaria</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'la segretaria（女秘书）是阴性，连 Anna。' },
+        { q: '<span class="it">dottore</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'il dottore（男医生）是阳性，连 Marco。' },
+        { q: '<span class="it">dottoressa</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'la dottoressa（女医生）是阴性，连 Anna。' },
+        { q: '<span class="it">uomo</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'l’uomo（男人）是阳性，连 Marco。' },
+        { q: '<span class="it">donna</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'la donna（女人）是阴性，连 Anna。' },
+        { q: '<span class="it">attore</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'l’attore（男演员）是阳性，连 Marco。' },
+        { q: '<span class="it">attrice</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'l’attrice（女演员）是阴性，连 Anna。' },
+        { q: '<span class="it">madre</span> →', options: ['Marco', 'Anna'], a: 1, explain: 'la madre（母亲）是阴性，连 Anna。' },
+        { q: '<span class="it">padre</span> →', options: ['Marco', 'Anna'], a: 0, explain: 'il padre（父亲）是阳性，连 Marco。' }
+      ]
+    },
+    {
+      id: '1-7', type: 'fill', title: '首字母里的意大利名人', instruction: '划掉所有阴性名词，把剩下阳性名词的首字母按顺序拼起来，就是一位著名意大利人的名字。',
+      items: [
+        { q: 'burro · mozzarella · orologio · stazione · acqua · chiave<br>madre · tavolo · passione · estate · nave · treno<br>pensione · impiegato · bicicletta · ora · cane · errore<br>borsa · gente · lavoro · televisione · luce · casa<br>patata · infermiera · ambizione · libro · italiano · cucina<br><br>Il nome è: B ___', a: [['botticelli']], hint: '只保留阳性名词：burro、orologio、tavolo、treno、impiegato、cane、errore、lavoro、libro、italiano。', explain: '阳性名词的首字母依次是 B-O-T-T-I-C-E-L-L-I，即文艺复兴画家 Sandro Botticelli（桑德罗·波提切利）。' }
+      ]
     }
   ],
   quiz: [
