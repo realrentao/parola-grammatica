@@ -424,7 +424,6 @@
     const np = unitProgress(nu);
     const level = ui.homeLevel || nu.level;
     const countByLevel = { A1: UNITS.filter(u => u.level === 'A1').length, A2: UNITS.filter(u => u.level === 'A2').length, B1: UNITS.filter(u => u.level === 'B1').length, B2: UNITS.filter(u => u.level === 'B2').length };
-    const hello = (() => { const h = new Date().getHours(); return h < 12 ? 'Buongiorno' : (h < 18 ? 'Buon pomeriggio' : 'Buonasera'); })();
     const started = p.overall > 0 || p.learned > 0;
     const heroUnits = UNITS.filter(u => u.level === level);
     const levelStats = {};
@@ -437,7 +436,7 @@
     <div class="hero">
       <div class="hero-copy">
         <div class="eyebrow">Il tuo percorso · A1 → B2</div>
-        <h1>${hello}，涛哥。<br>把语法，变成<br><em>开口的底气。</em></h1>
+        <h1>把语法，变成<br><em>开口的底气。</em></h1>
         <p>34 个单元，从最基础的名词与冠词一路走到虚拟式和间接引语。每一页都有中文讲解、互动练习，以及教材配套的 41 段原声听力——边听，边学，边用。</p>
         <div class="hero-cta">
           <a class="btn btn-primary btn-lg" href="#/unit/${nu.id}">${started ? '继续学习 · 第 ' + nu.id + ' 单元' : '从第一单元开始'}${ico('arrow-right')}</a>
