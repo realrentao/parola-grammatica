@@ -259,8 +259,7 @@
   /* 音频预取：Service Worker 在后台缓存整段，命中后点击即播、重听不再走网络。
      每次进入听力页重置预算，避免用户划过整页时产生过多下载。 */
   const prefetched = new Set();
-  let prefetchBudget = 4;
-  let playPrefetchTimer = null;
+  let prefetchBudget = 5;
   function prefetchAudio(id) {
     if (!id || prefetched.has(id) || prefetchBudget <= 0) return;
     const sw = ('serviceWorker' in navigator) && navigator.serviceWorker.controller;
@@ -269,8 +268,17 @@
     try { sw.postMessage({ type: 'PAROLA_PREFETCH_AUDIO', id: Number(id) }); } catch (e) {}
   }
   function prefetchSuggested() {
-    const next = currentTrackId || (AUDIO.find(a => !(state.audio[a.id] && state.audio[a.id].played)) || {}).id;
-    if (next) prefetchAudio(next);
+    // 当前段之后连续预取 2 段，减少切换时的等待；预算限制总下载量，不抢带宽。
+    const startId = currentTrackId || (AUDIO.find(a => !(state.audio[a.id] && state.audio[a.id].played)) || {}).id;
+    if (!startId) return;
+    const from = AUDIO.findIndex(a => a.id === startId);
+    const begin = from < 0 ? 0 : from;
+    let started = 0;
+    for (let i = begin; i < AUDIO.length && started < 2; i++) {
+      const before = prefetched.size;
+      prefetchAudio(AUDIO[i].id);
+      if (prefetched.size > before) started++;
+    }
   }
   /* 课程例句点读：0.9 倍速意语女声。再点同一句停止，点别的句切换。 */
   function playExample(btn) {
@@ -320,15 +328,7 @@
     updatePlayUI();
     setPlayerLoading(true);
     audioEl.play().catch(() => {});
-    // 稳定播放 4 秒后再后台缓存整段：不跟起播请求抢带宽，且只缓存用户真正听的内容。
-    if (playPrefetchTimer) clearTimeout(playPrefetchTimer);
-    playPrefetchTimer = setTimeout(() => {
-      playPrefetchTimer = null;
-      if (currentTrackId === id && !audioEl.paused) {
-        if (!prefetched.has(id)) prefetchBudget = Math.max(prefetchBudget, 1);
-        prefetchAudio(id);
-      }
-    }, 4000);
+    // SW 在缓存未命中时会一次下载完成「起播 + 整段缓存」，无需播放后再单独缓存。
   }
   function renderPlayerInfo() {
     const t = AUDIO_BY_ID[currentTrackId];
@@ -406,7 +406,6 @@
     });
     $('#playerClose').addEventListener('click', () => {
       currentTrackId = null;
-      if (playPrefetchTimer) { clearTimeout(playPrefetchTimer); playPrefetchTimer = null; }
       setPlayerLoading(false);
       audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load();
       $('#player').classList.remove('show');
@@ -1951,7 +1950,7 @@
     }
     // 听力页就绪后：空闲预取下一段要听的音频（有 SW 时才生效，首次点击即可秒开）
     if (top === 'listening' || (top === 'unit' && (parts[2] || 'learn') === 'listening')) {
-      prefetchBudget = 4;
+      prefetchBudget = 5;
       if ('requestIdleCallback' in window) requestIdleCallback(prefetchSuggested, { timeout: 2200 });
       else setTimeout(prefetchSuggested, 1100);
     }
