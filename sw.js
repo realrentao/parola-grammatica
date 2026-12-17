@@ -5,7 +5,7 @@
    起播无需再次联网，支持重听/拖动/离线；未命中时流式透传网络请求，同时在后台缓存整段。
    页面可在 hover / 展开原文时发 PAROLA_PREFETCH_AUDIO 消息提前缓存。
    音频缓存名固定（不随构建版本变化），核心缓存升级时不会被清掉。 */
-const VERSION = 'af3f8ff74a';
+const VERSION = '2c4a9fa522';
 const CACHE = 'parola-' + VERSION;
 const AUDIO_CACHE = 'parola-audio-64-v1';
 const CORE = [
@@ -35,11 +35,13 @@ self.addEventListener('activate', event => {
   );
 });
 
-/* 后台缓存整段音频（带去重；已缓存则直接返回） */
+/* 后台缓存整段音频：串行执行、带去重；已缓存则直接返回。
+   只在页面明确请求时触发（稳定播放后 / 悬停 / 展开原文），不与起播请求抢带宽。 */
+let queue = Promise.resolve();
 function prefetchAudio(url) {
   const key = url.pathname;
   if (pending.has(key)) return pending.get(key);
-  const job = caches.open(AUDIO_CACHE).then(async cache => {
+  const job = queue.then(() => caches.open(AUDIO_CACHE)).then(async cache => {
     if (await cache.match(key)) return 'hit';
     const res = await fetch(url.href, { cache: 'no-store' });
     if (!res.ok) throw new Error('audio prefetch ' + res.status);
@@ -50,6 +52,7 @@ function prefetchAudio(url) {
     return result;
   });
   pending.set(key, job);
+  queue = job;
   return job;
 }
 
@@ -61,7 +64,7 @@ self.addEventListener('message', event => {
   event.waitUntil(prefetchAudio(url));
 });
 
-async function audioResponse(req, url, bg) {
+async function audioResponse(req, url) {
   const key = url.pathname;
   const cache = await caches.open(AUDIO_CACHE);
   const hit = await cache.match(key);
@@ -89,7 +92,7 @@ async function audioResponse(req, url, bg) {
     headers['Content-Length'] = String(size);
     return new Response(buf, { status: 200, headers });
   }
-  // 缓存未命中：保持流式起播，不等待后台缓存；后台任务由 fetch 事件注册。
+  // 缓存未命中：流式透传，不预取、不等待，保证起播优先。
   return fetch(req);
 }
 
@@ -99,10 +102,8 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.indexOf('/assets/audio/') !== -1) {
-    // 同步启动后台缓存，避免 SW 在 respondWith 完成后被回收。
-    let bg = null;
-    try { bg = prefetchAudio(url); event.waitUntil(bg); } catch (e) {}
-    event.respondWith(audioResponse(req, url, bg));
+    // 仅拦截以合成 Range 响应；不在此时预取，避免与音频流争抢带宽。
+    event.respondWith(audioResponse(req, url));
     return;
   }
 

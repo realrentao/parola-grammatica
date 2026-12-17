@@ -250,6 +250,7 @@
      每次进入听力页重置预算，避免用户划过整页时产生过多下载。 */
   const prefetched = new Set();
   let prefetchBudget = 4;
+  let playPrefetchTimer = null;
   function prefetchAudio(id) {
     if (!id || prefetched.has(id) || prefetchBudget <= 0) return;
     const sw = ('serviceWorker' in navigator) && navigator.serviceWorker.controller;
@@ -287,6 +288,15 @@
     updatePlayUI();
     setPlayerLoading(true);
     audioEl.play().catch(() => {});
+    // 稳定播放 4 秒后再后台缓存整段：不跟起播请求抢带宽，且只缓存用户真正听的内容。
+    if (playPrefetchTimer) clearTimeout(playPrefetchTimer);
+    playPrefetchTimer = setTimeout(() => {
+      playPrefetchTimer = null;
+      if (currentTrackId === id && !audioEl.paused) {
+        if (!prefetched.has(id)) prefetchBudget = Math.max(prefetchBudget, 1);
+        prefetchAudio(id);
+      }
+    }, 4000);
   }
   function renderPlayerInfo() {
     const t = AUDIO_BY_ID[currentTrackId];
@@ -364,6 +374,7 @@
     });
     $('#playerClose').addEventListener('click', () => {
       currentTrackId = null;
+      if (playPrefetchTimer) { clearTimeout(playPrefetchTimer); playPrefetchTimer = null; }
       setPlayerLoading(false);
       audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load();
       $('#player').classList.remove('show');
