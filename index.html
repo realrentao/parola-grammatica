@@ -200,6 +200,7 @@
       var ref=document.referrer||'';
       var imaUA=/(?:^|[^a-z])ima(?:[ -_]?copilot|[ -_]?desktop|[ -_]?client)?(?:[^a-z]|$)/.test(ua);
       if(imaUA||ref.indexOf('ima.qq.com')>-1||/(?:^|[?&])ima=1(?:&|$)/.test(location.search||'')){
+        // 静态精简版入口：轻量目录，正文按级别拆分，慢链路也能秒开首屏。
         location.replace('ima/');
       }
     }catch(e){}

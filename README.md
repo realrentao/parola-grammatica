@@ -31,13 +31,23 @@
 
 ## ima 知识库专用版
 
-**导入地址：https://realrentao.github.io/parola-grammatica/ima/**
+**入口：https://realrentao.github.io/parola-grammatica/ima/**
 
-`ima/index.html` 是构建脚本生成的**单文件静态快照**：零 JavaScript、零外链字体、零动态请求，34 单元讲解 / 练习答案 / 单元测验答案、41 段听力原文与小题全部内联（约 500KB，gzip 后约 120KB）。ima 抓取后得到完整正文，在 ima 内置浏览器里打开不需要执行应用脚本，首屏直接是全文。
+构建脚本生成的是一组**零 JavaScript、零外链字体、零动态请求**的静态页：
 
-- 普通浏览器仍用主页；从 ima 跳转、UA 含 `ima`，或手动给主页网址加 `?ima=1` 时，会自动切到 `/ima/`。
-- ima 知识库收录的是**抓取时的静态快照**，不会随源站自动更新。源站更新后，需要在 ima 里删除旧条目，再重新导入上面的地址。
-- `ima/` 页面里的音频链接指向 `../assets/audio/trackNN.mp3`；做题、进度记录和连续播放请回完整互动版。
+| 页面 | 内容 | 体积（原始 / gzip） |
+| --- | --- | --- |
+| `ima/index.html` | 轻量目录：四个级别、自测、全文版入口 | 约 10KB / 3KB |
+| `ima/a1.html`、`a2.html`、`b1.html`、`b2.html` | 该级别单元的完整讲解、练习答案、测验答案、听力原文 | 每页约 60–160KB |
+| `ima/tests.html` | 7 个阶段自测 + B2 模拟考说明 + 7 段自测听力原文 | 约 30KB |
+| `ima/all.html` | 单文件全文版（34 单元 + 41 段听力，适合只导入一个网址） | 约 500KB / 120KB |
+
+这样 ima 内置浏览器打开入口时只下载约 10KB 的目录，进入哪个级别再下载哪一页，避免一次性拉取 500KB。实测国内链路 github.io 下载 500KB 需要 60 秒以上，轻量目录几乎瞬时。
+
+- 普通浏览器仍用主页；从 ima 跳转、UA 含 `ima`，或手动给主页网址加 `?ima=1` 时，会自动跳到 `/ima/` 轻量目录。
+- **知识库导入建议**：若追求问答召回精度，分别导入入口 + `a1/a2/b1/b2.html` + `tests.html`；若只想导入一个网址，导入 `ima/all.html`。
+- ima 知识库收录的是**抓取时的静态快照**，不会随源站自动更新。源站更新后，需要在 ima 里删除旧条目，再重新导入。
+- 音频链接指向 `../assets/audio/trackNN.mp3`；做题、进度记录和连续播放请回完整互动版。
 
 ## 目录结构
 
@@ -46,7 +56,11 @@ index.html                页面外壳 + 首屏占位（加载 app.css 与 core.
 favicon.svg
 sw.js                     Service Worker（构建时写入缓存版本号）
 package.json              构建依赖（terser / csso）
-ima/index.html            ima 知识库专用单文件静态页（构建生成，勿手改）
+ima/                      构建生成的 ima 静态页组（勿手改）
+  index.html              轻量目录（推荐入口）
+  a1/a2/b1/b2.html        分级正文
+  tests.html              自测与自测听力
+  all.html                单文件全文版
 
 assets/                   —— 构建产物 + 静态资源，直接上线 ——
   css/app.css             压缩后的全部样式
