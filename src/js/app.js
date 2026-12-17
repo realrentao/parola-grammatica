@@ -2014,6 +2014,12 @@
         levelHoverTimer = setTimeout(() => { prefetchLevel(lv); levelHoverTimer = null; }, 180);
         return;
       }
+      const listenLink = e.target.closest('a[href="#/listening"]');
+      if (listenLink) {
+        if (levelHoverTimer) clearTimeout(levelHoverTimer);
+        levelHoverTimer = setTimeout(() => { if (!audioLoaded) loadAudio().catch(() => {}); levelHoverTimer = null; }, 160);
+        return;
+      }
       const pb = e.target.closest('[data-play]');
       if (!pb) return;
       if (hoverTimer) clearTimeout(hoverTimer);
@@ -2021,13 +2027,14 @@
       hoverTimer = setTimeout(() => { prefetchAudio(id); hoverTimer = null; }, 260);
     });
     view.addEventListener('pointerout', e => {
-      if (e.target.closest('[data-unit-level]') && levelHoverTimer) { clearTimeout(levelHoverTimer); levelHoverTimer = null; }
+      if (e.target.closest('[data-unit-level], a[href="#/listening"]') && levelHoverTimer) { clearTimeout(levelHoverTimer); levelHoverTimer = null; }
       if (!e.target.closest('[data-play]')) return;
       if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
     });
     view.addEventListener('focusin', e => {
       const card = e.target.closest('[data-unit-level]');
       if (card) prefetchLevel(card.dataset.unitLevel);
+      if (e.target.closest('a[href="#/listening"]') && !audioLoaded) loadAudio().catch(() => {});
       const pb = e.target.closest('[data-play]');
       if (pb) prefetchAudio(Number(pb.dataset.play));
     });
@@ -2161,15 +2168,15 @@
     if (!location.hash) location.hash = '#/';
     window.addEventListener('hashchange', renderRoute);
     renderRoute();
-    // 首屏渲染完成后，空闲时预取“下一单元”所在级别的正文，点进去就不用等。
+    // 首屏渲染完成后，空闲时只预取“下一单元”所在级别的正文（用户最可能的下一步）。
+    // 不再无差别预热 88KB 听力全文：首页用不到它，且会与后续点击抢带宽；
+    // 听力全文改由「进入听力页 / 悬停听力入口 / 点击播放」按需加载（见 routeNeeds 与 setupViewEvents）。
     const warm = () => {
       const nu = nextUnit();
       const lv = nu ? nu.level : 'A1';
       if (!loadedLevels[lv]) loadLevel(lv).catch(() => {});
-      // 顺带预热 41 段听力全文：进入听力页时原文/小题已就位，避免等待 90KB。
-      if (!audioLoaded) loadAudio().then(hydrateAudioPanels).catch(() => {});
     };
-    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3500 }); else setTimeout(warm, 1800);
+    if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 2500 }); else setTimeout(warm, 1400);
     // Service Worker：再次访问时核心资源直接走本地缓存（也支持离线打开）；file:// 下跳过。
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       // updateViaCache:'none' 让浏览器每次都重新拉取 sw.js，配合 network-first 保证内容更新可见。
