@@ -2066,14 +2066,36 @@
     if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3500 }); else setTimeout(warm, 1800);
     // Service Worker：再次访问时核心资源直接走本地缓存（也支持离线打开）；file:// 下跳过。
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      const reg = () => { navigator.serviceWorker.register('sw.js').catch(() => {}); };
-      // 首次访问时 SW 尚未接管页面，等 controllerchange 后再补一次音频预取。
-      const warmAudio = () => {
-        const r = routeName();
-        if (r === 'listening' || (r === 'unit' && location.hash.indexOf('/listening') !== -1)) prefetchSuggested();
+      // updateViaCache:'none' 让浏览器每次都重新拉取 sw.js，配合 network-first 保证内容更新可见。
+      const reg = () => {
+        navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
+          r.update().catch(() => {});
+          // 有新版 SW 在等待时立即激活它，避免旧缓存继续命中。
+          if (r.waiting) r.waiting.postMessage({ type: 'SKIP_WAITING' });
+        }).catch(() => {});
       };
-      navigator.serviceWorker.addEventListener('controllerchange', warmAudio, { once: true });
-      if (navigator.serviceWorker.controller) warmAudio();
+      let refreshed = false;
+      // 新 SW 接管后自动重载一次，用户无需手动清缓存即可看到最新内容（每会话仅一次）。
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        const warmAudio = () => {
+          const r = routeName();
+          if (r === 'listening' || (r === 'unit' && location.hash.indexOf('/listening') !== -1)) prefetchSuggested();
+        };
+        warmAudio();
+        if (!refreshed && sessionStorage.getItem('parola_sw_reloaded') !== '1') {
+          refreshed = true;
+          sessionStorage.setItem('parola_sw_reloaded', '1');
+          location.reload();
+        }
+      });
+      // SW 已接管页面时不会触发 controllerchange，补一次音频预热（不刷新）。
+      if (navigator.serviceWorker.controller) {
+        const warmAudio = () => {
+          const r = routeName();
+          if (r === 'listening' || (r === 'unit' && location.hash.indexOf('/listening') !== -1)) prefetchSuggested();
+        };
+        warmAudio();
+      }
       if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg, { once: true });
     }
   }

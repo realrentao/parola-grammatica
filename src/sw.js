@@ -1,5 +1,5 @@
 /* PAROLA · Service Worker（构建时由 tools/build.mjs 写入版本号）
-   核心资源：cache-first；按需脚本：命中即用，未命中联网并缓存。
+   核心资源：network-first（联网永远拿最新，离线回退缓存）；音频见下。
    音频（assets/audio/，已压为 64kbps 单声道）：缓存命中直接用 ArrayBuffer 合成 206 响应，
    起播无需再次联网，支持重听/拖动/离线；未命中时流式透传网络请求，同时在后台缓存整段。
    页面可在 hover / 展开原文时发 PAROLA_PREFETCH_AUDIO 消息提前缓存。
@@ -57,6 +57,7 @@ function prefetchAudio(url) {
 
 self.addEventListener('message', event => {
   const d = event.data;
+  if (d && d.type === 'SKIP_WAITING') { self.skipWaiting(); return; }
   if (!d || d.type !== 'PAROLA_PREFETCH_AUDIO' || !d.id) return;
   const name = 'track' + (String(d.id).padStart(2, '0')) + '.mp3';
   const url = new URL('assets/audio/' + name, self.location.href);
@@ -106,19 +107,19 @@ self.addEventListener('fetch', event => {
     return;
   }
 
+  // 核心资源改为 network-first：联网时永远拿最新版，避免改了内容用户却因缓存
+  // 一直看到旧页面（如首页问候语）。离线或网络失败时回退缓存，仍可打开。
   event.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(hit => {
+    fetch(req).then(res => {
+      if (res && res.ok && res.type === 'basic') {
+        const copy = res.clone();
+        caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {});
+      }
+      return res;
+    }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => {
       if (hit) return hit;
-      return fetch(req).then(res => {
-        if (res && res.ok && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {});
-        }
-        return res;
-      }).catch(err => {
-        if (req.mode === 'navigate') return caches.match('./index.html');
-        throw err;
-      });
-    })
+      if (req.mode === 'navigate') return caches.match('./index.html');
+      throw new Error('offline and no cache for ' + req.url);
+    }))
   );
 });
