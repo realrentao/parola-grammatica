@@ -262,7 +262,7 @@
   let prefetchBudget = 5;
   function prefetchAudio(id) {
     if (!id || prefetched.has(id) || prefetchBudget <= 0) return;
-    const sw = ('serviceWorker' in navigator) && navigator.serviceWorker.controller;
+    const sw = navigator.serviceWorker && navigator.serviceWorker.controller;
     if (!sw) return;
     prefetched.add(id); prefetchBudget--;
     try { sw.postMessage({ type: 'PAROLA_PREFETCH_AUDIO', id: Number(id) }); } catch (e) {}
@@ -1176,28 +1176,29 @@
     if (t.unit) { const u = UNIT_BY_ID[t.unit]; return { badge: `${u.level} · 第 ${u.id} 单元`, label: `第 ${u.id} 单元 · ${u.titleZh}` }; }
     return { badge: `Test · ${TEST_LABEL[t.test] || ''}`, label: `自测关 · ${TEST_LABEL[t.test] || ''}` };
   }
-  function trackPanelInner(t) {
-    if (!t || !t.transcript) return `<div class="panel-pending">${ico('headphones')}原文与小题加载中…</div>`;
-    const q = t.quiz || { q: '', options: [] };
-    return `<div>
-      <div class="transcript-box">
+  /* 原文/译文/词汇：唯一受收纳状态控制的内容块。 */
+  function transcriptInner(t) {
+    if (!t || !t.transcript) return `<div class="panel-pending">${ico('headphones')}原文加载中…</div>`;
+    return `<div class="transcript-box">
         <div class="k"><span>${ico('headphones')} 听力原文 · Trascrizione</span><span>Track ${pad2(t.id)}</span></div>
         <div class="transcript-it">${esc(t.transcript)}</div>
         <div class="transcript-zh"><span class="zh-tag">中文译文</span>${esc(t.zh || '')}</div>
       </div>
       <div class="vocab-list">
         ${(t.vocab || []).map(v => `<div class="vocab-item"><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>`).join('')}
-      </div>
-    </div>
-    <div class="listen-side">
-      <h4>${ico('target')}听力小题 · Comprensione</h4>
+      </div>`;
+  }
+  /* 听力小题：独立于收纳状态，任何时候都保持可见、可作答。 */
+  function listenSideInner(t) {
+    if (!t || !t.quiz) return `<div class="panel-pending">${ico('target')}小题加载中…</div>`;
+    const q = t.quiz;
+    return `<h4>${ico('target')}听力小题 · Comprensione</h4>
       <div class="track-q" data-track-q="${t.id}">
         <div class="qq">${q.q}</div>
         <div class="choice-list">${(q.options || []).map((o, i) => `<button type="button" class="choice" data-tq-opt="${i}" data-tid="${t.id}"><span class="key">${'ABC'[i] || i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
         <div class="q-feedback" hidden></div>
       </div>
-      <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px">建议先听 1–2 遍再作答；答完可再听一遍，核对细节与发音。</p>
-    </div>`;
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px">建议先听 1–2 遍再作答；答完可再听一遍，核对细节与发音。</p>`;
   }
   function trackCardHTML(t, open) {
     const meta = trackMeta(t);
@@ -1214,20 +1215,26 @@
         </div>
         <div class="track-right">
           <span class="track-dur">${fmtDur(t.dur)}</span>
-          <button class="mini-toggle" type="button" data-expand="${t.id}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="panel-${t.id}"><span>原文与练习</span>${ico('chevron-down')}</button>
+          <button class="mini-toggle" type="button" data-expand="${t.id}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="fold-${t.id}"><span>${open ? '收起原文' : '展开原文'}</span>${ico('chevron-down')}</button>
         </div>
       </div>
-      <div class="track-panel" id="panel-${t.id}" ${open ? '' : 'hidden'}>${trackPanelInner(t)}</div>
+      <div class="track-panel" id="panel-${t.id}">
+        <div class="panel-transcript" id="fold-${t.id}" ${open ? '' : 'hidden'}>${transcriptInner(t)}</div>
+        <div class="listen-side">${listenSideInner(t)}</div>
+      </div>
     </article>`;
   }
-  /* 全文加载完成后，把仍占位的面板替换为真实原文/小题，不重建整页（保留展开与滚动状态）。 */
+  /* 全文加载完成后，分别替换原文块与小题块的内部，不重建整页（保留收纳与滚动状态）。 */
   function hydrateAudioPanels() {
     if (!audioLoaded) return;
-    $$('.track-panel').forEach(panel => {
-      if (!panel.querySelector('.panel-pending')) return;
-      const id = Number((panel.id || '').replace('panel-', ''));
+    $$('.track-card').forEach(card => {
+      const id = Number((card.id || '').replace('track-', ''));
       const t = AUDIO_BY_ID[id];
-      if (t && t.transcript) panel.innerHTML = trackPanelInner(t);
+      if (!t || !t.transcript) return;
+      const col = card.querySelector('.panel-transcript');
+      if (col && col.querySelector('.panel-pending')) col.innerHTML = transcriptInner(t);
+      const side = card.querySelector('.listen-side');
+      if (side && side.querySelector('.panel-pending')) side.innerHTML = listenSideInner(t);
     });
   }
   function setupListenCardEvents() {
@@ -1235,13 +1242,14 @@
       const exp = e.target.closest('[data-expand]');
       if (exp) {
         const id = exp.dataset.expand;
-        const panel = document.getElementById('panel-' + id);
-        if (!panel) return;
-        prefetchAudio(Number(id)); // 展开原文说明用户要听这段，提前缓存整段
-        const isOpen = !panel.hidden;
-        panel.hidden = isOpen;
+        // 只切换原文/译文块；听力小题独立于收纳状态，始终保持可见。
+        const col = document.getElementById('fold-' + id);
+        if (!col) return;
+        const isOpen = !col.hidden;
+        col.hidden = isOpen;
         exp.setAttribute('aria-expanded', String(!isOpen));
-        exp.querySelector('span').textContent = isOpen ? '原文与练习' : '收起原文';
+        exp.querySelector('span').textContent = isOpen ? '展开原文' : '收起原文';
+        try { prefetchAudio(Number(id)); } catch (e) {} // 展开原文说明用户要听这段，提前缓存整段；失败不影响收纳
         return;
       }
       const tq = e.target.closest('[data-tq-opt]');
@@ -1306,7 +1314,7 @@
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn btn-outline btn-sm" data-expand-all="1">${ico('text')}展开全部原文</button>
-        <button class="btn btn-ghost btn-sm" data-expand-all="0">全部收起</button>
+        <button class="btn btn-ghost btn-sm" data-expand-all="0">收起全部原文</button>
       </div>
     </div>
     <div class="track-list">${list.map(t => trackCardHTML(t, openTrackId === t.id)).join('')}</div>
@@ -2059,8 +2067,9 @@
       const ea = e.target.closest('[data-expand-all]');
       if (ea) {
         const open = ea.dataset.expandAll === '1';
-        $$('.track-panel').forEach(p => { p.hidden = !open; });
-        $$('[data-expand]').forEach(b => { b.setAttribute('aria-expanded', String(open)); const s = b.querySelector('span'); if (s) s.textContent = open ? '收起原文' : '原文与练习'; });
+        // 批量收纳只作用于原文/译文块，选择题不受影响。
+        $$('.panel-transcript').forEach(c => { c.hidden = !open; });
+        $$('[data-expand]').forEach(b => { b.setAttribute('aria-expanded', String(open)); const s = b.querySelector('span'); if (s) s.textContent = open ? '收起原文' : '展开原文'; });
         return;
       }
       // Start quiz / test / retry

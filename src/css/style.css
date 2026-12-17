@@ -600,6 +600,9 @@ svg { display: block; }
 .mini-toggle .ic { width: 14px; height: 14px; transition: transform .2s; }
 .mini-toggle[aria-expanded="true"] .ic { transform: rotate(180deg); }
 .track-panel { margin-top: 14px; padding-top: 16px; border-top: 1px dashed var(--line-strong); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 22px; animation: panelIn .28s ease both; }
+/* 原文/译文收起后：听力小题独立占满宽度（限宽避免题行过长），不受收纳状态影响。 */
+.track-panel:has(.panel-transcript[hidden]) { grid-template-columns: minmax(0, 1fr); }
+.track-panel:has(.panel-transcript[hidden]) .listen-side { width: 100%; max-width: 680px; }
 .track-panel:has(.panel-pending) { display: block; }
 .panel-pending { display: flex; align-items: center; gap: 8px; padding: 14px 4px; color: var(--muted); font-size: 13px; }
 .panel-pending .ic { width: 16px; height: 16px; opacity: .7; animation: pulseDim 1.2s ease-in-out infinite; }
