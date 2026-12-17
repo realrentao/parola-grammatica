@@ -190,23 +190,6 @@
   <!-- 首屏占位按时间设置问候语（几十字节，不阻塞） -->
   <script>document.getElementById('bootGreet').textContent=(function(h){return h<12?'Buongiorno':(h<18?'Buon pomeriggio':'Buonasera')})(new Date().getHours());</script>
 
-  <!-- ima 内置浏览器 / 从 ima 跳转过来时，直接切到无脚本的静态精简版。
-       普通浏览器不受影响；也可手动在网址后加 ?ima=1 进入。 -->
-  <script>
-  (function(){
-    try{
-      if(/\/(ima)\//.test(location.pathname))return;
-      var ua=(navigator.userAgent||'').toLowerCase();
-      var ref=document.referrer||'';
-      var imaUA=/(?:^|[^a-z])ima(?:[ -_]?copilot|[ -_]?desktop|[ -_]?client)?(?:[^a-z]|$)/.test(ua);
-      if(imaUA||ref.indexOf('ima.qq.com')>-1||/(?:^|[?&])ima=1(?:&|$)/.test(location.search||'')){
-        // 静态精简版入口：轻量目录，正文按级别拆分，慢链路也能秒开首屏。
-        location.replace('ima/');
-      }
-    }catch(e){}
-  })();
-  </script>
-
   <!-- 应用核心包（含 34 单元目录元数据 + 41 段听力标题级元数据）；
        单元正文与听力原文按需从 assets/js/units-*.js、audio-data.js 懒加载 -->
   <script src="assets/js/core.js"></script>

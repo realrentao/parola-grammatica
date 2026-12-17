@@ -29,38 +29,13 @@
 - **Service Worker**：首次访问后核心资源写入本地缓存，再次访问直接命中缓存（近乎零等待），并支持离线查看已缓存内容。资源改动后重新 `npm run build` 即会更换缓存版本号。
 - **听力音频**：41 段原声从 192kbps 立体声重编码为 **64kbps 单声道 44.1kHz**（78MB → 26MB，时长不变），弱网下流式播放所需带宽降到约 8KB/s。SW 在稳定播放 4 秒后 / 鼠标悬停 / 展开原文时串行后台缓存整段（不与起播请求抢带宽），缓存命中后合成 206 响应直接起播，重听、拖动进度和离线收听都不再走网络；未命中时保持流式播放，不等待整段下载。切轨时播放器显示缓冲指示，加载失败给出提示。
 
-## ima 知识库专用版
-
-**入口：https://realrentao.github.io/parola-grammatica/ima/**
-
-构建脚本生成的是一组**零 JavaScript、零外链字体、零动态请求**的静态页：
-
-| 页面 | 内容 | 体积（原始 / gzip） |
-| --- | --- | --- |
-| `ima/index.html` | 轻量目录：四个级别、自测、全文版入口 | 约 10KB / 3KB |
-| `ima/a1.html`、`a2.html`、`b1.html`、`b2.html` | 该级别单元的完整讲解、练习答案、测验答案、听力原文 | 每页约 60–160KB |
-| `ima/tests.html` | 7 个阶段自测 + B2 模拟考说明 + 7 段自测听力原文 | 约 30KB |
-| `ima/all.html` | 单文件全文版（34 单元 + 41 段听力，适合只导入一个网址） | 约 500KB / 120KB |
-
-这样 ima 内置浏览器打开入口时只下载约 10KB 的目录，进入哪个级别再下载哪一页，避免一次性拉取 500KB。实测国内链路 github.io 下载 500KB 需要 60 秒以上，轻量目录几乎瞬时。
-
-- 普通浏览器仍用主页；从 ima 跳转、UA 含 `ima`，或手动给主页网址加 `?ima=1` 时，会自动跳到 `/ima/` 轻量目录。
-- **知识库导入建议**：若追求问答召回精度，分别导入入口 + `a1/a2/b1/b2.html` + `tests.html`；若只想导入一个网址，导入 `ima/all.html`。
-- ima 知识库收录的是**抓取时的静态快照**，不会随源站自动更新。源站更新后，需要在 ima 里删除旧条目，再重新导入。
-- 音频链接指向 `../assets/audio/trackNN.mp3`；做题、进度记录和连续播放请回完整互动版。
-
 ## 目录结构
 
 ```
-index.html                页面外壳 + 首屏占位（加载 app.css 与 core.js；识别 ima 客户端）
+index.html                页面外壳 + 首屏占位（加载 app.css 与 core.js）
 favicon.svg
 sw.js                     Service Worker（构建时写入缓存版本号）
 package.json              构建依赖（terser / csso）
-ima/                      构建生成的 ima 静态页组（勿手改）
-  index.html              轻量目录（推荐入口）
-  a1/a2/b1/b2.html        分级正文
-  tests.html              自测与自测听力
-  all.html                单文件全文版
 
 assets/                   —— 构建产物 + 静态资源，直接上线 ——
   css/app.css             压缩后的全部样式
@@ -79,8 +54,7 @@ src/                      —— 源码，改内容改这里 ——
   sw.js                   Service Worker 源码（__VERSION__ 占位）
 
 tools/
-  build.mjs               打包：压缩 JS/CSS、拆分懒加载块、内嵌字体、生成 sw.js 与 ima 静态页
-  build-ima.mjs           ima 单文件静态页渲染器（单元/练习/听力全文内联）
+  build.mjs               打包：压缩 JS/CSS、拆分懒加载块、内嵌字体、生成 sw.js
   subset_fonts.py         字体子集化（Fraunces 固定 opsz=48，Manrope 裁字符）
 ```
 
@@ -90,12 +64,12 @@ tools/
 cd site
 npm install                    # 仅首次：安装 terser、csso
 # 改 src/ 下的文件（或 index.html 里的文字 / 首屏占位）
-npm run build                  # 生成 assets/css/*、assets/js/*、sw.js、ima/index.html
+npm run build                  # 生成 assets/css/*、assets/js/*、sw.js
 python tools/subset_fonts.py   # 仅当新增拉丁字符时（需 pip install fonttools brotli）
 git add -A && git commit && git push   # 推送到 main 后 GitHub Pages 自动部署
 ```
 
-> 注意：直接编辑 `assets/` 下的 `app.css`、`fonts.css`、`core.js`、`units-*.js`、`audio-data.js`，或 `sw.js`、`ima/index.html`，下次构建会被覆盖；请改 `src/` 或 `tools/build-ima.mjs`。
+> 注意：直接编辑 `assets/` 下的 `app.css`、`fonts.css`、`core.js`、`units-*.js`、`audio-data.js` 或 `sw.js`，下次构建会被覆盖；请改 `src/`。
 
 ## 本地打开
 
