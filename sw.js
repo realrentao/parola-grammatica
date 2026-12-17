@@ -5,7 +5,7 @@
    起播无需再次联网，支持重听/拖动/离线；未命中时流式透传网络请求，同时在后台缓存整段。
    页面可在 hover / 展开原文时发 PAROLA_PREFETCH_AUDIO 消息提前缓存。
    音频缓存名固定（不随构建版本变化），核心缓存升级时不会被清掉。 */
-const VERSION = 'b1c1d322ca';
+const VERSION = '3ab840d986';
 const CACHE = 'parola-' + VERSION;
 const AUDIO_CACHE = 'parola-audio-64-v1';
 const CORE = [

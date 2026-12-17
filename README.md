@@ -10,6 +10,7 @@
 | --- | --- |
 | 课程地图 | 34 个单元：A1（1–5）、A2（6–15）、B1（16–25）、B2（26–34） |
 | 单元四页签 | 讲解（规则表、例句、记忆窍门）/ 练习 / 听力 / 单元测验 |
+| 例句点读 | 讲解中 211 句独立例句配有 **0.9 倍速意语女声**（`it-IT-IsabellaNeural`），点喇叭图标即读，与听力原声互不干扰 |
 | 互动练习 | 102 组共 464 题：选择、填空、组句、配对 |
 | 单元测验 | 34 单元 × 4 题 = 136 题，70 分通过后自动标记“已学完” |
 | 听力精练 | 41 段配套原声（34 单元 + 7 阶段自测），含原文转写、中文译文、关键词与理解小题 |
@@ -28,6 +29,7 @@
 - **首屏占位**：`index.html` 内预置与首页一致的 Hero 结构，CSS 到位即可先画出首屏，`core.js` 执行后替换为完整首页。
 - **Service Worker**：首次访问后核心资源写入本地缓存，再次访问直接命中缓存（近乎零等待），并支持离线查看已缓存内容。资源改动后重新 `npm run build` 即会更换缓存版本号。
 - **听力音频**：41 段原声从 192kbps 立体声重编码为 **64kbps 单声道 44.1kHz**（78MB → 26MB，时长不变），弱网下流式播放所需带宽降到约 8KB/s。SW 在稳定播放 4 秒后 / 鼠标悬停 / 展开原文时串行后台缓存整段（不与起播请求抢带宽），缓存命中后合成 206 响应直接起播，重听、拖动进度和离线收听都不再走网络；未命中时保持流式播放，不等待整段下载。切轨时播放器显示缓冲指示，加载失败给出提示。
+- **例句点读**：`assets/audio/ex/` 下 211 个独立音频（edge-tts `it-IT-IsabellaNeural` 女声、`rate=-10%` 即 0.9 倍速，单句约 15–25KB），讲解页例句旁的喇叭图标点一下即读，再点停止。用独立 `Audio` 实例，不占用听力播放器进度，点读时自动暂停听力原声。文件名是句子 SHA1 前 12 位，构建时由 `tools/build.mjs` 按相同规则注入到例句数据；重生成用 `node tools/export-example-texts.mjs` → `python tools/gen_example_tts.py`（断点续传、429 退避）。
 
 ## 目录结构
 
@@ -44,6 +46,7 @@ assets/                   —— 构建产物 + 静态资源，直接上线 —�
   js/units-a1..b2.js      按级别懒加载的单元正文
   js/audio-data.js        懒加载的听力全文
   audio/track01..41.mp3   41 段配套原声
+  audio/ex/ex-*.mp3       211 句例句点读音频（0.9× 意语女声）
   fonts/*.woff2           原始字体与子集（构建时使用）
 
 src/                      —— 源码，改内容改这里 ——
@@ -54,7 +57,10 @@ src/                      —— 源码，改内容改这里 ——
   sw.js                   Service Worker 源码（__VERSION__ 占位）
 
 tools/
-  build.mjs               打包：压缩 JS/CSS、拆分懒加载块、内嵌字体、生成 sw.js
+  build.mjs               打包：压缩 JS/CSS、拆分懒加载块、内嵌字体、标注例句音频、生成 sw.js
+  example-audio.mjs       例句 → 音频文件名的共享哈希规则
+  export-example-texts.mjs  导出 211 句例句清单到 _example_texts.json
+  gen_example_tts.py      edge-tts 合成例句音频（断点续传、429 退避）
   subset_fonts.py         字体子集化（Fraunces 固定 opsz=48，Manrope 裁字符）
 ```
 
@@ -64,8 +70,10 @@ tools/
 cd site
 npm install                    # 仅首次：安装 terser、csso
 # 改 src/ 下的文件（或 index.html 里的文字 / 首屏占位）
-npm run build                  # 生成 assets/css/*、assets/js/*、sw.js
+npm run build                  # 生成 assets/css/*、assets/js/*、sw.js（含例句 audio 字段标注）
 python tools/subset_fonts.py   # 仅当新增拉丁字符时（需 pip install fonttools brotli）
+# 新增/重做例句点读音频时：
+node tools/export-example-texts.mjs && python tools/gen_example_tts.py
 git add -A && git commit && git push   # 推送到 main 后 GitHub Pages 自动部署
 ```
 

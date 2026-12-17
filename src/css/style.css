@@ -448,6 +448,10 @@ svg { display: block; }
 .example:hover { background: #f7f1e5; border-color: var(--line); }
 .example .ex-i { flex: none; width: 24px; height: 24px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; color: var(--muted); margin-top: 1px; }
 .example .ex-i .ic { width: 13px; height: 13px; }
+.example .ex-play { padding: 0; cursor: pointer; font: inherit; transition: background .18s, color .18s; }
+.example .ex-play:hover { background: var(--green); color: #fff; border-color: var(--green); }
+.example .ex-play.playing { background: var(--green); color: #fff; border-color: var(--green); animation: expulse .9s ease-in-out infinite; }
+@keyframes expulse { 0%,100% { box-shadow: 0 0 0 0 rgba(27,106,74,.35); } 50% { box-shadow: 0 0 0 5px rgba(27,106,74,0); } }
 .example .it-line { font-family: var(--font-display); font-size: 17px; line-height: 1.45; color: var(--ink); }
 .example .it-line b { color: var(--green); font-weight: 600; font-style: italic; }
 .example .zh-line { font-size: 13px; color: var(--muted); margin-top: 2px; line-height: 1.6; }

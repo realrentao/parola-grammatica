@@ -18,6 +18,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { exampleAudioFile } from './example-audio.mjs';
 
 const require = createRequire(import.meta.url);
 const { minify } = require('terser');
@@ -52,6 +53,22 @@ const fullAudio = evalData([path.join(SRC, 'js', 'audio-data.js')], 'GRAMMAR_AUD
 
 if (fullUnits.length !== 34) throw new Error('期望 34 个单元，实际 ' + fullUnits.length);
 if (fullAudio.length !== 41) throw new Error('期望 41 段音频，实际 ' + fullAudio.length);
+
+/* 给课程讲解的独立例句标注 TTS 音频文件名（听力 41 段原声不动）。 */
+let exAudioCount = 0;
+for (const u of fullUnits) {
+  for (const sec of u.ruleSections || []) {
+    for (const b of sec.blocks || []) {
+      if (b.type !== 'examples') continue;
+      for (const it of b.items || []) {
+        if (!it.it) continue;
+        it.audio = exampleAudioFile(it.it);
+        exAudioCount++;
+      }
+    }
+  }
+}
+console.log('  例句 TTS 标注:', exAudioCount);
 
 /* ---------- 2. 生成目录级元数据（首屏只需这些） ---------- */
 const exTotal = ex => (ex.type === 'match' ? ex.pairs.length : ex.items.length);

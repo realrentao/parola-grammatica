@@ -242,6 +242,16 @@
   /* ---------- Audio player ---------- */
   const audioEl = new Audio();
   audioEl.preload = 'metadata';
+  // 课程例句 TTS 用独立播放器，不占用听力进度/倍速；播放例句时暂停听力原声。
+  const exAudio = new Audio();
+  exAudio.preload = 'none';
+  let exPlayingBtn = null;
+  function stopExampleAudio() {
+    try { exAudio.pause(); } catch (e) {}
+    exAudio.currentTime = 0;
+    if (exPlayingBtn) { exPlayingBtn.classList.remove('playing'); exPlayingBtn = null; }
+  }
+  exAudio.addEventListener('ended', stopExampleAudio);
   let currentTrackId = null;
   const SPEEDS = [1, 1.25, 0.75, 1.5];
   let speedIdx = 0;
@@ -261,6 +271,28 @@
   function prefetchSuggested() {
     const next = currentTrackId || (AUDIO.find(a => !(state.audio[a.id] && state.audio[a.id].played)) || {}).id;
     if (next) prefetchAudio(next);
+  }
+  /* 课程例句点读：0.9 倍速意语女声。再点同一句停止，点别的句切换。 */
+  function playExample(btn) {
+    const file = btn.dataset.say;
+    if (!file) return;
+    if (exPlayingBtn === btn && !exAudio.paused) { stopExampleAudio(); return; }
+    if (!audioEl.paused) audioEl.pause(); // 避免例句与听力原声叠播
+    if (exPlayingBtn && exPlayingBtn !== btn) exPlayingBtn.classList.remove('playing');
+    const src = 'assets/audio/ex/' + file;
+    if (exAudio.dataset.src !== src) {
+      exAudio.dataset.src = src;
+      exAudio.src = src;
+      exAudio.playbackRate = 1; // 0.9 倍速已在合成时处理
+    }
+    exAudio.currentTime = 0;
+    exPlayingBtn = btn;
+    btn.classList.add('playing');
+    exAudio.play().catch(() => {
+      btn.classList.remove('playing');
+      if (exPlayingBtn === btn) exPlayingBtn = null;
+      toast('例句音频加载失败，请稍后重试');
+    });
   }
   function setPlayerLoading(on) {
     const p = $('#player'); if (p) p.classList.toggle('loading', !!on);
@@ -409,6 +441,8 @@
     document.addEventListener('click', e => {
       const a = e.target.closest('.side-link');
       if (a) closeSidebar();
+      const say = e.target.closest('[data-say]');
+      if (say) { e.preventDefault(); playExample(say); }
     });
     window.addEventListener('resize', () => { if (window.innerWidth > 920) closeSidebar(); });
   }
@@ -725,7 +759,7 @@
           if (b.type === 'note') return `<div class="rule-note">${b.html}</div>`;
           if (b.type === 'ul') return `<ul class="bullets">${b.items.map(x => `<li>${x}</li>`).join('')}</ul>`;
           if (b.type === 'table') return `<div class="table-wrap"><table class="grammar-table"><thead><tr>${b.head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>${b.rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-          if (b.type === 'examples') return `<div class="examples">${b.items.map(x => `<div class="example"><span class="ex-i">${ico('volume')}</span><div><div class="it-line">${formatItExample(x.it)}</div><div class="zh-line">${esc(x.zh)}</div></div></div>`).join('')}</div>`;
+          if (b.type === 'examples') return `<div class="examples">${b.items.map(x => `<div class="example"><button type="button" class="ex-i ex-play" data-say="${x.audio || ''}" title="播放例句（0.9× 女声）" aria-label="播放例句">${ico('volume')}</button><div><div class="it-line">${formatItExample(x.it)}</div><div class="zh-line">${esc(x.zh)}</div></div></div>`).join('')}</div>`;
           return '';
         }).join('')}
       </div>
