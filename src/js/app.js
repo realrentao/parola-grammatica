@@ -1144,17 +1144,41 @@
     </div>`;
   }
 
-  /* ---------- Track card ---------- */
+  /* ---------- Track card ----------
+     卡片外壳只用 core.js 里的元数据（标题/时长/进度），先渲染、可播放；
+     原文/译文/词汇/小题属于 90KB 全文数据，异步到达后再填入，避免整页卡在下载上。 */
   function trackMeta(t) {
     if (t.unit) { const u = UNIT_BY_ID[t.unit]; return { badge: `${u.level} · 第 ${u.id} 单元`, label: `第 ${u.id} 单元 · ${u.titleZh}` }; }
     return { badge: `Test · ${TEST_LABEL[t.test] || ''}`, label: `自测关 · ${TEST_LABEL[t.test] || ''}` };
+  }
+  function trackPanelInner(t) {
+    if (!t || !t.transcript) return `<div class="panel-pending">${ico('headphones')}原文与小题加载中…</div>`;
+    const q = t.quiz || { q: '', options: [] };
+    return `<div>
+      <div class="transcript-box">
+        <div class="k"><span>${ico('headphones')} 听力原文 · Trascrizione</span><span>Track ${pad2(t.id)}</span></div>
+        <div class="transcript-it">${esc(t.transcript)}</div>
+        <div class="transcript-zh"><span class="zh-tag">中文译文</span>${esc(t.zh || '')}</div>
+      </div>
+      <div class="vocab-list">
+        ${(t.vocab || []).map(v => `<div class="vocab-item"><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>`).join('')}
+      </div>
+    </div>
+    <div class="listen-side">
+      <h4>${ico('target')}听力小题 · Comprensione</h4>
+      <div class="track-q" data-track-q="${t.id}">
+        <div class="qq">${q.q}</div>
+        <div class="choice-list">${(q.options || []).map((o, i) => `<button type="button" class="choice" data-tq-opt="${i}" data-tid="${t.id}"><span class="key">${'ABC'[i] || i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
+        <div class="q-feedback" hidden></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px">建议先听 1–2 遍再作答；答完可再听一遍，核对细节与发音。</p>
+    </div>`;
   }
   function trackCardHTML(t, open) {
     const meta = trackMeta(t);
     const level = t.unit ? UNIT_BY_ID[t.unit].level : TEST_LEVEL[t.test];
     const done = state.audio[t.id] && state.audio[t.id].played;
     const qz = state.audio[t.id] && state.audio[t.id].quiz;
-    const q = t.quiz;
     return `<article class="track-card" data-track="${t.id}" id="track-${t.id}">
       <div class="track-row">
         <div class="track-num">${pad2(t.id)}</div>
@@ -1168,28 +1192,18 @@
           <button class="mini-toggle" type="button" data-expand="${t.id}" aria-expanded="${open ? 'true' : 'false'}" aria-controls="panel-${t.id}"><span>原文与练习</span>${ico('chevron-down')}</button>
         </div>
       </div>
-      <div class="track-panel" id="panel-${t.id}" ${open ? '' : 'hidden'}>
-        <div>
-          <div class="transcript-box">
-            <div class="k"><span>${ico('headphones')} 听力原文 · Trascrizione</span><span>Track ${pad2(t.id)}</span></div>
-            <div class="transcript-it">${esc(t.transcript)}</div>
-            <div class="transcript-zh"><span class="zh-tag">中文译文</span>${esc(t.zh)}</div>
-          </div>
-          <div class="vocab-list">
-            ${t.vocab.map(v => `<div class="vocab-item"><b>${esc(v[0])}</b><span>${esc(v[1])}</span></div>`).join('')}
-          </div>
-        </div>
-        <div class="listen-side">
-          <h4>${ico('target')}听力小题 · Comprensione</h4>
-          <div class="track-q" data-track-q="${t.id}">
-            <div class="qq">${q.q}</div>
-            <div class="choice-list">${q.options.map((o, i) => `<button type="button" class="choice" data-tq-opt="${i}" data-tid="${t.id}"><span class="key">${'ABC'[i] || i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>
-            <div class="q-feedback" hidden></div>
-          </div>
-          <p style="font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:10px">建议先听 1–2 遍再作答；答完可再听一遍，核对细节与发音。</p>
-        </div>
-      </div>
+      <div class="track-panel" id="panel-${t.id}" ${open ? '' : 'hidden'}>${trackPanelInner(t)}</div>
     </article>`;
+  }
+  /* 全文加载完成后，把仍占位的面板替换为真实原文/小题，不重建整页（保留展开与滚动状态）。 */
+  function hydrateAudioPanels() {
+    if (!audioLoaded) return;
+    $$('.track-panel').forEach(panel => {
+      if (!panel.querySelector('.panel-pending')) return;
+      const id = Number((panel.id || '').replace('panel-', ''));
+      const t = AUDIO_BY_ID[id];
+      if (t && t.transcript) panel.innerHTML = trackPanelInner(t);
+    });
   }
   function setupListenCardEvents() {
     document.addEventListener('click', e => {
@@ -1903,15 +1917,16 @@
     const top = parts[0] || '';
     const need = routeNeeds(top, parts);
     const missingLevels = need.levels.filter(l => !loadedLevels[l]);
-    const missingAudio = need.audio && !audioLoaded;
-    if (missingLevels.length || missingAudio) {
+    // 听力全文（90KB）不再阻塞首屏：先用元数据渲染卡片，后台加载完成后填充原文/小题。
+    if (missingLevels.length) {
       showRouteLoading(top, parts);
-      Promise.all(missingLevels.map(loadLevel).concat(need.audio ? [loadAudio()] : []))
+      Promise.all(missingLevels.map(loadLevel))
         .then(() => { if (token === routeToken) renderRouteNow(parts); })
         .catch(() => { if (token === routeToken) showRouteError(); });
       return;
     }
     renderRouteNow(parts);
+    if (need.audio && !audioLoaded) loadAudio().then(hydrateAudioPanels).catch(() => {});
   }
   function renderRouteNow(parts) {
     const top = parts[0] || '';
@@ -2096,6 +2111,8 @@
       const nu = nextUnit();
       const lv = nu ? nu.level : 'A1';
       if (!loadedLevels[lv]) loadLevel(lv).catch(() => {});
+      // 顺带预热 41 段听力全文：进入听力页时原文/小题已就位，避免等待 90KB。
+      if (!audioLoaded) loadAudio().then(hydrateAudioPanels).catch(() => {});
     };
     if ('requestIdleCallback' in window) requestIdleCallback(warm, { timeout: 3500 }); else setTimeout(warm, 1800);
     // Service Worker：再次访问时核心资源直接走本地缓存（也支持离线打开）；file:// 下跳过。

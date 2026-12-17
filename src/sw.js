@@ -1,5 +1,6 @@
 /* PAROLA · Service Worker（构建时由 tools/build.mjs 写入版本号）
-   核心资源：network-first（联网永远拿最新，离线回退缓存）；音频见下。
+   核心资源：network-first（联网永远拿最新，离线回退缓存）；
+   内容脚本：stale-while-revalidate（缓存命中秒开、后台更新）；音频见下。
    音频（assets/audio/，已压为 64kbps 单声道）：缓存命中直接用 ArrayBuffer 合成 206 响应，
    起播无需再次联网，支持重听/拖动/离线；未命中时流式透传网络请求，同时在后台缓存整段。
    页面可在 hover / 展开原文时发 PAROLA_PREFETCH_AUDIO 消息提前缓存。
@@ -104,6 +105,25 @@ self.addEventListener('fetch', event => {
   if (url.pathname.indexOf('/assets/audio/') !== -1) {
     // 仅拦截以合成 Range 响应；不在此时预取，避免与音频流争抢带宽。
     event.respondWith(audioResponse(req, url));
+    return;
+  }
+
+  // 内容脚本（单元正文 / 听力全文）：stale-while-revalidate。
+  // 缓存命中立即返回（慢链路下听力页/讲解页秒开），后台静默拉取更新写入缓存；
+  // 首次无缓存时才等待网络。核心脚本仍走 network-first，避免改了内容看到旧的。
+  if (/\/assets\/js\/(units-[a-z0-9]+\.js|audio-data\.js)$/.test(url.pathname)) {
+    event.respondWith(
+      caches.match(req).then(hit => {
+        const network = fetch(req).then(res => {
+          if (res && res.ok && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        }).catch(() => hit || Response.error());
+        return hit || network;
+      })
+    );
     return;
   }
 
