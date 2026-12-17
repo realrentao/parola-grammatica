@@ -120,6 +120,119 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       items: [
         { q: 'burro · mozzarella · orologio · stazione · acqua · chiave<br>madre · tavolo · passione · estate · nave · treno<br>pensione · impiegato · bicicletta · ora · cane · errore<br>borsa · gente · lavoro · televisione · luce · casa<br>patata · infermiera · ambizione · libro · italiano · cucina<br><br>Il nome è: B ___', a: [['botticelli']], hint: '只保留阳性名词：burro、orologio、tavolo、treno、impiegato、cane、errore、lavoro、libro、italiano。', explain: '阳性名词的首字母依次是 B-O-T-T-I-C-E-L-L-I，即文艺复兴画家 Sandro Botticelli（桑德罗·波提切利）。' }
       ]
+    },
+    {
+      id: '1-8', type: 'fill', title: '看单数，写复数', instruction: '按例子写出名词的复数形式，注意拼写与重音。',
+      items: [
+        { q: 'mano → ___', a: [['mani']], hint: '不规则：a → i', explain: 'la mano（阴性）→ le mani，不写 mane。' },
+        { q: 'computer → ___', a: [['computer']], hint: '外来词不变', explain: 'computer 是外来词，单复数同形：il computer / i computer。' },
+        { q: 'orologio → ___', a: [['orologi']], hint: '-io → -i，只留一个 i', explain: 'orologio → orologi。' },
+        { q: 'amica → ___', a: [['amiche']], hint: '-a → -e', explain: 'amica（阴性）→ amiche。' },
+        { q: 'programma → ___', a: [['programmi']], hint: '-mma → -mi', explain: 'programma → programmi。' },
+        { q: 'radio → ___', a: [['radio']], hint: '以 -io 结尾且重音在前，不变', explain: 'radio 单复数同形：la radio / le radio。' },
+        { q: 'camicia → ___', a: [['camicie']], hint: '-cia → -cie', explain: 'camicia → camicie。' },
+        { q: 'crisi → ___', a: [['crisi']], hint: '以 -si 结尾，不变', explain: 'crisi 单复数同形：la crisi / le crisi。' },
+        { q: 'dito → ___', a: [['dita']], hint: '不规则，且复数变阴性', explain: 'il dito → le dita（手指，复数用阴性）。' }
+      ]
+    },
+    {
+      id: '1-9', type: 'fill', title: '看复数，写单数', instruction: '按例子写出名词的单数形式。',
+      items: [
+        { q: '___ → dentisti', a: [['dentista']], hint: '阴阳同形职业词', explain: 'dentista 阴阳同形，单数 dentista → 复数 dentisti。' },
+        { q: '___ → autobus', a: [['autobus']], hint: '外来词不变', explain: 'autobus 单复数同形。' },
+        { q: '___ → cuoche', a: [['cuoca']], hint: '-e → -a', explain: 'le cuoche → la cuoca（女厨师）。' },
+        { q: '___ → università', a: [['università']], hint: '以 -tà 结尾，不变', explain: 'università 单复数同形。' },
+        { q: '___ → foto', a: [['foto']], hint: '缩略词不变', explain: 'foto 单复数同形。' },
+        { q: '___ → pacchi', a: [['pacco']], hint: '-i → -o', explain: 'i pacchi → il pacco（包裹）。' },
+        { q: '___ → baci', a: [['bacio']], hint: '-i → -io', explain: 'i baci → il bacio（吻）。' },
+        { q: '___ → uova', a: [['uovo']], hint: '不规则：单数阳性、复数阴性', explain: 'l’uovo（阳性单数）→ le uova（阴性复数）。' },
+        { q: '___ → spiagge', a: [['spiaggia']], hint: '-e → -ia', explain: 'le spiagge → la spiaggia（海滩）。' }
+      ]
+    },
+    {
+      id: '1-10', type: 'choice', title: '选出正确的复数', instruction: '每组四个写法里只有一个是正确复数，把它们连起来，能走到意大利最大的湖。',
+      items: [
+        { q: 'sport →', options: ['sports', 'sporte', 'sport', 'sporti'], a: 2, explain: 'sport 是外来词，单复数同形。' },
+        { q: 'pacco →', options: ['pacci', 'pacchi', 'pacche', 'pacchii'], a: 1, explain: '-co → -chi：pacchi。' },
+        { q: 'operaio →', options: ['operaai', 'operae', 'operarie', 'operai'], a: 3, explain: '-io → -ai（重音在 i 上）：operai。' },
+        { q: 'albergo →', options: ['alberghi', 'alberghii', 'alberghe', 'alberge'], a: 0, explain: '-go → -ghi：alberghi。' },
+        { q: 'radio →', options: ['radii', 'radi', 'radio', 'radie'], a: 2, explain: 'radio 单复数同形。' },
+        { q: 'greco →', options: ['grechi', 'greci', 'grecci', 'greche'], a: 1, explain: '-co → -ci：greci。' },
+        { q: 'problema →', options: ['probleme', 'problema', 'problemii', 'problemi'], a: 3, explain: '-ma（希腊语阳性）→ -mi：problemi。' }
+      ]
+    },
+    {
+      id: '1-11', type: 'fill', title: '意大利最大的湖', instruction: '上面选出全部正确复数后，路线会通向意大利最大的湖。写出它的名字。',
+      items: [
+        { q: 'La risposta è: Lago di ___', a: [['garda']], hint: '四个选项：Como / Maggiore / Trasimeno / Garda', explain: 'Lago di Garda（加尔达湖）是意大利面积最大的湖，位于北部。' }
+      ]
+    },
+    {
+      id: '1-12', type: 'choice', title: '海滨城市选词', instruction: '在短文里选出与上下文性数一致的正确名词形式。',
+      items: [
+        { q: 'La ___ è sul mare Adriatico.', options: ['cite', 'città', 'citte'], a: 1, explain: 'città 以 -à 结尾，阴性且单复数同形。' },
+        { q: 'Ha pochi ___ d’inverno, ma d’estate ci sono sempre molti ___.', options: ['abitante / turista', 'abitanti / turisti', 'abitanti / turiste'], a: 1, explain: 'pochi / molti 后接阳性复数：abitanti、turisti。' },
+        { q: '... specialmente ___ e ___.', options: ['tedeschi / slavi', 'tedesco / slavo', 'tedesche / slave'], a: 0, explain: '指人群用阳性复数：tedeschi（德国人）、slavi（斯拉夫人）。' },
+        { q: 'Ci sono molte ___ private e pubbliche.', options: ['spiaggia', 'spiagge', 'spiaggie'], a: 1, explain: 'molte 后接阴性复数：spiagge（拼写是 -gge，不是 -ggie）。' },
+        { q: '... lunghe e con ___ e ___ che giocano con la sabbia.', options: ['sabbia / bambini', 'sabbie / bambino', 'sabbia / bambino'], a: 0, explain: 'sabbia（沙子，阴性单数）+ bambini（复数，孩子们）。' },
+        { q: '... ragazzi e ___ che giocano con il pallone e ___ al sole.', options: ['ragazza / persone', 'ragazze / persona', 'ragazza / persona'], a: 0, explain: 'ragazza（单数，一个女孩）+ persone（复数，人们）。' },
+        { q: 'La sera aprono i ___ e le ___.', options: ['ristorante / discoteca', 'ristoranti / discoteche', 'ristoranti / discoteca'], a: 1, explain: 'i + 阳性复数 ristoranti；le + 阴性复数 discoteche。' },
+        { q: '... e i bar ... la ___ è lunghissima e divertentissima!', options: ['notti', 'notte', 'le notte'], a: 1, explain: 'la 后接阴性单数：notte（夜晚）。' }
+      ]
+    },
+    {
+      id: '1-13', type: 'choice', title: '选出正确的词', instruction: '选出每个句子的正确单词，首字母会拼出上面那座海滨城市的名字。',
+      items: [
+        { q: 'La capitale d’Italia è Torino / Milano / <span class="it">Roma</span>.', options: ['Torino', 'Milano', 'Roma', 'Napoli'], a: 2, explain: '意大利首都是 Roma，首字母 R。' },
+        { q: 'La vespa è un’automobile / <span class="it">un insetto</span> / un cibo.', options: ['un automobile', 'un insetto', 'un cibo', 'un animale'], a: 1, explain: 'vespa 是黄蜂，也是一种小型摩托车；此处取“昆虫”un insetto，首字母 I。' },
+        { q: 'Il Tirreno è un lago / <span class="it">un mare</span> / un fiume.', options: ['un lago', 'un fiume', 'un mare', 'un monte'], a: 2, explain: '第勒尼安海是海洋 un mare，首字母 M。' },
+        { q: 'La Sardegna è <span class="it">un’isola</span> / una città / una nazione.', options: ['una città', 'un’isola', 'una nazione', 'una regione'], a: 1, explain: '撒丁岛是岛屿 un’isola，首字母 I。' },
+        { q: 'Dopo la sera viene il giorno / <span class="it">la notte</span> / la mattina.', options: ['il giorno', 'la mattina', 'la notte', 'il pomeriggio'], a: 2, explain: '傍晚之后是夜晚 la notte，首字母 N。' },
+        { q: 'Un’isola vicina a Capri è <span class="it">Ischia</span> / Sicilia / Elba.', options: ['Sicilia', 'Elba', 'Ischia', 'Sardegna'], a: 2, explain: '卡普里附近的岛是 Ischia（伊斯基亚），首字母 I。' }
+      ]
+    },
+    {
+      id: '1-14', type: 'fill', title: '拼出城市名', instruction: '把上面 6 个正确单词的首字母按顺序拼起来，就是那座海滨城市的名字。',
+      items: [
+        { q: 'R-I-M-I-N-I → ___', a: [['rimini']], hint: 'Roma · Insetto · Mare · Isola · Notte · Ischia', explain: 'RIMINI（里米尼）：亚得里亚海边的海滨城市，正是前面短文描述的那座城市。' }
+      ]
+    },
+    {
+      id: '1-15', type: 'fill', title: 'Marco 的购物单', instruction: '按例子写出各名词的复数形式。',
+      items: [
+        { q: '2 (fiasco) ___ di vino', a: [['fiaschi']], hint: '-co → -chi', explain: 'il fiasco → i fiaschi（酒瓶）。' },
+        { q: '3 (salsiccia) ___', a: [['salsicce']], hint: '-cia → -ce', explain: 'la salsiccia → le salsicce（香肠）。' },
+        { q: '6 (arancia) ___', a: [['arance']], hint: '-cia → -ce', explain: 'l’arancia → le arance（橙子）。' },
+        { q: '2 (pacco) ___ di pasta', a: [['pacchi']], hint: '-co → -chi', explain: 'il pacco → i pacchi（包裹）。' },
+        { q: '4 (yogurt) ___', a: [['yogurt']], hint: '外来词不变', explain: 'yogurt 单复数同形。' },
+        { q: '2 (gelato) ___', a: [['gelati']], hint: '-o → -i', explain: 'il gelato → i gelati（冰淇淋）。' },
+        { q: '1 kg di (asparago) ___', a: [['asparagi']], hint: '-go → -gi', explain: 'l’asparago → gli asparagi（芦笋）。' },
+        { q: '6 (pesca) ___', a: [['pesche']], hint: '-ca → -che', explain: 'la pesca → le pesche（桃子）。' },
+        { q: '4 (ananas) ___', a: [['ananas']], hint: '外来词不变', explain: 'ananas 单复数同形。' },
+        { q: '1 kg di (ciliegia) ___', a: [['ciliegie']], hint: '-ia → -ie', explain: 'la ciliegia → le ciliegie（樱桃）。' }
+      ]
+    },
+    {
+      id: '1-16', type: 'fill', title: '补全缺失的字母', instruction: '名词的复数形式缺了几个字母，把它们补全。',
+      items: [
+        { q: 'spiaggia → sp___agge', a: [['i']], hint: 'spiagge', explain: 'spiaggia → spiagge，缺字母 i。' },
+        { q: 'problema → problem___', a: [['i']], hint: 'problemi', explain: 'problema → problemi，缺字母 i。' },
+        { q: 'poeta → p___eti', a: [['o']], hint: 'poeti', explain: 'poeta → poeti，缺字母 o。' },
+        { q: 'autobus → a___tobus', a: [['u']], hint: 'autobus 不变', explain: 'autobus 单复数同形，缺字母 u。' },
+        { q: 'film → ___ilm', a: [['f']], hint: 'film 不变', explain: 'film 单复数同形，缺字母 f。' },
+        { q: 'università → universit___', a: [['à']], hint: 'università 不变', explain: 'università 单复数同形，缺重音字母 à。' },
+        { q: 'moglie → mo___li', a: [['g']], hint: 'mogli', explain: 'moglie → mogli，缺字母 g。' },
+        { q: 'superficie → superfic___', a: [['i']], hint: 'superfici', explain: 'superficie → superfici，缺字母 i。' },
+        { q: 'serie → ser___e', a: [['i']], hint: 'serie 不变', explain: 'serie 单复数同形，缺字母 i。' },
+        { q: 'cinema → cine___', a: [['ma']], hint: 'cinema 不变', explain: 'cinema 单复数同形，缺字母 ma。' },
+        { q: 'foto → f___to', a: [['o']], hint: 'foto 不变', explain: 'foto 单复数同形，缺字母 o。' },
+        { q: 'radio → radi___', a: [['o']], hint: 'radio 不变', explain: 'radio 单复数同形，缺字母 o。' },
+        { q: 'mano → ___ani', a: [['m']], hint: 'mani', explain: 'mano → mani，缺字母 m。' },
+        { q: 'valigia → valig___e', a: [['i']], hint: 'valigie', explain: 'valigia → valigie，缺字母 i。' },
+        { q: 'banca → banc___e', a: [['h']], hint: 'banche', explain: 'banca → banche，缺字母 h。' },
+        { q: 'amico → ami___i', a: [['c']], hint: 'amici', explain: 'amico → amici，缺字母 c。' },
+        { q: 'amica → amich___', a: [['e']], hint: 'amiche', explain: 'amica → amiche，缺字母 e。' }
+      ]
     }
   ],
   quiz: [
