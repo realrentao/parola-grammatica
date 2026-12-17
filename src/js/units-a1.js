@@ -150,7 +150,7 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '1-10', type: 'choice', title: '选出正确的复数', instruction: '每组四个写法里只有一个是正确复数，把它们连起来，能走到意大利最大的湖。',
+      id: '1-10', type: 'chain', mode: 'path', title: '选出正确的复数 · 走到意大利最大的湖', instruction: '每组四个写法里只有一个是正确复数。每答对一题，通往湖的小路就亮起一段；七段全亮，就能走到终点。最后写出那座湖的名字。',
       items: [
         { q: 'sport →', options: ['sports', 'sporte', 'sport', 'sporti'], a: 2, explain: 'sport 是外来词，单复数同形。' },
         { q: 'pacco →', options: ['pacci', 'pacchi', 'pacche', 'pacchii'], a: 1, explain: '-co → -chi：pacchi。' },
@@ -159,13 +159,13 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
         { q: 'radio →', options: ['radii', 'radi', 'radio', 'radie'], a: 2, explain: 'radio 单复数同形。' },
         { q: 'greco →', options: ['grechi', 'greci', 'grecci', 'greche'], a: 1, explain: '-co → -ci：greci。' },
         { q: 'problema →', options: ['probleme', 'problema', 'problemii', 'problemi'], a: 3, explain: '-ma（希腊语阳性）→ -mi：problemi。' }
-      ]
-    },
-    {
-      id: '1-11', type: 'fill', title: '意大利最大的湖', instruction: '上面选出全部正确复数后，路线会通向意大利最大的湖。写出它的名字。',
-      items: [
-        { q: 'La risposta è: Lago di ___', a: [['garda']], hint: '四个选项：Como / Maggiore / Trasimeno / Garda', explain: 'Lago di Garda（加尔达湖）是意大利面积最大的湖，位于北部。' }
-      ]
+      ],
+      finale: {
+        q: '小路尽头是意大利最大的湖：Lago di ___',
+        a: [['garda']],
+        hint: 'Como / Maggiore / Trasimeno / Garda，四选一。',
+        explain: 'Lago di Garda（加尔达湖）是意大利面积最大的湖，位于北部。'
+      }
     },
     {
       id: '1-12', type: 'choice', title: '海滨城市选词', instruction: '在短文里选出与上下文性数一致的正确名词形式。',
@@ -181,21 +181,21 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '1-13', type: 'choice', title: '选出正确的词', instruction: '选出每个句子的正确单词，首字母会拼出上面那座海滨城市的名字。',
+      id: '1-13', type: 'chain', mode: 'acrostic', title: '选出正确的词 · 拼出一座海滨城市', instruction: '选出每个句子的正确单词。每答对一题，它的首字母就会亮起一格；六个字母全部点亮，会拼出前面短文描述的那座海滨城市。最后写出城市名。',
       items: [
-        { q: 'La capitale d’Italia è Torino / Milano / <span class="it">Roma</span>.', options: ['Torino', 'Milano', 'Roma', 'Napoli'], a: 2, explain: '意大利首都是 Roma，首字母 R。' },
-        { q: 'La vespa è un’automobile / <span class="it">un insetto</span> / un cibo.', options: ['un automobile', 'un insetto', 'un cibo', 'un animale'], a: 1, explain: 'vespa 是黄蜂，也是一种小型摩托车；此处取“昆虫”un insetto，首字母 I。' },
-        { q: 'Il Tirreno è un lago / <span class="it">un mare</span> / un fiume.', options: ['un lago', 'un fiume', 'un mare', 'un monte'], a: 2, explain: '第勒尼安海是海洋 un mare，首字母 M。' },
-        { q: 'La Sardegna è <span class="it">un’isola</span> / una città / una nazione.', options: ['una città', 'un’isola', 'una nazione', 'una regione'], a: 1, explain: '撒丁岛是岛屿 un’isola，首字母 I。' },
-        { q: 'Dopo la sera viene il giorno / <span class="it">la notte</span> / la mattina.', options: ['il giorno', 'la mattina', 'la notte', 'il pomeriggio'], a: 2, explain: '傍晚之后是夜晚 la notte，首字母 N。' },
-        { q: 'Un’isola vicina a Capri è <span class="it">Ischia</span> / Sicilia / Elba.', options: ['Sicilia', 'Elba', 'Ischia', 'Sardegna'], a: 2, explain: '卡普里附近的岛是 Ischia（伊斯基亚），首字母 I。' }
-      ]
-    },
-    {
-      id: '1-14', type: 'fill', title: '拼出城市名', instruction: '把上面 6 个正确单词的首字母按顺序拼起来，就是那座海滨城市的名字。',
-      items: [
-        { q: 'R-I-M-I-N-I → ___', a: [['rimini']], hint: 'Roma · Insetto · Mare · Isola · Notte · Ischia', explain: 'RIMINI（里米尼）：亚得里亚海边的海滨城市，正是前面短文描述的那座城市。' }
-      ]
+        { q: 'La capitale d’Italia è Torino / Milano / <span class="it">Roma</span>.', options: ['Torino', 'Milano', 'Roma', 'Napoli'], a: 2, reveal: 'R', explain: '意大利首都是 Roma，首字母 R。' },
+        { q: 'La vespa è un’automobile / <span class="it">un insetto</span> / un cibo.', options: ['un automobile', 'un insetto', 'un cibo', 'un animale'], a: 1, reveal: 'I', explain: 'vespa 是黄蜂，也是一种小型摩托车；此处取“昆虫”un insetto，首字母 I。' },
+        { q: 'Il Tirreno è un lago / <span class="it">un mare</span> / un fiume.', options: ['un lago', 'un fiume', 'un mare', 'un monte'], a: 2, reveal: 'M', explain: '第勒尼安海是海洋 un mare，首字母 M。' },
+        { q: 'La Sardegna è <span class="it">un’isola</span> / una città / una nazione.', options: ['una città', 'un’isola', 'una nazione', 'una regione'], a: 1, reveal: 'I', explain: '撒丁岛是岛屿 un’isola，首字母 I。' },
+        { q: 'Dopo la sera viene il giorno / <span class="it">la notte</span> / la mattina.', options: ['il giorno', 'la mattina', 'la notte', 'il pomeriggio'], a: 2, reveal: 'N', explain: '傍晚之后是夜晚 la notte，首字母 N。' },
+        { q: 'Un’isola vicina a Capri è <span class="it">Ischia</span> / Sicilia / Elba.', options: ['Sicilia', 'Elba', 'Ischia', 'Sardegna'], a: 2, reveal: 'I', explain: '卡普里附近的岛是 Ischia（伊斯基亚），首字母 I。' }
+      ],
+      finale: {
+        q: '点亮的首字母拼出的海滨城市是 ___',
+        a: [['rimini']],
+        hint: '亚得里亚海边的城市；把上面六个首字母按顺序连起来读。',
+        explain: 'RIMINI（里米尼）：亚得里亚海边的海滨城市，正是前面短文描述的那座城市。'
+      }
     },
     {
       id: '1-15', type: 'fill', title: 'Marco 的购物单', instruction: '按例子写出各名词的复数形式。',

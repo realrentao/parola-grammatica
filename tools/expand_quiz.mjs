@@ -29,8 +29,8 @@ function buildCandidates(u) {
   const seen = new Set((u.quiz || []).map(q => strip(q.q)));
   const add = q => { const k = strip(q.q); if (!k || seen.has(k)) return; seen.add(k); cands.push(q); };
 
-  // 1) exercises choice -> quiz choice（结构完全兼容，直接复用）
-  for (const ex of u.exercises || []) if (ex.type === 'choice') for (const it of ex.items || []) {
+  // 1) exercises choice / chain 的选择步 -> quiz choice（结构完全兼容，直接复用）
+  for (const ex of u.exercises || []) if (ex.type === 'choice' || ex.type === 'chain') for (const it of ex.items || []) {
     if (Array.isArray(it.options) && it.options.length >= 2 && it.a >= 0 && it.a < it.options.length)
       add({ q: it.q, options: it.options.slice(), a: it.a, explain: it.explain || '' });
   }

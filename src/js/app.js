@@ -129,7 +129,7 @@
   function unitLabel(u) { return `第 ${u.id} 单元 · ${u.titleZh}`; }
 
   /* ---------- Progress helpers ---------- */
-  function exTotal(ex) { return ex.n != null ? ex.n : (ex.type === 'match' ? ex.pairs.length : ex.items.length); }
+  function exTotal(ex) { return ex.n != null ? ex.n : (ex.type === 'match' ? ex.pairs.length : ex.type === 'chain' ? ex.items.length + 1 : ex.items.length); }
   function unitAudio(u) { return AUDIO.find(a => a.unit === u.id); }
   function unitProgress(u) {
     let p = 0;
@@ -816,10 +816,11 @@
     if (ex.type === 'match') return renderMatchExercise(u, ex, rec);
     if (ex.type === 'order') return renderOrderExercise(u, ex, rec);
     if (ex.type === 'fill') return renderFillExercise(u, ex, rec);
+    if (ex.type === 'chain') return renderChainExercise(u, ex, rec);
     return renderChoiceExercise(u, ex, rec);
   }
   function exHeadHTML(ex) {
-    const tag = { choice: ['check-circle', '选择'], fill: ['pen', '填空'], order: ['layers', '组句'], match: ['layers', '配对'] }[ex.type] || ['pen', '练习'];
+    const tag = { choice: ['check-circle', '选择'], fill: ['pen', '填空'], order: ['layers', '组句'], match: ['layers', '配对'], chain: ['sparkles', '闯关'] }[ex.type] || ['pen', '练习'];
     const total = exTotal(ex);
     return `<div class="ex-head"><span class="ex-tag">${ico(tag[0])}${tag[1]}</span><div><h3>${esc(ex.title)}</h3></div></div>
       <p class="ex-instruction">${ex.instruction}</p>`;
@@ -836,6 +837,39 @@
         <div class="q-body">${choiceListHTML(it.options)}<div class="q-feedback" hidden></div></div>
       </div>`).join('')}</div>
       <div class="ex-foot"><div class="ex-score" data-score>${exScoreText(rec, ex.items.length)}</div><div class="actions"><button class="btn btn-ghost btn-sm" data-act="reset">${ico('rotate')}重做本组</button><button class="btn btn-primary btn-sm" data-act="check-all">${ico('check')}检查本组</button></div></div>
+    </div>`;
+  }
+  function renderChainExercise(u, ex, rec) {
+    const key = exKey(u.id, ex.id);
+    const mode = ex.mode === 'acrostic' ? 'acrostic' : 'path';
+    // 线索格：acrostic 显示每答对一题点亮一个首字母；path 显示答对进度圆点。
+    const rail = mode === 'acrostic'
+      ? `<div class="chain-rail" data-chain-rail aria-label="首字母线索">${ex.items.map((it, i) => `<span class="chain-cell" data-step="${i}" data-reveal="${esc(it.reveal || '?')}">?</span>`).join('')}</div>`
+      : `<div class="chain-rail path" data-chain-rail aria-label="路线进度">${ex.items.map((_, i) => `<span class="chain-node" data-step="${i}"></span>${i < ex.items.length - 1 ? '<span class="chain-link"></span>' : '<span class="chain-flag">🏁</span>'}`).join('')}</div>`;
+    const railTip = mode === 'acrostic'
+      ? `点亮 <b>0/${ex.items.length}</b> 个首字母`
+      : `路线已点亮 <b>0/${ex.items.length}</b> 段`;
+    return `<div class="ex-card chain-card" data-ex="${key}" data-type="chain" data-mode="${mode}">
+      ${exHeadHTML(ex)}
+      <div class="chain-board">
+        <div class="chain-rail-wrap">${rail}<div class="chain-rail-tip" data-rail-tip>${railTip}</div></div>
+        <div class="ex-list">${ex.items.map((it, i) => `<div class="q-item chain-step" data-idx="${i}">
+          <div class="q-prompt"><span class="qn">${i + 1}</span><div>${it.q}</div></div>
+          <div class="q-body">${choiceListHTML(it.options)}<div class="q-feedback" hidden></div></div>
+        </div>`).join('')}</div>
+        <div class="chain-finale" data-chain-finale>
+          <div class="chain-finale-badge">${ico('flag')} 终点 · ${mode === 'acrostic' ? '拼出城市名' : '走出湖名'}</div>
+          <div class="q-item" data-idx="${ex.items.length}">
+            <div class="q-prompt"><span class="qn">★</span><div>${blanksHTML(ex.finale)}</div></div>
+            <div class="q-body">
+              <div class="q-actions"><button class="btn btn-soft btn-sm" data-act="check-one">${ico('check')}检查</button><button class="hint-btn" data-act="hint" type="button">${ico('bulb')} 提示</button></div>
+              <div class="hint-text" hidden>提示：${esc(ex.finale.hint || '')}</div>
+              <div class="q-feedback" hidden></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="ex-foot"><div class="ex-score" data-score>${exScoreText(rec, ex.items.length + 1)}</div><div class="actions"><button class="btn btn-ghost btn-sm" data-act="reset">${ico('rotate')}重做本组</button><button class="btn btn-primary btn-sm" data-act="check-all">${ico('check')}检查本组</button></div></div>
     </div>`;
   }
   function blanksHTML(it) {
@@ -948,6 +982,62 @@
     fb.className = 'q-feedback ' + (ok ? 'ok' : 'err');
     fb.innerHTML = `${ico(ok ? 'check-circle' : 'x-circle')}<div>${ok ? 'Esatto! ' : ''}${text}</div>`;
   }
+  /* chain 闯关题：判一步选择题，答对则点亮对应线索格（首字母/路径圆点）。 */
+  function checkChainStep(qEl, it, litIndex) {
+    if (qEl.classList.contains('correct') || qEl.classList.contains('wrong')) return false;
+    const sel = qEl.querySelector('.choice.selected');
+    const choices = $$('.choice', qEl);
+    choices.forEach(c => c.disabled = true);
+    let ok = false;
+    if (!sel) {
+      qEl.classList.add('wrong'); choices[it.a].classList.add('reveal-ok');
+      choiceFeedback(qEl, false, `未作答。正确答案是 <b>${'ABCD'[it.a]}</b>。${it.explain || ''}`);
+    } else {
+      const ans = Number(sel.dataset.opt);
+      ok = ans === it.a;
+      if (ok) { qEl.classList.add('correct'); choiceFeedback(qEl, true, it.explain || ''); }
+      else { qEl.classList.add('wrong'); sel.classList.remove('selected'); choices[it.a].classList.add('reveal-ok'); choiceFeedback(qEl, false, `正确答案是 <b>${'ABCD'[it.a]}</b>。${it.explain || ''}`); }
+    }
+    if (ok) {
+      const card = qEl.closest('.chain-card');
+      const target = card && card.querySelector(`[data-chain-rail] [data-step="${litIndex}"]`);
+      if (target) {
+        target.classList.add('lit');
+        if (card.dataset.mode === 'acrostic') target.textContent = target.dataset.reveal || '?';
+      }
+      if (card) {
+        const lit = card.querySelectorAll('[data-chain-rail] .lit').length;
+        const tip = card.querySelector('[data-rail-tip]');
+        const total = card.querySelectorAll('.chain-step').length;
+        if (tip) tip.innerHTML = `${card.dataset.mode === 'acrostic' ? '点亮' : '路线已点亮'} <b>${lit}/${total}</b>${card.dataset.mode === 'acrostic' ? ' 个首字母' : ' 段'}`;
+      }
+    }
+    return ok;
+  }
+  function checkChainCard(card) {
+    const [uid, exid] = card.dataset.ex.split(':');
+    const ex = UNIT_BY_ID[Number(uid)].exercises.find(e => e.id === exid);
+    const steps = $$('.chain-step', card);
+    let allAnswered = true, litCount = 0;
+    steps.forEach((qEl, i) => {
+      if (qEl.classList.contains('correct')) { litCount++; return; }
+      if (!qEl.querySelector('.choice.selected')) allAnswered = false;
+      if (checkChainStep(qEl, ex.items[i], i)) litCount++;
+    });
+    // 终点填空
+    const finaleEl = card.querySelector('[data-chain-finale] .q-item');
+    const finaleOk = finaleEl && !finaleEl.classList.contains('correct') && !finaleEl.classList.contains('wrong')
+      ? checkFillItem(finaleEl, ex.finale) : finaleEl && finaleEl.classList.contains('correct');
+    // 全部选择题答对后，把线索完整显示（acrostic 拼出城市名，path 显示终点达成）
+    if (litCount === ex.items.length) {
+      const rail = card.querySelector('[data-chain-rail]');
+      if (rail) rail.classList.add('complete');
+    }
+    updateExerciseScore(card);
+    const corr = card.querySelectorAll('.chain-step.correct').length + (finaleOk ? 1 : 0);
+    const total = ex.items.length + 1;
+    if (allAnswered) toast(corr === total ? '闯关成功，Bravissimo!' : `答对 ${corr} / ${total}，看看线索再试一次`, corr === total ? 'sparkles' : 'bulb');
+  }
   function checkChoiceCard(card, unitId) {
     const key = card.dataset.ex;
     const [uid, exid] = key.split(':');
@@ -1054,6 +1144,7 @@
         if (type === 'choice') checkChoiceCard(card);
         else if (type === 'fill') checkFillCard(card);
         else if (type === 'order') checkOrderCard(card);
+        else if (type === 'chain') checkChainCard(card);
         return;
       }
       if (act === 'check-one') {
@@ -1062,7 +1153,8 @@
         const [uid, exid] = card.dataset.ex.split(':');
         const ex = UNIT_BY_ID[Number(uid)].exercises.find(x => x.id === exid);
         if (type === 'fill') { checkFillItem(qEl, ex.items[idx]); updateExerciseScore(card); }
-        if (type === 'order') { checkOrderItem(qEl, ex.items[idx]); updateExerciseScore(card); }
+        else if (type === 'order') { checkOrderItem(qEl, ex.items[idx]); updateExerciseScore(card); }
+        else if (type === 'chain') { checkFillItem(qEl, ex.finale); updateExerciseScore(card); }
         return;
       }
       if (act === 'clear') {
@@ -1073,7 +1165,7 @@
         return;
       }
     }
-    if (type === 'choice' && e.target.closest('.choice')) {
+    if ((type === 'choice' || type === 'chain') && e.target.closest('.choice')) {
       const btn = e.target.closest('.choice');
       if (btn.disabled) return;
       const qEl = btn.closest('.q-item');

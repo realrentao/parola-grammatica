@@ -71,7 +71,7 @@ for (const u of fullUnits) {
 console.log('  例句 TTS 标注:', exAudioCount);
 
 /* ---------- 2. 生成目录级元数据（首屏只需这些） ---------- */
-const exTotal = ex => (ex.type === 'match' ? ex.pairs.length : ex.items.length);
+const exTotal = ex => (ex.type === 'match' ? ex.pairs.length : ex.type === 'chain' ? ex.items.length + 1 : ex.items.length);
 const unitMeta = fullUnits.map(u => ({
   id: u.id, level: u.level, titleIt: u.titleIt, titleZh: u.titleZh,
   tagline: u.tagline, minutes: u.minutes,
