@@ -18,6 +18,7 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { buildImaHTML } from './build-ima.mjs';
 
 const require = createRequire(import.meta.url);
 const { minify } = require('terser');
@@ -96,6 +97,10 @@ for (const lv of LEVEL_FILES) {
 
 /* ---------- 5. 听力全文（懒加载） ---------- */
 write('js/audio-data.js', `window.GRAMMAR_AUDIO_FULL=${JSON.stringify(fullAudio)};`);
+
+/* ---------- 5.5 ima 知识库专用单文件静态页 ---------- */
+// 零 JS / 零外链字体 / 全文内联，供 ima 抓取快照与内置浏览器秒开。
+write('../ima/index.html', buildImaHTML(fullUnits, fullAudio));
 
 /* ---------- 6. app.css（压缩样式） + fonts.css（base64 内嵌字体子集，异步加载） ---------- */
 const b64 = name => fs.readFileSync(path.join(OUT, 'fonts', name)).toString('base64');

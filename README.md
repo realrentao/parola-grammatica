@@ -29,13 +29,24 @@
 - **Service Worker**：首次访问后核心资源写入本地缓存，再次访问直接命中缓存（近乎零等待），并支持离线查看已缓存内容。资源改动后重新 `npm run build` 即会更换缓存版本号。
 - **听力音频**：41 段原声从 192kbps 立体声重编码为 **64kbps 单声道 44.1kHz**（78MB → 26MB，时长不变），弱网下流式播放所需带宽降到约 8KB/s。SW 在稳定播放 4 秒后 / 鼠标悬停 / 展开原文时串行后台缓存整段（不与起播请求抢带宽），缓存命中后合成 206 响应直接起播，重听、拖动进度和离线收听都不再走网络；未命中时保持流式播放，不等待整段下载。切轨时播放器显示缓冲指示，加载失败给出提示。
 
+## ima 知识库专用版
+
+**导入地址：https://realrentao.github.io/parola-grammatica/ima/**
+
+`ima/index.html` 是构建脚本生成的**单文件静态快照**：零 JavaScript、零外链字体、零动态请求，34 单元讲解 / 练习答案 / 单元测验答案、41 段听力原文与小题全部内联（约 500KB，gzip 后约 120KB）。ima 抓取后得到完整正文，在 ima 内置浏览器里打开不需要执行应用脚本，首屏直接是全文。
+
+- 普通浏览器仍用主页；从 ima 跳转、UA 含 `ima`，或手动给主页网址加 `?ima=1` 时，会自动切到 `/ima/`。
+- ima 知识库收录的是**抓取时的静态快照**，不会随源站自动更新。源站更新后，需要在 ima 里删除旧条目，再重新导入上面的地址。
+- `ima/` 页面里的音频链接指向 `../assets/audio/trackNN.mp3`；做题、进度记录和连续播放请回完整互动版。
+
 ## 目录结构
 
 ```
-index.html                页面外壳 + 首屏占位（加载 app.css 与 core.js）
+index.html                页面外壳 + 首屏占位（加载 app.css 与 core.js；识别 ima 客户端）
 favicon.svg
 sw.js                     Service Worker（构建时写入缓存版本号）
 package.json              构建依赖（terser / csso）
+ima/index.html            ima 知识库专用单文件静态页（构建生成，勿手改）
 
 assets/                   —— 构建产物 + 静态资源，直接上线 ——
   css/app.css             压缩后的全部样式
@@ -54,7 +65,8 @@ src/                      —— 源码，改内容改这里 ——
   sw.js                   Service Worker 源码（__VERSION__ 占位）
 
 tools/
-  build.mjs               打包：压缩 JS/CSS、拆分懒加载块、内嵌字体、生成 sw.js
+  build.mjs               打包：压缩 JS/CSS、拆分懒加载块、内嵌字体、生成 sw.js 与 ima 静态页
+  build-ima.mjs           ima 单文件静态页渲染器（单元/练习/听力全文内联）
   subset_fonts.py         字体子集化（Fraunces 固定 opsz=48，Manrope 裁字符）
 ```
 
@@ -64,12 +76,12 @@ tools/
 cd site
 npm install                    # 仅首次：安装 terser、csso
 # 改 src/ 下的文件（或 index.html 里的文字 / 首屏占位）
-npm run build                  # 生成 assets/css/*、assets/js/*、sw.js
+npm run build                  # 生成 assets/css/*、assets/js/*、sw.js、ima/index.html
 python tools/subset_fonts.py   # 仅当新增拉丁字符时（需 pip install fonttools brotli）
 git add -A && git commit && git push   # 推送到 main 后 GitHub Pages 自动部署
 ```
 
-> 注意：直接编辑 `assets/` 下的 `app.css`、`fonts.css`、`core.js`、`units-*.js`、`audio-data.js` 或 `sw.js`，下次构建会被覆盖；请改 `src/`。
+> 注意：直接编辑 `assets/` 下的 `app.css`、`fonts.css`、`core.js`、`units-*.js`、`audio-data.js`，或 `sw.js`、`ima/index.html`，下次构建会被覆盖；请改 `src/` 或 `tools/build-ima.mjs`。
 
 ## 本地打开
 
