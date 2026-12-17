@@ -246,6 +246,26 @@
   const SPEEDS = [1, 1.25, 0.75, 1.5];
   let speedIdx = 0;
 
+  /* 音频预取：Service Worker 在后台缓存整段，命中后点击即播、重听不再走网络。
+     每次进入听力页重置预算，避免用户划过整页时产生过多下载。 */
+  const prefetched = new Set();
+  let prefetchBudget = 4;
+  function prefetchAudio(id) {
+    if (!id || prefetched.has(id) || prefetchBudget <= 0) return;
+    const sw = ('serviceWorker' in navigator) && navigator.serviceWorker.controller;
+    if (!sw) return;
+    prefetched.add(id); prefetchBudget--;
+    try { sw.postMessage({ type: 'PAROLA_PREFETCH_AUDIO', id: Number(id) }); } catch (e) {}
+  }
+  function prefetchSuggested() {
+    const next = currentTrackId || (AUDIO.find(a => !(state.audio[a.id] && state.audio[a.id].played)) || {}).id;
+    if (next) prefetchAudio(next);
+  }
+  function setPlayerLoading(on) {
+    const p = $('#player'); if (p) p.classList.toggle('loading', !!on);
+    const pp = $('#playerPlay'); if (pp) pp.classList.toggle('is-loading', !!on);
+  }
+
   function playTrack(id, forcePlay = true) {
     const t = AUDIO_BY_ID[id];
     if (!t) return;
@@ -260,8 +280,12 @@
     audioEl.playbackRate = SPEEDS[speedIdx];
     audioEl.currentTime = 0;
     $('#player').classList.add('show');
+    $('#playerRail').style.width = '0%';
+    $('#playerRange').value = 0;
+    $('#playerCur').textContent = '0:00';
     renderPlayerInfo();
     updatePlayUI();
+    setPlayerLoading(true);
     audioEl.play().catch(() => {});
   }
   function renderPlayerInfo() {
@@ -299,8 +323,17 @@
       updateChrome();
     }
   }
-  audioEl.addEventListener('play', () => { if (currentTrackId) audioMarkPlayed(currentTrackId); updatePlayUI(); refreshUnitProgressUI(); });
+  audioEl.addEventListener('play', () => { if (currentTrackId) audioMarkPlayed(currentTrackId); setPlayerLoading(false); updatePlayUI(); refreshUnitProgressUI(); });
   audioEl.addEventListener('pause', updatePlayUI);
+  audioEl.addEventListener('waiting', () => setPlayerLoading(true));
+  audioEl.addEventListener('canplay', () => { setPlayerLoading(false); updatePlayUI(); });
+  audioEl.addEventListener('playing', () => { setPlayerLoading(false); updatePlayUI(); });
+  audioEl.addEventListener('error', () => {
+    setPlayerLoading(false);
+    if (!currentTrackId) return;
+    const t = AUDIO_BY_ID[currentTrackId];
+    toast(t ? `音频「${t.title}」加载失败，请检查网络后重试` : '音频加载失败，请检查网络后重试', 'info');
+  });
   audioEl.addEventListener('ended', () => {
     updatePlayUI();
     $('#playerRail').style.width = '100%';
@@ -330,8 +363,9 @@
       renderPlayerInfo();
     });
     $('#playerClose').addEventListener('click', () => {
-      audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load();
       currentTrackId = null;
+      setPlayerLoading(false);
+      audioEl.pause(); audioEl.removeAttribute('src'); audioEl.load();
       $('#player').classList.remove('show');
       updatePlayUI();
     });
@@ -1119,6 +1153,7 @@
         const id = exp.dataset.expand;
         const panel = document.getElementById('panel-' + id);
         if (!panel) return;
+        prefetchAudio(Number(id)); // 展开原文说明用户要听这段，提前缓存整段
         const isOpen = !panel.hidden;
         panel.hidden = isOpen;
         exp.setAttribute('aria-expanded', String(!isOpen));
@@ -1854,10 +1889,34 @@
       window.scrollTo({ top: 0, behavior: 'auto' });
       updateChrome();
     }
+    // 听力页就绪后：空闲预取下一段要听的音频（有 SW 时才生效，首次点击即可秒开）
+    if (top === 'listening' || (top === 'unit' && (parts[2] || 'learn') === 'listening')) {
+      prefetchBudget = 4;
+      if ('requestIdleCallback' in window) requestIdleCallback(prefetchSuggested, { timeout: 2200 });
+      else setTimeout(prefetchSuggested, 1100);
+    }
   }
 
   function setupViewEvents() {
     const view = $('#view');
+    // 鼠标悬停 260ms / 键盘聚焦即提前缓存整段音频（触屏不触发，避免误下载）
+    let hoverTimer = null;
+    view.addEventListener('pointerover', e => {
+      if (e.pointerType === 'touch') return;
+      const pb = e.target.closest('[data-play]');
+      if (!pb) return;
+      if (hoverTimer) clearTimeout(hoverTimer);
+      const id = Number(pb.dataset.play);
+      hoverTimer = setTimeout(() => { prefetchAudio(id); hoverTimer = null; }, 260);
+    });
+    view.addEventListener('pointerout', e => {
+      if (!e.target.closest('[data-play]')) return;
+      if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
+    });
+    view.addEventListener('focusin', e => {
+      const pb = e.target.closest('[data-play]');
+      if (pb) prefetchAudio(Number(pb.dataset.play));
+    });
     view.addEventListener('click', e => {
       // Retry lazy-loaded chunk after a network failure
       if (e.target.closest('[data-retry-route]')) { renderRoute(); return; }
@@ -1997,6 +2056,13 @@
     // Service Worker：再次访问时核心资源直接走本地缓存（也支持离线打开）；file:// 下跳过。
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       const reg = () => { navigator.serviceWorker.register('sw.js').catch(() => {}); };
+      // 首次访问时 SW 尚未接管页面，等 controllerchange 后再补一次音频预取。
+      const warmAudio = () => {
+        const r = routeName();
+        if (r === 'listening' || (r === 'unit' && location.hash.indexOf('/listening') !== -1)) prefetchSuggested();
+      };
+      navigator.serviceWorker.addEventListener('controllerchange', warmAudio, { once: true });
+      if (navigator.serviceWorker.controller) warmAudio();
       if (document.readyState === 'complete') reg(); else window.addEventListener('load', reg, { once: true });
     }
   }

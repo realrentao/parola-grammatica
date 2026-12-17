@@ -1,10 +1,13 @@
 /*! PAROLA · 意大利语语法互动学堂 — built by tools/build.mjs from src/ (edit src/, not this file) */
 /* PAROLA · Service Worker（构建时由 tools/build.mjs 写入版本号）
-   策略：核心资源缓存优先（cache-first），按需脚本首次请求时写入缓存（stale-while 语义的简化版：命中即用，未命中联网并缓存）；
-   音频（assets/audio/）不拦截，交给网络与浏览器 HTTP 缓存，避免把 50MB+ 的 mp3 塞进 Cache Storage。
-   任何资源改动后重新运行 `npm run build`，版本号变化会触发新 SW 安装并清掉旧缓存。 */
-const VERSION = '8b8aec47f0';
+   核心资源：cache-first；按需脚本：命中即用，未命中联网并缓存。
+   音频（assets/audio/，已压为 64kbps 单声道）：缓存命中直接用 ArrayBuffer 合成 206 响应，
+   起播无需再次联网，支持重听/拖动/离线；未命中时流式透传网络请求，同时在后台缓存整段。
+   页面可在 hover / 展开原文时发 PAROLA_PREFETCH_AUDIO 消息提前缓存。
+   音频缓存名固定（不随构建版本变化），核心缓存升级时不会被清掉。 */
+const VERSION = 'af3f8ff74a';
 const CACHE = 'parola-' + VERSION;
+const AUDIO_CACHE = 'parola-audio-64-v1';
 const CORE = [
   './',
   './index.html',
@@ -14,6 +17,7 @@ const CORE = [
   './assets/js/core.js',
   './assets/js/units-a1.js'
 ];
+const pending = new Map();
 
 self.addEventListener('install', event => {
   event.waitUntil(
@@ -24,17 +28,83 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k.indexOf('parola-') === 0 && k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k =>
+        k.indexOf('parola-') === 0 && k !== CACHE && k !== AUDIO_CACHE
+      ).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
+
+/* 后台缓存整段音频（带去重；已缓存则直接返回） */
+function prefetchAudio(url) {
+  const key = url.pathname;
+  if (pending.has(key)) return pending.get(key);
+  const job = caches.open(AUDIO_CACHE).then(async cache => {
+    if (await cache.match(key)) return 'hit';
+    const res = await fetch(url.href, { cache: 'no-store' });
+    if (!res.ok) throw new Error('audio prefetch ' + res.status);
+    await cache.put(key, res.clone());
+    return 'cached';
+  }).catch(() => null).then(result => {
+    pending.delete(key);
+    return result;
+  });
+  pending.set(key, job);
+  return job;
+}
+
+self.addEventListener('message', event => {
+  const d = event.data;
+  if (!d || d.type !== 'PAROLA_PREFETCH_AUDIO' || !d.id) return;
+  const name = 'track' + (String(d.id).padStart(2, '0')) + '.mp3';
+  const url = new URL('assets/audio/' + name, self.location.href);
+  event.waitUntil(prefetchAudio(url));
+});
+
+async function audioResponse(req, url, bg) {
+  const key = url.pathname;
+  const cache = await caches.open(AUDIO_CACHE);
+  const hit = await cache.match(key);
+  if (hit) {
+    const buf = await hit.arrayBuffer();
+    const size = buf.byteLength;
+    const type = hit.headers.get('content-type') || 'audio/mpeg';
+    const headers = {
+      'Content-Type': type,
+      'Accept-Ranges': 'bytes',
+      'Cache-Control': 'public, max-age=31536000, immutable'
+    };
+    const range = req.headers.get('range');
+    const m = range && /bytes\s*=\s*(\d*)\s*-\s*(\d*)/.exec(range);
+    if (m) {
+      let start = m[1] ? Number(m[1]) : Math.max(0, size - (Number(m[2]) || size));
+      let end = m[2] && m[1] ? Math.min(size - 1, Number(m[2])) : size - 1;
+      if (!isFinite(start) || !isFinite(end) || start < 0 || start >= size || end < start) {
+        return new Response(null, { status: 416, headers: Object.assign({ 'Content-Range': 'bytes */' + size }, headers) });
+      }
+      headers['Content-Length'] = String(end - start + 1);
+      headers['Content-Range'] = 'bytes ' + start + '-' + end + '/' + size;
+      return new Response(buf.slice(start, end + 1), { status: 206, headers });
+    }
+    headers['Content-Length'] = String(size);
+    return new Response(buf, { status: 200, headers });
+  }
+  // 缓存未命中：保持流式起播，不等待后台缓存；后台任务由 fetch 事件注册。
+  return fetch(req);
+}
 
 self.addEventListener('fetch', event => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.indexOf('/assets/audio/') !== -1) return; // 音频不缓存
+  if (url.pathname.indexOf('/assets/audio/') !== -1) {
+    // 同步启动后台缓存，避免 SW 在 respondWith 完成后被回收。
+    let bg = null;
+    try { bg = prefetchAudio(url); event.waitUntil(bg); } catch (e) {}
+    event.respondWith(audioResponse(req, url, bg));
+    return;
+  }
 
   event.respondWith(
     caches.match(req, { ignoreSearch: true }).then(hit => {

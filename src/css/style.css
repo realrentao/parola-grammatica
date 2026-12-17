@@ -763,6 +763,10 @@ svg { display: block; }
 .player-play { width: 38px; height: 38px; border-radius: 50%; background: #f6d58c; color: #22301f; display: grid; place-items: center; flex: none; transition: transform .15s; }
 .player-play:hover { transform: scale(1.06); }
 .player-play .ic { width: 17px; height: 17px; }
+/* 音频缓冲反馈：切轨/起播时显示旋转指示，到位后自动恢复播放/暂停图标 */
+.player-play.is-loading svg { display: none; }
+.player-play.is-loading::after { content: ''; display: block; width: 17px; height: 17px; border: 2px solid rgba(34, 48, 31, .25); border-top-color: #22301f; border-radius: 50%; animation: parola-spin .75s linear infinite; }
+@keyframes parola-spin { to { transform: rotate(360deg); } }
 .player-info { min-width: 0; width: 160px; flex: none; cursor: pointer; }
 .player-info b { display: block; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.4; }
 .player-info span { display: block; font-size: 11px; color: rgba(255, 255, 255, .58); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
