@@ -999,6 +999,21 @@ svg { display: block; }
 .spinner.sm { width: 15px; height: 15px; border-width: 2px; vertical-align: -2px; margin-right: 6px; }
 @keyframes parola-spin { to { transform: rotate(360deg); } }
 .search-empty .spinner { margin: 0 auto; }
+/* 课程正文骨架：标题/标签先出，正文到位后局部替换，不等整块数据下载 */
+.unit-pending { padding: 26px 2px 40px; color: var(--ink-3); font-size: 13.5px; }
+.unit-pending .up-head { display: flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: 14.5px; font-weight: 700; }
+.unit-pending .up-note { margin: 9px 0 20px 25px; color: var(--muted); font-size: 12.5px; }
+.unit-pending .up-lines { display: grid; gap: 12px; max-width: 720px; }
+.unit-pending .up-lines i { display: block; height: 12px; border-radius: 6px; background: linear-gradient(90deg, var(--line) 0%, var(--surface) 50%, var(--line) 100%); background-size: 220% 100%; animation: upShimmer 1.5s ease-in-out infinite; }
+.unit-pending .up-lines i:nth-child(1) { width: 40%; height: 17px; }
+.unit-pending .up-lines i:nth-child(2) { width: 92%; }
+.unit-pending .up-lines i:nth-child(3) { width: 84%; }
+.unit-pending .up-lines i:nth-child(4) { width: 70%; }
+.unit-pending .up-lines i:nth-child(5) { width: 88%; }
+.unit-pending .up-lines i:nth-child(6) { width: 52%; }
+@keyframes upShimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+.unit-pending.unit-pending-error { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px; color: var(--terra); }
+.unit-pending.unit-pending-error .ic { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
 }

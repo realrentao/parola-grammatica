@@ -42,6 +42,14 @@ self.addEventListener('activate', event => {
         k.indexOf('parola-') === 0 && k !== CACHE && k !== AUDIO_CACHE
       ).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
+      // 后台预热其余级别正文与听力全文：不阻塞激活，命中缓存后切单元/听力即秒开。
+      .then(() => caches.open(CACHE))
+      .then(cache => Promise.all([
+        './assets/js/units-a2.js', './assets/js/units-b1.js', './assets/js/units-b2.js',
+        './assets/js/audio-data.js'
+      ].map(u => cache.match(u).then(hit => hit || fetch(u).then(res => {
+        if (res && res.ok) return cache.put(u, res.clone());
+      }).catch(() => {})))))
   );
 });
 

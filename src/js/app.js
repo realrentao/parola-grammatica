@@ -645,7 +645,7 @@
         <div class="course-unit-list">
           ${us.map(u => {
             const p = unitProgress(u), doneU = !!state.learned[u.id];
-            return `<a class="course-unit ${doneU ? 'done' : ''}" href="#/unit/${u.id}">
+            return `<a class="course-unit ${doneU ? 'done' : ''}" href="#/unit/${u.id}" data-unit-level="${lv}">
               <span class="n">${doneU ? ico('check') : u.id}</span>
               <span class="txt"><b>${esc(u.titleIt)}</b><span>${esc(u.titleZh)} · ${esc(u.tagline.split('：')[0])}</span></span>
               <span class="status"><span class="pct">${Math.round(p * 100)}%</span><span class="chev">${ico('chevron-right')}</span></span>
@@ -657,7 +657,33 @@
     ${footerHTML()}`;
   }
 
-  /* ---------- Unit page ---------- */
+  /* ---------- Unit page ----------
+     正文按级别懒加载（units-XX.js，32–69KB）：先用 core.js 的目录元数据渲染英雄区/标签/进度，
+     正文未到位时放骨架，数据到达后只替换 #unitBody，不再整页白屏等待。 */
+  function unitBodySkeleton(tab) {
+    const label = tab === 'practice' ? '练习' : tab === 'quiz' ? '测验' : tab === 'listening' ? '听力' : '讲解';
+    return `<div class="unit-pending" role="status" aria-live="polite">
+      <div class="up-head"><span class="spinner sm" aria-hidden="true"></span><span>正在加载本单元${label}…</span></div>
+      <div class="up-note">首次打开需下载本级别内容，之后自动缓存，下次秒开</div>
+      <div class="up-lines" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>`;
+  }
+  function hydrateUnitBody(parts) {
+    const u = UNIT_BY_ID[Number(parts[1])];
+    const box = document.getElementById('unitBody');
+    if (!u || !box || !box.querySelector('.unit-pending')) return;
+    box.innerHTML = unitTabBody(u, parts[2] || 'learn');
+    if ((parts[2] || 'learn') === 'listening' && audioLoaded) hydrateAudioPanels();
+  }
+  function showUnitBodyError() {
+    const box = document.getElementById('unitBody');
+    if (!box || !box.querySelector('.unit-pending')) return;
+    box.innerHTML = `<div class="unit-pending unit-pending-error" role="alert">${ico('info')}<span>内容加载失败，请检查网络。</span><button class="btn btn-primary btn-sm" type="button" data-retry-route="1">${ico('rotate')}重试</button></div>`;
+  }
+  function prefetchLevel(level) {
+    if (!level || loadedLevels[level] || levelTasks[level]) return;
+    loadLevel(level).catch(() => {});
+  }
   function renderUnit(id, tab) {
     const u = UNIT_BY_ID[id];
     if (!u) { location.hash = '#/course'; return ''; }
@@ -697,7 +723,7 @@
       </div>
       ${tabsHTML}
     </section>
-    <div id="unitBody">${unitTabBody(u, tab)}</div>
+    <div id="unitBody">${loadedLevels[u.level] ? unitTabBody(u, tab) : unitBodySkeleton(tab)}</div>
     <div class="unit-nav">
       ${prev ? `<a href="#/unit/${prev.id}">${ico('arrow-left')}<span><span class="k">Unità ${prev.id}</span><span class="v">${esc(prev.titleIt)}</span></span></a>` : `<span></span>`}
       ${next ? `<a class="next" href="#/unit/${next.id}"><span><span class="k">Unità ${next.id}</span><span class="v">${esc(next.titleIt)}</span></span>${ico('arrow-right')}</a>` : `<a class="next" href="#/tests"><span><span class="k">Finito il corso</span><span class="v">去自测中心检验成果</span></span>${ico('arrow-right')}</a>`}
@@ -1916,7 +1942,18 @@
     const top = parts[0] || '';
     const need = routeNeeds(top, parts);
     const missingLevels = need.levels.filter(l => !loadedLevels[l]);
-    // 听力全文（90KB）不再阻塞首屏：先用元数据渲染卡片，后台加载完成后填充原文/小题。
+    // 单元正文（units-XX.js）与听力全文（audio-data.js）都不再阻塞首屏：
+    //   单元页先用目录元数据渲染标题/标签/骨架，正文到位后局部填充；
+    //   听力页先用元数据渲染卡片，后台加载完成后填充原文/小题。
+    if (missingLevels.length && top === 'unit' && UNIT_BY_ID[Number(parts[1])]) {
+      renderRouteNow(parts);
+      const level = UNIT_BY_ID[Number(parts[1])].level;
+      loadLevel(level)
+        .then(() => { if (token === routeToken) hydrateUnitBody(parts); })
+        .catch(() => { if (token === routeToken) showUnitBodyError(); });
+      if (need.audio && !audioLoaded) loadAudio().then(hydrateAudioPanels).catch(() => {});
+      return;
+    }
     if (missingLevels.length) {
       showRouteLoading(top, parts);
       Promise.all(missingLevels.map(loadLevel))
@@ -1958,10 +1995,17 @@
 
   function setupViewEvents() {
     const view = $('#view');
-    // 鼠标悬停 260ms / 键盘聚焦即提前缓存整段音频（触屏不触发，避免误下载）
-    let hoverTimer = null;
+    // 鼠标悬停即提前缓存：课程卡片预取该级别正文，播放按钮预取整段音频（触屏不触发，避免误下载）
+    let hoverTimer = null, levelHoverTimer = null;
     view.addEventListener('pointerover', e => {
       if (e.pointerType === 'touch') return;
+      const card = e.target.closest('[data-unit-level]');
+      if (card) {
+        if (levelHoverTimer) clearTimeout(levelHoverTimer);
+        const lv = card.dataset.unitLevel;
+        levelHoverTimer = setTimeout(() => { prefetchLevel(lv); levelHoverTimer = null; }, 180);
+        return;
+      }
       const pb = e.target.closest('[data-play]');
       if (!pb) return;
       if (hoverTimer) clearTimeout(hoverTimer);
@@ -1969,10 +2013,13 @@
       hoverTimer = setTimeout(() => { prefetchAudio(id); hoverTimer = null; }, 260);
     });
     view.addEventListener('pointerout', e => {
+      if (e.target.closest('[data-unit-level]') && levelHoverTimer) { clearTimeout(levelHoverTimer); levelHoverTimer = null; }
       if (!e.target.closest('[data-play]')) return;
       if (hoverTimer) { clearTimeout(hoverTimer); hoverTimer = null; }
     });
     view.addEventListener('focusin', e => {
+      const card = e.target.closest('[data-unit-level]');
+      if (card) prefetchLevel(card.dataset.unitLevel);
       const pb = e.target.closest('[data-play]');
       if (pb) prefetchAudio(Number(pb.dataset.play));
     });
