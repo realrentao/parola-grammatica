@@ -111,7 +111,7 @@
           <div class="hero">
             <div class="hero-copy">
               <div class="eyebrow">Il tuo percorso · A1 → B2</div>
-              <h1>把语法，变成<br><em>开口的底气。</em></h1>
+              <h1><span id="bootGreet">Buongiorno</span><br>把语法，变成<br><em>开口的底气。</em></h1>
               <p>34 个单元，从最基础的名词与冠词一路走到虚拟式和间接引语。每一页都有中文讲解、互动练习，以及教材配套的 41 段原声听力——边听，边学，边用。</p>
               <div class="hero-cta">
                 <a class="btn btn-primary btn-lg" href="#/course">开始学习<svg class="ic" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
@@ -186,6 +186,9 @@
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- 首屏占位按时间设置问候语（几十字节，不阻塞） -->
+  <script>document.getElementById('bootGreet').textContent=(function(h){return h<12?'Buongiorno':(h<18?'Buon pomeriggio':'Buonasera')})(new Date().getHours());</script>
 
   <!-- ima 内置浏览器 / 从 ima 跳转过来时，直接切到无脚本的静态精简版。
        普通浏览器不受影响；也可手动在网址后加 ?ima=1 进入。 -->
