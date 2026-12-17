@@ -73,10 +73,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Penso che loro ___ a casa.', options: ['siano', 'sono', 'erano'], a: 0, explain: 'pensare che + 虚拟式：siano。' },
-    { q: 'Benché ___ tardi, voglio finire il lavoro.', options: ['sia', 'è', 'era'], a: 0, explain: 'benché + 虚拟式：sia。' },
-    { q: 'Non sapevo che voi ___ già ___ . (partire)', options: ['foste partiti', 'siete partiti', 'eravate partiti'], a: 0, explain: '过去主句 + 更早 → 虚拟式过去完成时 foste partiti。' },
-    { q: 'Credo che Marco ___ già ___ . (mangiare)', a: [['abbia'], ['mangiato']], explain: '虚拟式过去时：abbia mangiato。', type: 'fill' }
+    { q: "Penso che loro ___ a casa.", options: ["siano", "sono", "erano"], a: 0, explain: "pensare che + 虚拟式：siano。" },
+    { q: "Benché ___ tardi, voglio finire il lavoro.", options: ["sia", "è", "era"], a: 0, explain: "benché + 虚拟式：sia。" },
+    { q: "Non sapevo che voi ___ già ___ . (partire)", options: ["foste partiti", "siete partiti", "eravate partiti"], a: 0, explain: "过去主句 + 更早 → 虚拟式过去完成时 foste partiti。" },
+    { q: "Credo che Marco ___ già ___ . (mangiare)", a: [["abbia"],["mangiato"]], explain: "虚拟式过去时：abbia mangiato。", type: 'fill' },
+    { q: "选出与中文「我不知道你已经买了票。（过去主句 + 更早）」对应的意大利语", options: ["Credo che Marco abiti a Milano.", "Non sapevo che avessi già comprato i biglietti.", "Speravo che tu potessi venire.", "Credo che Marco sia già partito."], a: 1, explain: "Non sapevo che avessi già comprato i biglietti. = 我不知道你已经买了票。（过去主句 + 更早）" },
+    { q: "选出与中文「我相信马尔科住在米兰。（同时）」对应的意大利语", options: ["Non sapevo che avessi già comprato i biglietti.", "Credo che Marco sia già partito.", "Speravo che tu potessi venire.", "Credo che Marco abiti a Milano."], a: 3, explain: "Credo che Marco abiti a Milano. = 我相信马尔科住在米兰。（同时）" },
+    { q: "Speravo che voi ___ venire alla festa.", options: ["poteste", "potete", "potrete"], a: 0, explain: "过去主句 + 同时 → 虚拟式未完成过去时 poteste。" },
+    { q: "Credo che Marco (abitare) ___ a Milano.", a: [["abiti"]], explain: "abitare → abiti。", type: 'fill' },
+    { q: "È il film più bello che ___ mai visto.", options: ["abbia", "ho", "avevo"], a: 0, explain: "最高级后的关系从句用虚拟式：abbia visto。" },
+    { q: "选出意大利语「Non sapevo che avessi già comprato i biglietti.」的正确中文意思", options: ["我不知道你已经买了票。（过去主句 + 更早）", "我原本希望你能来。（过去主句 + 同时）", "我相信马尔科已经出发了。（之前）", "我相信马尔科住在米兰。（同时）"], a: 0, explain: "Non sapevo che avessi già comprato i biglietti. = 我不知道你已经买了票。（过去主句 + 更早）" },
+    { q: "Penso che lui ___ ragione.", options: ["abbia", "ha", "aveva"], a: 0, explain: "pensare che + 虚拟式：abbia。" },
+    { q: "选出意大利语「Credo che Marco abiti a Milano.」的正确中文意思", options: ["我不知道你已经买了票。（过去主句 + 更早）", "我相信马尔科已经出发了。（之前）", "我相信马尔科住在米兰。（同时）", "我原本希望你能来。（过去主句 + 同时）"], a: 2, explain: "Credo che Marco abiti a Milano. = 我相信马尔科住在米兰。（同时）" },
+    { q: "Spero che tu (stare) ___ bene.", a: [["stia"]], explain: "stare → stia。", type: 'fill' },
+    { q: "选出与中文「我原本希望你能来。（过去主句 + 同时）」对应的意大利语", options: ["Speravo che tu potessi venire.", "Credo che Marco abiti a Milano.", "Non sapevo che avessi già comprato i biglietti.", "Credo che Marco sia già partito."], a: 0, explain: "Speravo che tu potessi venire. = 我原本希望你能来。（过去主句 + 同时）" },
+    { q: "So che Marco ___ italiano.", options: ["è", "sia", "fosse"], a: 0, explain: "so che 陈述事实，用陈述式 è。" },
+    { q: "Benché (piovere) ___ , usciamo lo stesso.", a: [["piova"]], explain: "piovere → piova。", type: 'fill' },
+    { q: "Pensavo che tu (abitare) ___ a Roma.", a: [["abitassi"]], explain: "虚拟式未完成过去时：abitassi。", type: 'fill' },
+    { q: "选出意大利语「Speravo che tu potessi venire.」的正确中文意思", options: ["我相信马尔科住在米兰。（同时）", "我相信马尔科已经出发了。（之前）", "我不知道你已经买了票。（过去主句 + 更早）", "我原本希望你能来。（过去主句 + 同时）"], a: 3, explain: "Speravo che tu potessi venire. = 我原本希望你能来。（过去主句 + 同时）" },
+    { q: "È necessario che voi (fare) ___ presto.", a: [["facciate"]], explain: "fare → facciate。", type: 'fill' },
+    { q: "Voglio che tu (dire) ___ la verità.", a: [["dica"]], explain: "dire → dica。", type: 'fill' }
   ]
 },
 {
@@ -132,10 +148,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Signore, ___ pure! (entrare)', options: ['entri', 'entra', 'entrate'], a: 0, explain: '尊称命令式：entri。' },
-    { q: '___ preoccuparsi, signora.', options: ['Non si', 'Non ti', 'Non'], a: 0, explain: '尊称否定自反命令式：Non si preoccupi。' },
-    { q: 'Il libro? ___ a Marco.', options: ['Lo dia', 'Dia lo', 'Gli dia lo'], a: 0, explain: '直接宾语代词前置 + 尊称命令式：Lo dia。' },
-    { q: 'Professore, mi ___ ! (scusare)', a: [['scusi']], explain: '尊称命令式：Mi scusi!。', type: 'fill' }
+    { q: "Signore, ___ pure! (entrare)", options: ["entri", "entra", "entrate"], a: 0, explain: "尊称命令式：entri。" },
+    { q: "___ preoccuparsi, signora.", options: ["Non si", "Non ti", "Non"], a: 0, explain: "尊称否定自反命令式：Non si preoccupi。" },
+    { q: "Il libro? ___ a Marco.", options: ["Lo dia", "Dia lo", "Gli dia lo"], a: 0, explain: "直接宾语代词前置 + 尊称命令式：Lo dia。" },
+    { q: "Professore, mi ___ ! (scusare)", a: [["scusi"]], explain: "尊称命令式：Mi scusi!。", type: 'fill' },
+    { q: "选出与中文「医生，请告诉我该做什么。」对应的意大利语", options: ["Non si preoccupi, professore.", "Dottore, mi dica che cosa devo fare.", "Mi scusi, può ripetere?", "Non si preoccupi, faccio io."], a: 1, explain: "Dottore, mi dica che cosa devo fare. = 医生，请告诉我该做什么。" },
+    { q: "___! Non è niente di grave.", options: ["Non si preoccupi", "Non ti preoccupare", "Non preoccuparsi"], a: 0, explain: "尊称自反命令式否定：Non si preoccupi!。" },
+    { q: "Cliente, ___ il modulo! (compilare)", a: [["compili"]], explain: "compilare → compili。", type: 'fill' },
+    { q: "Il modulo? ___ pure a casa.", options: ["Lo compili", "Compilo", "Compila lo"], a: 0, explain: "尊称命令式 + 直接宾语代词前置：Lo compili。" },
+    { q: "___ , signora. Il bagno è a destra.", options: ["Mi scusi", "Scusami", "Scusate"], a: 0, explain: "尊称命令式：Mi scusi。" },
+    { q: "Dottore, ___ attenzione! (fare)", a: [["faccia"]], explain: "fare → faccia。", type: 'fill' },
+    { q: "Signora, ___ pure il libro.", options: ["prenda", "prende", "prendi"], a: 0, explain: "尊称命令式 prenda。" },
+    { q: "选出意大利语「Non si preoccupi, professore.」的正确中文意思", options: ["劳驾，您能再说一遍吗？", "请您再给我解释一遍。", "教授，您别担心。", "医生，请告诉我该做什么。"], a: 2, explain: "Non si preoccupi, professore. = 教授，您别担心。" },
+    { q: "选出与中文「请您再给我解释一遍。」对应的意大利语", options: ["Dottore, mi dica che cosa devo fare.", "Signora, entri pure e si accomodi.", "Non si preoccupi, faccio io.", "Me lo spieghi di nuovo, per favore."], a: 3, explain: "Me lo spieghi di nuovo, per favore. = 请您再给我解释一遍。" },
+    { q: "Professore, mi ___ ! (dire)", a: [["dica"]], explain: "dire → dica。", type: 'fill' },
+    { q: "选出意大利语「Signora, entri pure e si accomodi.」的正确中文意思", options: ["您别担心，我来做。", "劳驾，您能再说一遍吗？", "女士，请进，请坐。", "请您再给我解释一遍。"], a: 2, explain: "Signora, entri pure e si accomodi. = 女士，请进，请坐。" },
+    { q: "Signora, ___ accomodarsi! (potere)", a: [["possa"]], explain: "Possa accomodarsi! 请您坐下。", type: 'fill' },
+    { q: "选出意大利语「Mi scusi, può ripetere?」的正确中文意思", options: ["劳驾，您能再说一遍吗？", "您别担心，我来做。", "女士，请进，请坐。", "请您再给我解释一遍。"], a: 0, explain: "Mi scusi, può ripetere? = 劳驾，您能再说一遍吗？" },
+    { q: "选出与中文「教授，您别担心。」对应的意大利语", options: ["Non si preoccupi, faccio io.", "Me lo spieghi di nuovo, per favore.", "Non si preoccupi, professore.", "Signora, entri pure e si accomodi."], a: 2, explain: "Non si preoccupi, professore. = 教授，您别担心。" },
+    { q: "选出与中文「女士，请进，请坐。」对应的意大利语", options: ["Non si preoccupi, professore.", "Signora, entri pure e si accomodi.", "Me lo spieghi di nuovo, per favore.", "Dottore, mi dica che cosa devo fare."], a: 1, explain: "Signora, entri pure e si accomodi. = 女士，请进，请坐。" },
+    { q: "选出意大利语「Non si preoccupi, faccio io.」的正确中文意思", options: ["劳驾，您能再说一遍吗？", "教授，您别担心。", "女士，请进，请坐。", "您别担心，我来做。"], a: 3, explain: "Non si preoccupi, faccio io. = 您别担心，我来做。" }
   ]
 },
 {
@@ -191,10 +223,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Se ___ tempo, verrei con voi.', options: ['avessi', 'avrei', 'avevo'], a: 0, explain: '类型 2：se avessi tempo, verrei。' },
-    { q: 'Se piove, ___ a casa.', options: ['restiamo', 'resteremmo', 'saremmo restati'], a: 0, explain: '类型 1：se piove, restiamo。' },
-    { q: 'Se avessi saputo, non ___ niente.', options: ['avrei detto', 'direi', 'dicevo'], a: 0, explain: '类型 3：avrei detto。' },
-    { q: 'Se ___ in te, accetterei. (essere, 虚拟式未完成过去时)', a: [['fossi']], explain: 'Se fossi in te…。', type: 'fill' }
+    { q: "Se ___ tempo, verrei con voi.", options: ["avessi", "avrei", "avevo"], a: 0, explain: "类型 2：se avessi tempo, verrei。" },
+    { q: "Se piove, ___ a casa.", options: ["restiamo", "resteremmo", "saremmo restati"], a: 0, explain: "类型 1：se piove, restiamo。" },
+    { q: "Se avessi saputo, non ___ niente.", options: ["avrei detto", "direi", "dicevo"], a: 0, explain: "类型 3：avrei detto。" },
+    { q: "Se ___ in te, accetterei. (essere, 虚拟式未完成过去时)", a: [["fossi"]], explain: "Se fossi in te…。", type: 'fill' },
+    { q: "Se avessi studiato, ___ l’esame.", options: ["avrei superato", "supererei", "avrei superare"], a: 0, explain: "类型 3 主句用条件式过去时 avrei superato。" },
+    { q: "Se ___ saputo la verità, non avrei detto niente.（如果我当时知道真相，我就什么也不说了。）", a: [["avessi"]], explain: "完整句子：Se avessi saputo la verità, non avrei detto niente.", type: 'fill' },
+    { q: "Se (loro / arrivare) ___ prima, avrebbero visto il film.", a: [["fossero arrivati"]], explain: "fossero arrivati。", type: 'fill' },
+    { q: "选出意大利语「Se avessi più tempo, viaggerei di più.」的正确中文意思", options: ["如果我是你，我会接受这个提议。", "如果我当时知道真相，我就什么也不说了。", "如果下雨，我就待在家里。", "如果我有更多时间，我会多旅行。"], a: 3, explain: "Se avessi più tempo, viaggerei di più. = 如果我有更多时间，我会多旅行。" },
+    { q: "选出与中文「如果我是你，我会接受这个提议。」对应的意大利语", options: ["Se piove, resto a casa.", "Se fossi in te, accetterei l’offerta.", "Se avessi più tempo, viaggerei di più.", "Se avessi saputo la verità, non avrei detto niente."], a: 1, explain: "Se fossi in te, accetterei l’offerta. = 如果我是你，我会接受这个提议。" },
+    { q: "选出意大利语「Se piove, resto a casa.」的正确中文意思", options: ["如果我有更多时间，我会多旅行。", "如果下雨，我就待在家里。", "如果我当时知道真相，我就什么也不说了。", "如果我是你，我会接受这个提议。"], a: 1, explain: "Se piove, resto a casa. = 如果下雨，我就待在家里。" },
+    { q: "Se ___ più tempo, viaggerei di più.", options: ["avessi", "avrei", "avevo"], a: 0, explain: "se 后不能用条件式，用虚拟式未完成过去时 avessi。" },
+    { q: "Se domani (noi / avere) ___ tempo, andremo al mare.", a: [["avremo","abbiamo"]], explain: "avremo / abbiamo tempo。", type: 'fill' },
+    { q: "选出意大利语「Se fossi in te, accetterei l’offerta.」的正确中文意思", options: ["如果我有更多时间，我会多旅行。", "如果下雨，我就待在家里。", "如果我当时知道真相，我就什么也不说了。", "如果我是你，我会接受这个提议。"], a: 3, explain: "Se fossi in te, accetterei l’offerta. = 如果我是你，我会接受这个提议。" },
+    { q: "选出与中文「如果我有更多时间，我会多旅行。」对应的意大利语", options: ["Se fossi in te, accetterei l’offerta.", "Se piove, resto a casa.", "Se avessi saputo la verità, non avrei detto niente.", "Se avessi più tempo, viaggerei di più."], a: 3, explain: "Se avessi più tempo, viaggerei di più. = 如果我有更多时间，我会多旅行。" },
+    { q: "选出与中文「如果我当时知道真相，我就什么也不说了。」对应的意大利语", options: ["Se avessi più tempo, viaggerei di più.", "Se piove, resto a casa.", "Se avessi saputo la verità, non avrei detto niente.", "Se fossi in te, accetterei l’offerta."], a: 2, explain: "Se avessi saputo la verità, non avrei detto niente. = 如果我当时知道真相，我就什么也不说了。" },
+    { q: "选出与中文「如果下雨，我就待在家里。」对应的意大利语", options: ["Se fossi in te, accetterei l’offerta.", "Se piove, resto a casa.", "Se avessi più tempo, viaggerei di più.", "Se avessi saputo la verità, non avrei detto niente."], a: 1, explain: "Se piove, resto a casa. = 如果下雨，我就待在家里。" },
+    { q: "Parla come se ___ il capo.", options: ["fosse", "era", "sarebbe"], a: 0, explain: "come se + 虚拟式未完成过去时 fosse。" },
+    { q: "Se (io / avere) ___ tempo, verrei con voi.", a: [["avessi"]], explain: "avessi：Se avessi tempo, verrei…。", type: 'fill' },
+    { q: "Se (io / essere) ___ in te, accetterei l’offerta.", a: [["fossi"]], explain: "Se fossi in te…。", type: 'fill' },
+    { q: "Se ___ in te, non accetterei.", options: ["fossi", "ero", "sarei"], a: 0, explain: "Se fossi in te…：如果我是你。" }
   ]
 },
 {
@@ -260,10 +308,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'La cena ___ da Marco.', options: ['è preparata', 'è preparato', 'sono preparata'], a: 0, explain: 'cena 阴性单数 → è preparata。' },
-    { q: 'Le lettere ___ spedite ieri.', options: ['sono state', 'è stata', 'sono stato'], a: 0, explain: 'lettere 阴性复数 → sono state spedite。' },
-    { q: 'Qui ___ libri usati.', options: ['si vendono', 'si vende', 'si vende i'], a: 0, explain: 'libri 复数 → si vendono。' },
-    { q: 'Il lavoro ___ fatto subito. (andare, 现在时)', a: [['va']], explain: 'Il lavoro va fatto subito。', type: 'fill' }
+    { q: "La cena ___ da Marco.", options: ["è preparata", "è preparato", "sono preparata"], a: 0, explain: "cena 阴性单数 → è preparata。" },
+    { q: "Le lettere ___ spedite ieri.", options: ["sono state", "è stata", "sono stato"], a: 0, explain: "lettere 阴性复数 → sono state spedite。" },
+    { q: "Qui ___ libri usati.", options: ["si vendono", "si vende", "si vende i"], a: 0, explain: "libri 复数 → si vendono。" },
+    { q: "Il lavoro ___ fatto subito. (andare, 现在时)", a: [["va"]], explain: "Il lavoro va fatto subito。", type: 'fill' },
+    { q: "选出与中文「展览将开放到周日。」对应的意大利语", options: ["La mostra sarà aperta fino a domenica.", "Le camere vengono pulite ogni mattina.", "Il libro è stato scritto da un famoso scrittore.", "Le tasse vanno pagate entro il 30 giugno."], a: 0, explain: "La mostra sarà aperta fino a domenica. = 展览将开放到周日。" },
+    { q: "Qui ___ ___ i biglietti. (vendere, si passivante)", a: [["si"],["vendono"]], explain: "Qui si vendono i biglietti。", type: 'fill' },
+    { q: "选出意大利语「I biglietti vengono controllati all’ingresso.」的正确中文意思", options: ["入口处检票。", "展览将开放到周日。", "这本书是一位著名作家写的。", "问题要交给老师。"], a: 0, explain: "I biglietti vengono controllati all’ingresso. = 入口处检票。" },
+    { q: "选出与中文「房间每天早上被打扫。」对应的意大利语", options: ["Le camere vengono pulite ogni mattina.", "In Italia si producono molte marche di moda.", "I biglietti vengono controllati all’ingresso.", "Le tasse vanno pagate entro il 30 giugno."], a: 0, explain: "Le camere vengono pulite ogni mattina. = 房间每天早上被打扫。" },
+    { q: "选出与中文「意大利生产许多时尚品牌。」对应的意大利语", options: ["Il libro è stato scritto da un famoso scrittore.", "Le domande si consegnano al professore.", "La mostra sarà aperta fino a domenica.", "In Italia si producono molte marche di moda."], a: 3, explain: "In Italia si producono molte marche di moda. = 意大利生产许多时尚品牌。" },
+    { q: "选出与中文「入口处检票。」对应的意大利语", options: ["I biglietti vengono controllati all’ingresso.", "Le camere vengono pulite ogni mattina.", "Le domande si consegnano al professore.", "In Italia si producono molte marche di moda."], a: 0, explain: "I biglietti vengono controllati all’ingresso. = 入口处检票。" },
+    { q: "Le ___ vanno corrette entro venerdì.（测验必须在周五前批改。）", a: [["verifiche"]], explain: "完整句子：Le verifiche vanno corrette entro venerdì.", type: 'fill' },
+    { q: "选出与中文「信件昨天被寄出了。」对应的意大利语", options: ["In questo ristorante si servono piatti tipici.", "Le lettere sono state spedite ieri.", "Le camere vengono pulite ogni mattina.", "I biglietti vengono controllati all’ingresso."], a: 1, explain: "Le lettere sono state spedite ieri. = 信件昨天被寄出了。" },
+    { q: "Le lettere ___ ___ ieri. (spedire, 近过去时)", a: [["sono state"],["spedite"]], explain: "Le lettere sono state spedite ieri。", type: 'fill' },
+    { q: "In questo negozio ___ scarpe italiane.", options: ["si vendono", "si vende", "si vende le"], a: 0, explain: "scarpe 复数 → si vendono。" },
+    { q: "选出意大利语「In Italia si producono molte marche di moda.」的正确中文意思", options: ["信件昨天被寄出了。", "问题要交给老师。", "意大利生产许多时尚品牌。", "房间每天早上被打扫。"], a: 2, explain: "In Italia si producono molte marche di moda. = 意大利生产许多时尚品牌。" },
+    { q: "In Italia ___ molto vino.", options: ["si beve", "si bevono", "si bevi"], a: 0, explain: "vino 单数 → si beve。" },
+    { q: "选出意大利语「In questo ristorante si servono piatti tipici.」的正确中文意思", options: ["这家餐厅供应特色菜。", "入口处检票。", "问题要交给老师。", "税款必须在 6 月 30 日前缴纳。"], a: 0, explain: "In questo ristorante si servono piatti tipici. = 这家餐厅供应特色菜。" },
+    { q: "Il problema ___ ___ subito. (risolvere, andare + 分词)", a: [["va"],["risolto"]], explain: "Il problema va risolto subito。", type: 'fill' },
+    { q: "选出意大利语「Il libro è stato scritto da un famoso scrittore.」的正确中文意思", options: ["这本书是一位著名作家写的。", "信件昨天被寄出了。", "问题要交给老师。", "这家餐厅供应特色菜。"], a: 0, explain: "Il libro è stato scritto da un famoso scrittore. = 这本书是一位著名作家写的。" },
+    { q: "选出意大利语「Le lettere sono state spedite ieri.」的正确中文意思", options: ["信件昨天被寄出了。", "这本书是一位著名作家写的。", "这家餐厅供应特色菜。", "税款必须在 6 月 30 日前缴纳。"], a: 0, explain: "Le lettere sono state spedite ieri. = 信件昨天被寄出了。" }
   ]
 },
 {
@@ -323,10 +387,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Dante ___ nel 1321.', options: ['morì', 'è morto', 'moriva'], a: 0, explain: '历史年代 → 远过去时 morì。' },
-    { q: 'Appena ___ la lettera, partì.', options: ['ebbe letto', 'ha letto', 'aveva letto'], a: 0, explain: '远过去完成时：ebbe letto。' },
-    { q: 'I Romani ___ un grande impero.', options: ['costruirono', 'hanno costruito', 'costruivano'], a: 0, explain: '历史叙述 → 远过去时。' },
-    { q: 'Quando fummo arrivati, il concerto ___ . (cominciare, 远过去时)', a: [['cominciò', 'comincio', 'ebbe cominciato', 'era cominciato']], explain: '叙述中“已经开始了”可用 era cominciato 或远过去时 cominciò。', type: 'fill' }
+    { q: "Dante ___ nel 1321.", options: ["morì", "è morto", "moriva"], a: 0, explain: "历史年代 → 远过去时 morì。" },
+    { q: "Appena ___ la lettera, partì.", options: ["ebbe letto", "ha letto", "aveva letto"], a: 0, explain: "远过去完成时：ebbe letto。" },
+    { q: "I Romani ___ un grande impero.", options: ["costruirono", "hanno costruito", "costruivano"], a: 0, explain: "历史叙述 → 远过去时。" },
+    { q: "Quando fummo arrivati, il concerto ___ . (cominciare, 远过去时)", a: [["cominciò","comincio","ebbe cominciato","era cominciato"]], explain: "叙述中“已经开始了”可用 era cominciato 或远过去时 cominciò。", type: 'fill' },
+    { q: "选出与中文「她到家后给母亲打了电话。」对应的意大利语", options: ["Dopo che fu arrivata a casa, telefonò alla madre.", "Un tempo in questo castello visse un re.", "Dante Alighieri nacque a Firenze nel 1265 e morì a Ravenna nel 1321.", "Nel 1861 l’Italia divenne un regno unito."], a: 0, explain: "Dopo che fu arrivata a casa, telefonò alla madre. = 她到家后给母亲打了电话。" },
+    { q: "Quando fummo arrivati in albergo, ___ subito.", options: ["ci riposammo", "ci siamo riposati", "ci riposavamo"], a: 0, explain: "叙述中的远过去时：ci riposammo。" },
+    { q: "选出与中文「但丁·阿利吉耶里 1265 年生于佛罗伦萨，1321 年卒于拉文纳。」对应的意大利语", options: ["Dopo che fu arrivata a casa, telefonò alla madre.", "Nel 1861 l’Italia divenne un regno unito.", "Dante Alighieri nacque a Firenze nel 1265 e morì a Ravenna nel 1321.", "Un tempo in questo castello visse un re."], a: 2, explain: "Dante Alighieri nacque a Firenze nel 1265 e morì a Ravenna nel 1321. = 但丁·阿利吉耶里 1265 年生于佛罗伦萨，1321 年卒于拉文纳。" },
+    { q: "选出与中文「我一得知消息就赶到了他那里。」对应的意大利语", options: ["Un tempo in questo castello visse un re.", "Nel 1861 l’Italia divenne un regno unito.", "Dante Alighieri nacque a Firenze nel 1265 e morì a Ravenna nel 1321.", "Non appena ebbi saputo la notizia, corsi da lui."], a: 3, explain: "Non appena ebbi saputo la notizia, corsi da lui. = 我一得知消息就赶到了他那里。" },
+    { q: "选出与中文「从前，这座城堡里住着一位国王。」对应的意大利语", options: ["Non appena ebbi saputo la notizia, corsi da lui.", "Dante Alighieri nacque a Firenze nel 1265 e morì a Ravenna nel 1321.", "Un tempo in questo castello visse un re.", "Nel 1861 l’Italia divenne un regno unito."], a: 2, explain: "Un tempo in questo castello visse un re. = 从前，这座城堡里住着一位国王。" },
+    { q: "选出意大利语「Appena ebbe finito il lavoro, uscì di casa.」的正确中文意思", options: ["她到家后给母亲打了电话。", "我一得知消息就赶到了他那里。", "他刚一做完工作就出了门。", "从前，这座城堡里住着一位国王。"], a: 2, explain: "Appena ebbe finito il lavoro, uscì di casa. = 他刚一做完工作就出了门。" },
+    { q: "Appena (lui / finire) ___ il lavoro, uscì.", a: [["ebbe finito"]], explain: "Appena ebbe finito il lavoro, uscì。", type: 'fill' },
+    { q: "Dante ___ a Firenze nel 1265. (nascere)", a: [["nacque"]], explain: "nacque：第三人称单数远过去时。", type: 'fill' },
+    { q: "Dopo che (lei / arrivare) ___ a casa, telefonò alla madre.", a: [["fu arrivata"]], explain: "Dopo che fu arrivata a casa…。", type: 'fill' },
+    { q: "Noi ___ a casa tardi quella sera. (tornare)", a: [["tornammo"]], explain: "tornare → tornammo。", type: 'fill' },
+    { q: "Nel 1861 l’Italia ___ un regno unito. (diventare)", a: [["divenne","diventò","divento"]], explain: "divenne / diventò：都表示“成为”。", type: 'fill' },
+    { q: "选出意大利语「Non appena ebbi saputo la notizia, corsi da lui.」的正确中文意思", options: ["但丁·阿利吉耶里 1265 年生于佛罗伦萨，1321 年卒于拉文纳。", "我一得知消息就赶到了他那里。", "从前，这座城堡里住着一位国王。", "他刚一做完工作就出了门。"], a: 1, explain: "Non appena ebbi saputo la notizia, corsi da lui. = 我一得知消息就赶到了他那里。" },
+    { q: "选出与中文「1861 年，意大利成为统一王国。」对应的意大利语", options: ["Appena ebbe finito il lavoro, uscì di casa.", "Nel 1861 l’Italia divenne un regno unito.", "Dante Alighieri nacque a Firenze nel 1265 e morì a Ravenna nel 1321.", "Un tempo in questo castello visse un re."], a: 1, explain: "Nel 1861 l’Italia divenne un regno unito. = 1861 年，意大利成为统一王国。" },
+    { q: "Dante ___ a Firenze nel 1265.", options: ["nacque", "è nato", "nasceva"], a: 0, explain: "历史人物、久远年代 → 远过去时 nacque。" },
+    { q: "选出意大利语「Dante Alighieri nacque a Firenze nel 1265 e morì a Ravenna nel 1321.」的正确中文意思", options: ["从前，这座城堡里住着一位国王。", "她到家后给母亲打了电话。", "我一得知消息就赶到了他那里。", "但丁·阿利吉耶里 1265 年生于佛罗伦萨，1321 年卒于拉文纳。"], a: 3, explain: "Dante Alighieri nacque a Firenze nel 1265 e morì a Ravenna nel 1321. = 但丁·阿利吉耶里 1265 年生于佛罗伦萨，1321 年卒于拉文纳。" },
+    { q: "Gli antichi Romani ___ strade e acquedotti.", options: ["costruirono", "hanno costruito", "costruivano"], a: 0, explain: "历史事实 → 远过去时 costruirono。" }
   ]
 },
 {
@@ -381,10 +461,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Mi ha detto che ___ a Roma.', options: ['era', 'è', 'sarà'], a: 0, explain: '过去主句 + 同时 → 未完成过去时 era。' },
-    { q: 'Pensavamo che voi ___ già ___ . (arrivare)', options: ['foste arrivati', 'siete arrivati', 'eravate arrivati'], a: 0, explain: '过去主句 + 更早（虚拟式过去完成时）foste arrivati。' },
-    { q: 'Ha promesso che ___ il lavoro entro venerdì.', options: ['avrebbe finito', 'ha finito', 'finirà'], a: 0, explain: '过去将来完成 → 条件式过去时 avrebbe finito。' },
-    { q: 'Dice che domani ___ a Milano. (arrivare, 将来时)', a: [['arriverà', 'arrivera']], explain: '主句现在时 + 将来 → arriverà。', type: 'fill' }
+    { q: "Mi ha detto che ___ a Roma.", options: ["era", "è", "sarà"], a: 0, explain: "过去主句 + 同时 → 未完成过去时 era。" },
+    { q: "Pensavamo che voi ___ già ___ . (arrivare)", options: ["foste arrivati", "siete arrivati", "eravate arrivati"], a: 0, explain: "过去主句 + 更早（虚拟式过去完成时）foste arrivati。" },
+    { q: "Ha promesso che ___ il lavoro entro venerdì.", options: ["avrebbe finito", "ha finito", "finirà"], a: 0, explain: "过去将来完成 → 条件式过去时 avrebbe finito。" },
+    { q: "Dice che domani ___ a Milano. (arrivare, 将来时)", a: [["arriverà","arrivera"]], explain: "主句现在时 + 将来 → arriverà。", type: 'fill' },
+    { q: "选出与中文「他说他累了。」对应的意大利语", options: ["So che ieri sera sono andati al cinema.", "Dice che è stanco.", "Spero che domani avremo belle notizie.", "Pensavamo che voi foste già partiti."], a: 1, explain: "Dice che è stanco. = 他说他累了。" },
+    { q: "选出意大利语「Sapevo che quel giorno sarebbe successo qualcosa.」的正确中文意思", options: ["希望明天我们有好消息。", "他说他累了。", "他跟我说他八点到，但现在还没来。", "我知道那天会发生点什么事。"], a: 3, explain: "Sapevo che quel giorno sarebbe successo qualcosa. = 我知道那天会发生点什么事。" },
+    { q: "选出与中文「我知道他们昨晚去了电影院。」对应的意大利语", options: ["So che ieri sera sono andati al cinema.", "Pensavamo che voi foste già partiti.", "Sapevo che quel giorno sarebbe successo qualcosa.", "Mi ha detto che sarebbe arrivato alle otto, ma non è ancora qui."], a: 0, explain: "So che ieri sera sono andati al cinema. = 我知道他们昨晚去了电影院。" },
+    { q: "选出意大利语「Spero che domani avremo belle notizie.」的正确中文意思", options: ["我知道他们昨晚去了电影院。", "希望明天我们有好消息。", "他跟我说他八点到，但现在还没来。", "他说他累了。"], a: 1, explain: "Spero che domani avremo belle notizie. = 希望明天我们有好消息。" },
+    { q: "Mi ha detto che ___ alle otto, ma non è ancora qui.", options: ["sarebbe arrivato", "arriverà", "arrivava"], a: 0, explain: "过去主句 + 过去将来 → 条件式现在时 sarebbe arrivato。" },
+    { q: "选出意大利语「Mi ha detto che sarebbe arrivato alle otto, ma non è ancora qui.」的正确中文意思", options: ["我知道他们昨晚去了电影院。", "希望明天我们有好消息。", "他跟我说他八点到，但现在还没来。", "我知道那天会发生点什么事。"], a: 2, explain: "Mi ha detto che sarebbe arrivato alle otto, ma non è ancora qui. = 他跟我说他八点到，但现在还没来。" },
+    { q: "Sapevamo che il film ___ alle otto.", options: ["cominciava", "comincia", "è cominciato"], a: 0, explain: "过去主句 + 同时 → 未完成过去时 cominciava。" },
+    { q: "Spero che domani ___ belle notizie.", options: ["avremo", "avremmo", "avevamo"], a: 0, explain: "主句现在时 + 将来 → 将来时 avremo。" },
+    { q: "___ che foste già partiti.（我们以为你们已经出发了。）", a: [["Pensavamo"]], explain: "完整句子：Pensavamo che foste già partiti.", type: 'fill' },
+    { q: "选出意大利语「So che ieri sera sono andati al cinema.」的正确中文意思", options: ["我知道他们昨晚去了电影院。", "我知道那天会发生点什么事。", "希望明天我们有好消息。", "他跟我说他八点到，但现在还没来。"], a: 0, explain: "So che ieri sera sono andati al cinema. = 我知道他们昨晚去了电影院。" },
+    { q: "Pensavo che voi ___ già partiti.", options: ["foste", "siete", "sarete"], a: 0, explain: "过去主句 + 更早 → 虚拟式过去完成时 foste partiti（第 26 单元）。" },
+    { q: "选出与中文「希望明天我们有好消息。」对应的意大利语", options: ["Pensavamo che voi foste già partiti.", "Spero che domani avremo belle notizie.", "Dice che è stanco.", "So che ieri sera sono andati al cinema."], a: 1, explain: "Spero che domani avremo belle notizie. = 希望明天我们有好消息。" },
+    { q: "选出与中文「我们以为你们已经出发了。」对应的意大利语", options: ["Mi ha detto che sarebbe arrivato alle otto, ma non è ancora qui.", "So che ieri sera sono andati al cinema.", "Pensavamo che voi foste già partiti.", "Dice che è stanco."], a: 2, explain: "Pensavamo che voi foste già partiti. = 我们以为你们已经出发了。" },
+    { q: "选出与中文「我知道那天会发生点什么事。」对应的意大利语", options: ["Pensavamo che voi foste già partiti.", "Spero che domani avremo belle notizie.", "Mi ha detto che sarebbe arrivato alle otto, ma non è ancora qui.", "Sapevo che quel giorno sarebbe successo qualcosa."], a: 3, explain: "Sapevo che quel giorno sarebbe successo qualcosa. = 我知道那天会发生点什么事。" },
+    { q: "Ha detto che (lei / mangiare) ___ già.", a: [["aveva mangiato"]], explain: "Ha detto che aveva già mangiato。", type: 'fill' },
+    { q: "选出意大利语「Pensavamo che voi foste già partiti.」的正确中文意思", options: ["我知道那天会发生点什么事。", "他说他累了。", "我们以为你们已经出发了。", "他跟我说他八点到，但现在还没来。"], a: 2, explain: "Pensavamo che voi foste già partiti. = 我们以为你们已经出发了。" }
   ]
 },
 {
@@ -441,10 +537,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Non ho ___ amici a Roma.', options: ['nessun', 'nessuno', 'nessuna'], a: 0, explain: 'amici 阳性复数/名词前用 nessun（口语）或 Non ho nessun amico；此处 nessun amici 不标准？正确形式见解析。' },
-    { q: 'Vuoi ___ da mangiare?', options: ['qualcosa', 'qualcuno', 'qualche'], a: 0, explain: 'qualcosa da mangiare：吃的东西。' },
-    { q: '___ sera vado in palestra.', options: ['Ogni', 'Ognuno', 'Qualche'], a: 0, explain: 'Ogni + 单数名词。' },
-    { q: 'Non ho visto ___ . (nessuno)', a: [['nessuno']], explain: 'Non ho visto nessuno。', type: 'fill' }
+    { q: "Non ho ___ amici a Roma.", options: ["nessun", "nessuno", "nessuna"], a: 0, explain: "amici 阳性复数/名词前用 nessun（口语）或 Non ho nessun amico；此处 nessun amici 不标准？正确形式见解析。" },
+    { q: "Vuoi ___ da mangiare?", options: ["qualcosa", "qualcuno", "qualche"], a: 0, explain: "qualcosa da mangiare：吃的东西。" },
+    { q: "___ sera vado in palestra.", options: ["Ogni", "Ognuno", "Qualche"], a: 0, explain: "Ogni + 单数名词。" },
+    { q: "Non ho visto ___ . (nessuno)", a: [["nessuno"]], explain: "Non ho visto nessuno。", type: 'fill' },
+    { q: "Ho comprato ___ mele.", options: ["alcune", "alcuni", "qualche"], a: 0, explain: "mele 阴性复数 → alcune。" },
+    { q: "选出意大利语「Ogni mattina bevo un caffè.」的正确中文意思", options: ["我们每个人都必须尽自己的一份力。", "一些学生迟到了。", "有人把一把伞落在教室了。", "每天早上我喝一杯咖啡。"], a: 3, explain: "Ogni mattina bevo un caffè. = 每天早上我喝一杯咖啡。" },
+    { q: "选出意大利语「Non c’è niente di più bello di una passeggiata al tramonto.」的正确中文意思", options: ["没有什么比日落时分散步更美好了。", "今年夏天我读了几本有趣的书。", "有人把一把伞落在教室了。", "每天早上我喝一杯咖啡。"], a: 0, explain: "Non c’è niente di più bello di una passeggiata al tramonto. = 没有什么比日落时分散步更美好了。" },
+    { q: "选出意大利语「Qualcuno ha lasciato un ombrello in classe.」的正确中文意思", options: ["没有什么比日落时分散步更美好了。", "有人把一把伞落在教室了。", "今年夏天我读了几本有趣的书。", "我们每个人都必须尽自己的一份力。"], a: 1, explain: "Qualcuno ha lasciato un ombrello in classe. = 有人把一把伞落在教室了。" },
+    { q: "___ di noi deve fare la propria parte.", options: ["Ognuno", "Ogni", "Qualche"], a: 0, explain: "Ognuno di noi：我们每个人。" },
+    { q: "选出与中文「有人把一把伞落在教室了。」对应的意大利语", options: ["Alcuni studenti sono arrivati in ritardo.", "Qualcuno ha lasciato un ombrello in classe.", "Non c’è niente di più bello di una passeggiata al tramonto.", "Ognuno di noi deve fare la propria parte."], a: 1, explain: "Qualcuno ha lasciato un ombrello in classe. = 有人把一把伞落在教室了。" },
+    { q: "选出意大利语「Alcuni studenti sono arrivati in ritardo.」的正确中文意思", options: ["一些学生迟到了。", "今年夏天我读了几本有趣的书。", "有人把一把伞落在教室了。", "每天早上我喝一杯咖啡。"], a: 0, explain: "Alcuni studenti sono arrivati in ritardo. = 一些学生迟到了。" },
+    { q: "选出与中文「今年夏天我读了几本有趣的书。」对应的意大利语", options: ["Qualcuno ha lasciato un ombrello in classe.", "Non c’è niente di più bello di una passeggiata al tramonto.", "Ho letto qualche libro interessante quest’estate.", "Ogni mattina bevo un caffè."], a: 2, explain: "Ho letto qualche libro interessante quest’estate. = 今年夏天我读了几本有趣的书。" },
+    { q: "选出与中文「我们每个人都必须尽自己的一份力。」对应的意大利语", options: ["Ho letto qualche libro interessante quest’estate.", "Ogni mattina bevo un caffè.", "Non c’è niente di più bello di una passeggiata al tramonto.", "Ognuno di noi deve fare la propria parte."], a: 3, explain: "Ognuno di noi deve fare la propria parte. = 我们每个人都必须尽自己的一份力。" },
+    { q: "选出意大利语「Ho letto qualche libro interessante quest’estate.」的正确中文意思", options: ["我们每个人都必须尽自己的一份力。", "今年夏天我读了几本有趣的书。", "有人把一把伞落在教室了。", "每天早上我喝一杯咖啡。"], a: 1, explain: "Ho letto qualche libro interessante quest’estate. = 今年夏天我读了几本有趣的书。" },
+    { q: "___ può partecipare, basta iscriversi.", options: ["Chiunque", "Qualcuno", "Qualche"], a: 0, explain: "Chiunque = 任何人。" },
+    { q: "Vuoi ___ da bere? (qualcosa)", a: [["qualcosa"]], explain: "qualcosa da bere：喝的东西。", type: 'fill' },
+    { q: "___ è venuto alla festa?", options: ["Qualcuno", "Qualche", "Alcuni"], a: 0, explain: "Qualcuno = 有人，作主语，动词单数。" },
+    { q: "___ ha lasciato un ombrello in classe.（有人把一把伞落在教室了。）", a: [["Qualcuno"]], explain: "完整句子：Qualcuno ha lasciato un ombrello in classe.", type: 'fill' },
+    { q: "Non ho ___ capito.", options: ["niente", "nulla", "nessuno"], a: 0, explain: "非人称宾语“什么也没懂”用 niente / nulla；nessuno 指人。" },
+    { q: "Non c’è ___ in casa.", options: ["nessuno", "qualcuno", "alcuni"], a: 0, explain: "Non c’è nessuno：家里没人。" }
   ]
 },
 {
@@ -502,10 +614,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: '___ la porta, uscì.', options: ['Chiusa', 'Chiuso', 'Chiudendo'], a: 0, explain: '与 la porta 一致 → Chiusa la porta。' },
-    { q: 'Ha risposto senza ___ niente.', options: ['dire', 'detto', 'parlare'], a: 0, explain: 'senza + 不定式：senza dire niente。' },
-    { q: 'Dopo ___ arrivato, mi ha chiamato.', options: ['essere', 'avere', 'essere stato'], a: 0, explain: 'arrivare 用 essere：dopo essere arrivato。' },
-    { q: '___ ogni giorno, migliorerai. (studiare, 副动词)', a: [['studiando', 'Studiando']], explain: 'Studiando ogni giorno, migliorerai。', type: 'fill' }
+    { q: "___ la porta, uscì.", options: ["Chiusa", "Chiuso", "Chiudendo"], a: 0, explain: "与 la porta 一致 → Chiusa la porta。" },
+    { q: "Ha risposto senza ___ niente.", options: ["dire", "detto", "parlare"], a: 0, explain: "senza + 不定式：senza dire niente。" },
+    { q: "Dopo ___ arrivato, mi ha chiamato.", options: ["essere", "avere", "essere stato"], a: 0, explain: "arrivare 用 essere：dopo essere arrivato。" },
+    { q: "___ ogni giorno, migliorerai. (studiare, 副动词)", a: [["studiando","Studiando"]], explain: "Studiando ogni giorno, migliorerai。", type: 'fill' },
+    { q: "Ho imparato l’italiano ___ film italiani. (guardare)", a: [["guardando"]], explain: "guardando film italiani：通过看电影。", type: 'fill' },
+    { q: "___ arrivata tardi, non ha visto il film. (essere)", a: [["essendo","Essendo"]], explain: "Essendo arrivata tardi…。", type: 'fill' },
+    { q: "___ a Roma, visse in un piccolo appartamento.", options: ["Arrivato", "Arrivando", "Arriva"], a: 0, explain: "分词独立结构：Arrivato a Roma（他到达罗马后）。" },
+    { q: "___ finito il lavoro, è uscito. (avere)", a: [["avendo","Avendo"]], explain: "Avendo finito il lavoro…。", type: 'fill' },
+    { q: "___ ogni giorno, supererai l’esame.", options: ["Studiando", "Studiato", "Aver studiato"], a: 0, explain: "副动词表条件/方式：Studiando ogni giorno。" },
+    { q: "___ stanco, sono andato a letto presto. (essere)", a: [["essendo","Essendo"]], explain: "Essendo stanco…：因为累了。", type: 'fill' },
+    { q: "___ la situazione, decise di partire.", options: ["Vista", "Visto", "Vedendo"], a: 0, explain: "与 la situazione 一致 → Vista la situazione。" },
+    { q: "Ha risposto senza ___ niente. (dire)", a: [["dire"]], explain: "senza dire niente。", type: 'fill' },
+    { q: "___ il lavoro, uscimmo tutti insieme.", options: ["Finito", "Finiti", "Finendo"], a: 0, explain: "分词独立结构与主语 il lavoro 一致：Finito il lavoro。" },
+    { q: "Pur ___ giovane, è molto saggio. (essere)", a: [["essendo"]], explain: "Pur essendo giovane…：虽然年轻。", type: 'fill' },
+    { q: "Ha telefonato senza ___ niente.", options: ["dire", "detto", "dicendo"], a: 0, explain: "senza + 不定式现在时：senza dire niente。" },
+    { q: "Ho ___ l’italiano guardando film italiani.（通过看意大利电影，我学会了意大利语。）", a: [["imparato"]], explain: "完整句子：Ho imparato l’italiano guardando film italiani.", type: 'fill' },
+    { q: "___ stanco, sono andato a letto presto.（因为累了，我很早就去睡了。）", a: [["Essendo"]], explain: "完整句子：Essendo stanco, sono andato a letto presto.", type: 'fill' },
+    { q: "Dopo ___ mangiato, uscimmo.", options: ["aver", "essere", "avere"], a: 0, explain: "dopo + 不定式过去时：dopo aver mangiato。" },
+    { q: "选出意大利语「Avendo finito il lavoro, è uscito.」的正确中文意思", options: ["做完工作后，他出去了。", "他出去为了完成工作。", "他一边出去一边完成工作。"], a: 0, explain: "avendo + 过去分词表示先发生的动作：做完工作后他出去了。" },
+    { q: "选出中文「会议结束后，他回家了。」对应的意大利语", options: ["Conclusa la riunione, tornò a casa.", "Concludendo la riunione, tornò a casa.", "Dopo concludere la riunione, tornò a casa."], a: 0, explain: "分词独立结构：Conclusa la riunione（会议被结束后），分词与主语 la riunione 阴性单数一致。" }
   ]
 },
 {
@@ -571,10 +699,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: '“Sono stanco.” → Ha detto che ___ stanco.', options: ['era', 'è', 'sarà'], a: 0, explain: '过去主句 → 未完成过去时 era。' },
-    { q: '“Domani verrò.” → Ha detto che il giorno dopo ___ .', options: ['sarebbe venuto', 'verrà', 'veniva'], a: 0, explain: '过去将来 → 条件式现在时 sarebbe venuto。' },
-    { q: '“Dove abiti?” → Mi ha chiesto dove ___ .', options: ['abitavo', 'abito', 'abiterò'], a: 0, explain: '过去主句 + 同时 → 未完成过去时。' },
-    { q: '“Non partire!” → Gli ha detto di non ___ .', a: [['partire']], explain: 'Gli ha detto di non partire。', type: 'fill' }
+    { q: "“Sono stanco.” → Ha detto che ___ stanco.", options: ["era", "è", "sarà"], a: 0, explain: "过去主句 → 未完成过去时 era。" },
+    { q: "“Domani verrò.” → Ha detto che il giorno dopo ___ .", options: ["sarebbe venuto", "verrà", "veniva"], a: 0, explain: "过去将来 → 条件式现在时 sarebbe venuto。" },
+    { q: "“Dove abiti?” → Mi ha chiesto dove ___ .", options: ["abitavo", "abito", "abiterò"], a: 0, explain: "过去主句 + 同时 → 未完成过去时。" },
+    { q: "“Non partire!” → Gli ha detto di non ___ .", a: [["partire"]], explain: "Gli ha detto di non partire。", type: 'fill' },
+    { q: "选出意大利语「Mi ha chiesto se avevo già mangiato.」的正确中文意思", options: ["他讲述说他前一天见到了马尔科。", "他说他第二天要去罗马。", "我告诉他别担心。", "他问我是否已经吃过饭。"], a: 3, explain: "Mi ha chiesto se avevo già mangiato. = 他问我是否已经吃过饭。" },
+    { q: "“Questo libro è mio.” → Ha detto che ___ libro era suo.", a: [["quel"]], explain: "Ha detto che quel libro era suo。", type: 'fill' },
+    { q: "“Che cosa fai stasera?” → Gli ho chiesto che cosa ___ stasera.", a: [["facesse"]], explain: "Gli ho chiesto che cosa facesse stasera。", type: 'fill' },
+    { q: "“Domani andrò a Roma.” → Ha detto che il giorno dopo ___ a Roma.", options: ["sarebbe andato", "andrà", "andava"], a: 0, explain: "过去主句 + 将来 → 条件式现在时 sarebbe andato。" },
+    { q: "“Partirò domani.” → Ha detto che ___ il giorno dopo.", a: [["sarebbe partito","sarebbe partita"]], explain: "Ha detto che sarebbe partito/a il giorno dopo。", type: 'fill' },
+    { q: "Mi ha ___ se avevo già mangiato.（他问我是否已经吃过饭。）", a: [["chiesto"]], explain: "完整句子：Mi ha chiesto se avevo già mangiato.", type: 'fill' },
+    { q: "选出意大利语「“Non ho tempo oggi.” → Dice che non ha tempo oggi.」的正确中文意思", options: ["他问我是否已经吃过饭。", "他讲述说他前一天见到了马尔科。", "警察问我住在哪里、做什么工作。", "他说他今天没时间。"], a: 3, explain: "“Non ho tempo oggi.” → Dice che non ha tempo oggi. = 他说他今天没时间。" },
+    { q: "选出意大利语「“Domani andrò a Roma.” → Ha detto che il giorno dopo sarebbe andato a Roma.」的正确中文意思", options: ["他讲述说他前一天见到了马尔科。", "我告诉他别担心。", "他说他第二天要去罗马。", "他问我是否已经吃过饭。"], a: 2, explain: "“Domani andrò a Roma.” → Ha detto che il giorno dopo sarebbe andato a Roma. = 他说他第二天要去罗马。" },
+    { q: "选出与中文「我告诉他别担心。」对应的意大利语", options: ["“Ho visto Marco ieri.” → Ha raccontato che aveva visto Marco il giorno prima.", "Anna dice: “Domani parto per Parigi” → Anna dice che domani parte per Parigi.", "Mi ha chiesto se avevo già mangiato.", "Gli ho detto di non preoccuparsi."], a: 3, explain: "Gli ho detto di non preoccuparsi. = 我告诉他别担心。" },
+    { q: "选出与中文「他讲述说他前一天见到了马尔科。」对应的意大利语", options: ["“Ho visto Marco ieri.” → Ha raccontato che aveva visto Marco il giorno prima.", "Mi ha chiesto se avevo già mangiato.", "“Non ho tempo oggi.” → Dice che non ha tempo oggi.", "Gli ho detto di non preoccuparsi."], a: 0, explain: "“Ho visto Marco ieri.” → Ha raccontato che aveva visto Marco il giorno prima. = 他讲述说他前一天见到了马尔科。" },
+    { q: "选出意大利语「Il poliziotto mi ha chiesto dove abitavo e che cosa facessi.」的正确中文意思", options: ["他说他第二天要去罗马。", "警察问我住在哪里、做什么工作。", "安娜说她明天出发去巴黎。", "他说他今天没时间。"], a: 1, explain: "Il poliziotto mi ha chiesto dove abitavo e che cosa facessi. = 警察问我住在哪里、做什么工作。" },
+    { q: "选出意大利语「“Ho visto Marco ieri.” → Ha raccontato che aveva visto Marco il giorno prima.」的正确中文意思", options: ["安娜说她明天出发去巴黎。", "他说他第二天要去罗马。", "他说他今天没时间。", "他讲述说他前一天见到了马尔科。"], a: 3, explain: "“Ho visto Marco ieri.” → Ha raccontato che aveva visto Marco il giorno prima. = 他讲述说他前一天见到了马尔科。" },
+    { q: "选出与中文「他问我是否已经吃过饭。」对应的意大利语", options: ["Anna dice: “Domani parto per Parigi” → Anna dice che domani parte per Parigi.", "Mi ha chiesto se avevo già mangiato.", "“Ho visto Marco ieri.” → Ha raccontato che aveva visto Marco il giorno prima.", "“Non ho tempo oggi.” → Dice che non ha tempo oggi."], a: 1, explain: "Mi ha chiesto se avevo già mangiato. = 他问我是否已经吃过饭。" },
+    { q: "“Non ho tempo oggi.” → Dice che non ___ tempo oggi.", a: [["ha"]], explain: "Dice che non ha tempo oggi。", type: 'fill' },
+    { q: "选出与中文「安娜说她明天出发去巴黎。」对应的意大利语", options: ["Gli ho detto di non preoccuparsi.", "“Non ho tempo oggi.” → Dice che non ha tempo oggi.", "Il poliziotto mi ha chiesto dove abitavo e che cosa facessi.", "Anna dice: “Domani parto per Parigi” → Anna dice che domani parte per Parigi."], a: 3, explain: "Anna dice: “Domani parto per Parigi” → Anna dice che domani parte per Parigi. = 安娜说她明天出发去巴黎。" },
+    { q: "“Dove abiti?” → Mi ha domandato dove ___ .", options: ["abitavo", "abito", "abiterei"], a: 0, explain: "过去主句 + 同时 → 未完成过去时 abitavo。" }
   ]
 }
 ]);

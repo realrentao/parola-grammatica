@@ -55,10 +55,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Io non ___ dove abita Luca.', options: ['so', 'posso', 'voglio'], a: 0, explain: '“知道”用 sapere：Non so dove abita。' },
-    { q: 'Scusi, ___ entrare?', options: ['posso', 'so', 'faccio'], a: 0, explain: '请求许可用 potere：Posso entrare?。' },
-    { q: 'Loro ___ al cinema ogni sabato.', options: ['vanno', 'vanno al', 'andano'], a: 0, explain: 'andare → vanno。' },
-    { q: 'Stasera tu ___ a cena da noi? (venire)', a: [['vieni']], explain: 'venire → vieni（tu）。', type: 'fill' }
+    { q: "Io non ___ dove abita Luca.", options: ["so", "posso", "voglio"], a: 0, explain: "“知道”用 sapere：Non so dove abita。" },
+    { q: "Scusi, ___ entrare?", options: ["posso", "so", "faccio"], a: 0, explain: "请求许可用 potere：Posso entrare?。" },
+    { q: "Loro ___ al cinema ogni sabato.", options: ["vanno", "vanno al", "andano"], a: 0, explain: "andare → vanno。" },
+    { q: "Stasera tu ___ a cena da noi? (venire)", a: [["vieni"]], explain: "venire → vieni（tu）。", type: 'fill' },
+    { q: "Marco ___ sempre la verità.", options: ["dice", "dici", "dicono"], a: 0, explain: "dire → dice（lui）。" },
+    { q: "Noi (volere) ___ due caffè, per favore.", a: [["vogliamo"]], explain: "volere → vogliamo。", type: 'fill' },
+    { q: "选出与中文「今晚来我们家吃晚饭吗？」对应的意大利语", options: ["Vieni a cena da noi stasera?", "Vado al mercato con mia madre.", "Esco di casa alle otto.", "Dico sempre la verità."], a: 0, explain: "Vieni a cena da noi stasera? = 今晚来我们家吃晚饭吗？" },
+    { q: "Voi (dovere) ___ studiare di più.", a: [["dovete"]], explain: "dovere → dovete。", type: 'fill' },
+    { q: "Scusi, (potere) ___ ripetere?", a: [["può","puo"]], explain: "potere → può。", type: 'fill' },
+    { q: "___ andare al mare con te.（我们想和你一起去海边。）", a: [["Vogliamo"]], explain: "完整句子：Vogliamo andare al mare con te.", type: 'fill' },
+    { q: "选出意大利语「Vieni a cena da noi stasera?」的正确中文意思", options: ["我和妈妈去市场。", "今晚来我们家吃晚饭吗？", "我八点出门。", "我总是说真话。"], a: 1, explain: "Vieni a cena da noi stasera? = 今晚来我们家吃晚饭吗？" },
+    { q: "选出与中文「这个周末你做什么？」对应的意大利语", options: ["Esco di casa alle otto.", "Cosa fai questo fine settimana?", "Vado al mercato con mia madre.", "Dico sempre la verità."], a: 1, explain: "Cosa fai questo fine settimana? = 这个周末你做什么？" },
+    { q: "选出意大利语「Dico sempre la verità.」的正确中文意思", options: ["今晚来我们家吃晚饭吗？", "我八点出门。", "我和妈妈去市场。", "我总是说真话。"], a: 3, explain: "Dico sempre la verità. = 我总是说真话。" },
+    { q: "Tu (volere) ___ un tè o un caffè?", a: [["vuoi"]], explain: "volere → vuoi。", type: 'fill' },
+    { q: "Sai ___ italiano?（你会说意大利语吗？）", a: [["parlare"]], explain: "完整句子：Sai parlare italiano?", type: 'fill' },
+    { q: "Cosa ___ tu stasera?", options: ["fai", "fa", "faccio"], a: 0, explain: "fare → fai（tu）。" },
+    { q: "选出与中文「我八点出门。」对应的意大利语", options: ["Dico sempre la verità.", "Esco di casa alle otto.", "Vieni a cena da noi stasera?", "Vado al mercato con mia madre."], a: 1, explain: "Esco di casa alle otto. = 我八点出门。" },
+    { q: "选出意大利语「Cosa fai questo fine settimana?」的正确中文意思", options: ["我总是说真话。", "今晚来我们家吃晚饭吗？", "我和妈妈去市场。", "这个周末你做什么？"], a: 3, explain: "Cosa fai questo fine settimana? = 这个周末你做什么？" },
+    { q: "选出与中文「我总是说真话。」对应的意大利语", options: ["Vado al mercato con mia madre.", "Dico sempre la verità.", "Vieni a cena da noi stasera?", "Cosa fai questo fine settimana?"], a: 1, explain: "Dico sempre la verità. = 我总是说真话。" },
+    { q: "Loro ___ dal medico ogni mese.", options: ["vanno", "andano", "vai"], a: 0, explain: "andare → vanno（loro）。" }
   ]
 },
 {
@@ -113,10 +129,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: '（对陌生女士）Scusi, ___ parlare inglese?', options: ['parla', 'parli', 'parlate'], a: 0, explain: '尊称 Lei 用第三人称单数 parla。' },
-    { q: '（对教授）___ presento il mio collega.', options: ['Le', 'La', 'Ti'], a: 0, explain: 'presentare a qualcuno：间接宾语“您”用 Le。' },
-    { q: '（对客人）Prego, si ___.', options: ['accomodi', 'accomoda', 'accomodate'], a: 0, explain: '尊称命令式：si accomodi（请坐/请便）。' },
-    { q: '（对医生）Come sta ___ padre?', a: [['Suo']], explain: 'padre 是阳性单数，尊称物主形容词用 Suo。', type: 'fill' }
+    { q: "（对陌生女士）Scusi, ___ parlare inglese?", options: ["parla", "parli", "parlate"], a: 0, explain: "尊称 Lei 用第三人称单数 parla。" },
+    { q: "（对教授）___ presento il mio collega.", options: ["Le", "La", "Ti"], a: 0, explain: "presentare a qualcuno：间接宾语“您”用 Le。" },
+    { q: "（对客人）Prego, si ___.", options: ["accomodi", "accomoda", "accomodate"], a: 0, explain: "尊称命令式：si accomodi（请坐/请便）。" },
+    { q: "（对医生）Come sta ___ padre?", a: [["Suo"]], explain: "padre 是阳性单数，尊称物主形容词用 Suo。", type: 'fill' },
+    { q: "选出意大利语「Scusi, può ripetere più lentamente?」的正确中文意思", options: ["劳驾，您能慢一点再说一遍吗？", "我向您介绍罗西医生。", "老师早，您好吗？"], a: 0, explain: "Scusi, può ripetere più lentamente? = 劳驾，您能慢一点再说一遍吗？" },
+    { q: "选出与中文「我向您介绍罗西医生。」对应的意大利语", options: ["Scusi, può ripetere più lentamente?", "Buongiorno, professore. Come sta?", "Le presento la dottoressa Rossi."], a: 2, explain: "Le presento la dottoressa Rossi. = 我向您介绍罗西医生。" },
+    { q: "选出与中文「劳驾，您能慢一点再说一遍吗？」对应的意大利语", options: ["Le presento la dottoressa Rossi.", "Buongiorno, professore. Come sta?", "Scusi, può ripetere più lentamente?"], a: 2, explain: "Scusi, può ripetere più lentamente? = 劳驾，您能慢一点再说一遍吗？" },
+    { q: "（对陌生店员）Scusi, ___ ripetere?", options: ["può", "puoi", "potete"], a: 0, explain: "尊称用第三人称单数 può。" },
+    { q: "Di dove (essere) ___?", a: [["è","e"]], explain: "essere → è。", type: 'fill' },
+    { q: "Buongiorno, (desiderare) ___ qualcosa?", a: [["desidera"]], explain: "desiderare → desidera。", type: 'fill' },
+    { q: "（对老师）Buongiorno, professore. Come ___?", options: ["sta", "stai", "state"], a: 0, explain: "尊称 Lei 对应第三人称单数 sta。" },
+    { q: "___, può parlare più lentamente?（劳驾，您能慢一点说吗？）", a: [["Scusi"]], explain: "完整句子：Scusi, può parlare più lentamente?", type: 'fill' },
+    { q: "Come (chiamarsi) ___?", a: [["si chiama"]], explain: "chiamarsi → si chiama。", type: 'fill' },
+    { q: "Le ___ offrire un caffè?（我能请您喝杯咖啡吗？）", a: [["posso"]], explain: "完整句子：Le posso offrire un caffè?", type: 'fill' },
+    { q: "选出与中文「老师早，您好吗？」对应的意大利语", options: ["Le presento la dottoressa Rossi.", "Scusi, può ripetere più lentamente?", "Buongiorno, professore. Come sta?"], a: 2, explain: "Buongiorno, professore. Come sta? = 老师早，您好吗？" },
+    { q: "（对客人）Le posso offrire qualcosa da bere? — Sì, grazie. ___ un caffè.", options: ["Vorrei", "Voglio", "Vuoi"], a: 0, explain: "Vorrei 是礼貌的“我想要”，比 Voglio 委婉。" },
+    { q: "（对医生）___ aiuto volentieri, dottoressa.", options: ["La", "Ti", "Le"], a: 0, explain: "直接宾语代词“您”用 La。" },
+    { q: "选出意大利语「Buongiorno, professore. Come sta?」的正确中文意思", options: ["老师早，您好吗？", "我向您介绍罗西医生。", "劳驾，您能慢一点再说一遍吗？"], a: 0, explain: "Buongiorno, professore. Come sta? = 老师早，您好吗？" },
+    { q: "（对教授）Come sta ___ moglie?", options: ["Sua", "Tua", "Suo"], a: 0, explain: "moglie 是阴性单数，尊称物主形容词用 Sua。" },
+    { q: "Scusi, (potere) ___ aiutarmi?", a: [["può","puo"]], explain: "potere → può。", type: 'fill' }
   ]
 },
 {
@@ -172,10 +204,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Cosa ___ facendo, Luca?', options: ['stai', 'sta', 'stiamo'], a: 0, explain: 'tu + stare → stai。' },
-    { q: 'Il film ___ per cominciare.', options: ['sta', 'stai', 'stanno'], a: 0, explain: 'film 单数 → sta per cominciare。' },
-    { q: 'Noi ___ ascoltando la radio.', options: ['stiamo', 'state', 'stanno'], a: 0, explain: 'noi + stare → stiamo。' },
-    { q: 'Marco ___ dicendo la verità. (stare)', a: [['sta']], explain: 'lui + stare → sta；dire → dicendo。', type: 'fill' }
+    { q: "Cosa ___ facendo, Luca?", options: ["stai", "sta", "stiamo"], a: 0, explain: "tu + stare → stai。" },
+    { q: "Il film ___ per cominciare.", options: ["sta", "stai", "stanno"], a: 0, explain: "film 单数 → sta per cominciare。" },
+    { q: "Noi ___ ascoltando la radio.", options: ["stiamo", "state", "stanno"], a: 0, explain: "noi + stare → stiamo。" },
+    { q: "Marco ___ dicendo la verità. (stare)", a: [["sta"]], explain: "lui + stare → sta；dire → dicendo。", type: 'fill' },
+    { q: "选出意大利语「Il treno sta per partire.」的正确中文意思", options: ["我们马上要开始上课了。", "马尔科正在说实话。", "火车马上就要开了。", "我很好，谢谢。你呢？"], a: 2, explain: "Il treno sta per partire. = 火车马上就要开了。" },
+    { q: "选出意大利语「Sto bene, grazie. E tu?」的正确中文意思", options: ["我很好，谢谢。你呢？", "我们马上要开始上课了。", "这个时间孩子们正在睡觉。", "马尔科正在说实话。"], a: 0, explain: "Sto bene, grazie. E tu? = 我很好，谢谢。你呢？" },
+    { q: "Cosa ___ ___ , ragazzi? (fare)", a: [["state"],["facendo"]], explain: "State facendo：fare 的副动词是 facendo。", type: 'fill' },
+    { q: "I bambini ___ giocando in giardino.", options: ["stanno", "sta", "stai"], a: 0, explain: "loro + stare → stanno；giocando = 正在玩。" },
+    { q: "Noi ___ ___ il tè. (bere)", a: [["stiamo"],["bevendo"]], explain: "Stiamo bevendo il tè。", type: 'fill' },
+    { q: "A quest’ora i bambini ___ ___ . (dormire)", a: [["stanno"],["dormendo"]], explain: "Stanno dormendo。", type: 'fill' },
+    { q: "选出意大利语「Stiamo per cominciare la lezione.」的正确中文意思", options: ["这个时间孩子们正在睡觉。", "我很好，谢谢。你呢？", "我们马上要开始上课了。", "你在做什么？——我在看书。"], a: 2, explain: "Stiamo per cominciare la lezione. = 我们马上要开始上课了。" },
+    { q: "A ___ i bambini stanno dormendo.（这个时间孩子们正在睡觉。）", a: [["quest’ora"]], explain: "完整句子：A quest’ora i bambini stanno dormendo.", type: 'fill' },
+    { q: "Scusa, ___ mangiando? Ti telefono dopo.", options: ["stai", "sta", "stiamo"], a: 0, explain: "tu + stare → stai；stai mangiando = 你正在吃。" },
+    { q: "选出意大利语「Marco sta dicendo la verità.」的正确中文意思", options: ["我们马上要开始上课了。", "火车马上就要开了。", "我很好，谢谢。你呢？", "马尔科正在说实话。"], a: 3, explain: "Marco sta dicendo la verità. = 马尔科正在说实话。" },
+    { q: "Io ___ ___ un libro. (leggere)", a: [["sto"],["leggendo"]], explain: "Sto leggendo un libro.", type: 'fill' },
+    { q: "Noi ___ per uscire, ci vediamo più tardi.", options: ["stiamo", "state", "stanno"], a: 0, explain: "noi + stare → stiamo；stiamo per uscire = 我们马上出门。" },
+    { q: "Marco ___ ___ la porta. (aprire)", a: [["sta"],["aprendo"]], explain: "Sta aprendo。", type: 'fill' },
+    { q: "___ per cominciare la lezione.（我们马上要开始上课了。）", a: [["Stiamo"]], explain: "完整句子：Stiamo per cominciare la lezione.", type: 'fill' },
+    { q: "Il treno ___ partire: sali subito!", options: ["sta per", "sta", "stai per"], a: 0, explain: "stare per + 不定式表示“马上要”。" },
+    { q: "选出与中文「火车马上就要开了。」对应的意大利语", options: ["Stiamo per cominciare la lezione.", "A quest’ora i bambini stanno dormendo.", "Il treno sta per partire.", "Cosa stai facendo? — Sto leggendo un libro."], a: 2, explain: "Il treno sta per partire. = 火车马上就要开了。" }
   ]
 },
 {
@@ -232,10 +280,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: '___ madre è insegnante.', options: ['Mia', 'La mia', 'Il mio'], a: 0, explain: '单数亲属名词前可省略冠词：Mia madre。' },
-    { q: 'Dove avete messo ___ libri?', options: ['i vostri', 'vostri', 'il vostro'], a: 0, explain: 'libri 阳性复数 → i vostri。' },
-    { q: 'Luca telefona spesso a ___ nonna.', options: ['sua', 'suo', 'il sua'], a: 0, explain: 'nonna 阴性单数，亲属单数可省略冠词：sua nonna。' },
-    { q: '___ genitori vivono a Napoli. (loro)', a: [['i loro']], explain: 'genitori 阳性复数，loro 带冠词 → i loro。', type: 'fill' }
+    { q: "___ madre è insegnante.", options: ["Mia", "La mia", "Il mio"], a: 0, explain: "单数亲属名词前可省略冠词：Mia madre。" },
+    { q: "Dove avete messo ___ libri?", options: ["i vostri", "vostri", "il vostro"], a: 0, explain: "libri 阳性复数 → i vostri。" },
+    { q: "Luca telefona spesso a ___ nonna.", options: ["sua", "suo", "il sua"], a: 0, explain: "nonna 阴性单数，亲属单数可省略冠词：sua nonna。" },
+    { q: "___ genitori vivono a Napoli. (loro)", a: [["i loro"]], explain: "genitori 阳性复数，loro 带冠词 → i loro。", type: 'fill' },
+    { q: "选出意大利语「I loro figli studiano a Milano.」的正确中文意思", options: ["我的书在桌子上。", "他们的孩子在米兰上学。", "他们的父亲是医生。", "我把我的新包弄丢了。"], a: 1, explain: "I loro figli studiano a Milano. = 他们的孩子在米兰上学。" },
+    { q: "___ sono a casa.", options: ["I miei fratelli", "Miei fratelli", "Il miei fratelli"], a: 0, explain: "亲属复数要加冠词：I miei fratelli。" },
+    { q: "选出意大利语「Il mio libro è sul tavolo.」的正确中文意思", options: ["我姐姐住在罗马。", "他们的孩子在米兰上学。", "我的书在桌子上。", "我的姐姐们住在罗马。"], a: 2, explain: "Il mio libro è sul tavolo. = 我的书在桌子上。" },
+    { q: "选出意大利语「Il loro padre è medico.」的正确中文意思", options: ["马尔科很爱他的妈妈。", "我的姐姐们住在罗马。", "他们的孩子在米兰上学。", "他们的父亲是医生。"], a: 3, explain: "Il loro padre è medico. = 他们的父亲是医生。" },
+    { q: "Anna e Luca amano ___ figlia.", options: ["la loro", "loro", "il loro"], a: 0, explain: "figlia 阴性单数，loro 带冠词 → la loro figlia。" },
+    { q: "Dove sono ___ occhiali? (io)", a: [["i miei"]], explain: "occhiali 阳性复数 → i miei。", type: 'fill' },
+    { q: "选出与中文「我姐姐住在罗马。」对应的意大利语", options: ["Mia sorella abita a Roma.", "Il mio libro è sul tavolo.", "Marco ama molto sua madre.", "Le mie sorelle abitano a Roma."], a: 0, explain: "Mia sorella abita a Roma. = 我姐姐住在罗马。" },
+    { q: "___ casa è vicina al centro. (noi)", a: [["la nostra"]], explain: "casa 阴性单数 → la nostra。", type: 'fill' },
+    { q: "___ libro è sul tavolo. (io)", a: [["il mio"]], explain: "libro 阳性单数 → il mio。", type: 'fill' },
+    { q: "选出与中文「我把我的新包弄丢了。」对应的意大利语", options: ["Ho perso la mia borsa nuova.", "Le mie sorelle abitano a Roma.", "Marco ama molto sua madre.", "I loro figli studiano a Milano."], a: 0, explain: "Ho perso la mia borsa nuova. = 我把我的新包弄丢了。" },
+    { q: "Marco ama molto ___ madre. (lui)", a: [["sua"]], explain: "madre 阴性单数，亲属单数前可省略冠词：sua madre。", type: 'fill' },
+    { q: "___ padre è medico. (loro)", a: [["il loro"]], explain: "loro 作物主词时保留冠词：il loro padre。", type: 'fill' },
+    { q: "选出意大利语「Ho perso la mia borsa nuova.」的正确中文意思", options: ["我姐姐住在罗马。", "我的书在桌子上。", "他们的孩子在米兰上学。", "我把我的新包弄丢了。"], a: 3, explain: "Ho perso la mia borsa nuova. = 我把我的新包弄丢了。" },
+    { q: "选出与中文「他们的孩子在米兰上学。」对应的意大利语", options: ["Mia sorella abita a Roma.", "I loro figli studiano a Milano.", "Marco ama molto sua madre.", "Il loro padre è medico."], a: 1, explain: "I loro figli studiano a Milano. = 他们的孩子在米兰上学。" },
+    { q: "Il ___ padre è medico.（他们的父亲是医生。）", a: [["loro"]], explain: "完整句子：Il loro padre è medico.", type: 'fill' },
+    { q: "选出意大利语「Le mie sorelle abitano a Roma.」的正确中文意思", options: ["我的姐姐们住在罗马。", "我的书在桌子上。", "我把我的新包弄丢了。", "他们的孩子在米兰上学。"], a: 0, explain: "Le mie sorelle abitano a Roma. = 我的姐姐们住在罗马。" }
   ]
 },
 {
@@ -292,10 +356,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Loro ___ ogni sera. (incontrarsi)', options: ['si incontrano', 'si incontra', 'ci incontriamo'], a: 0, explain: 'loro + 相互/自反代词 si → si incontrano。' },
-    { q: 'Io ___ , poi faccio colazione.', options: ['mi alzo', 'ti alzi', 'si alza'], a: 0, explain: 'io → mi alzo。' },
-    { q: 'Voi ___ spesso al telefono?', options: ['vi sentite', 'si sentite', 'ci sentite'], a: 0, explain: 'voi → vi sentite。' },
-    { q: 'Prima di uscire, Marco ___ il cappotto. (mettere)', a: [['si mette']], explain: 'mettersi il cappotto → si mette。', type: 'fill' }
+    { q: "Loro ___ ogni sera. (incontrarsi)", options: ["si incontrano", "si incontra", "ci incontriamo"], a: 0, explain: "loro + 相互/自反代词 si → si incontrano。" },
+    { q: "Io ___ , poi faccio colazione.", options: ["mi alzo", "ti alzi", "si alza"], a: 0, explain: "io → mi alzo。" },
+    { q: "Voi ___ spesso al telefono?", options: ["vi sentite", "si sentite", "ci sentite"], a: 0, explain: "voi → vi sentite。" },
+    { q: "Prima di uscire, Marco ___ il cappotto. (mettere)", a: [["si mette"]], explain: "mettersi il cappotto → si mette。", type: 'fill' },
+    { q: "A che ora ___ ___ i tuoi genitori? (alzarsi)", a: [["si"],["alzano"]], explain: "si alzano。", type: 'fill' },
+    { q: "选出意大利语「Vi conoscete da molti anni?」的正确中文意思", options: ["星期天你几点起床？", "我们在山里玩得很开心。", "你们认识很多年了吗？", "马尔科和卢卡每天联系。"], a: 2, explain: "Vi conoscete da molti anni? = 你们认识很多年了吗？" },
+    { q: "Ogni mattina ___ le mani prima di colazione.", options: ["mi lavo", "mi lavo le", "lavo mi"], a: 0, explain: "lavarsi le mani：mi lavo le mani。" },
+    { q: "Ci ___ domani in centro.（我们明天在市中心见。）", a: [["vediamo"]], explain: "完整句子：Ci vediamo domani in centro.", type: 'fill' },
+    { q: "Noi ___ sempre alle otto per cena.", options: ["ci troviamo", "si troviamo", "ci trova"], a: 0, explain: "noi 的自反/相互代词是 ci：ci troviamo。" },
+    { q: "选出与中文「我们明天在市中心见。」对应的意大利语", options: ["Ci vediamo domani in centro.", "A che ora ti alzi la domenica?", "Marco si veste in fretta.", "Marco e Luca si sentono ogni giorno."], a: 0, explain: "Ci vediamo domani in centro. = 我们明天在市中心见。" },
+    { q: "选出与中文「马尔科很快穿好衣服。」对应的意大利语", options: ["Mi chiamo Anna e mi sveglio presto.", "Marco si veste in fretta.", "Vi conoscete da molti anni?", "Ci vediamo domani in centro."], a: 1, explain: "Marco si veste in fretta. = 马尔科很快穿好衣服。" },
+    { q: "选出与中文「你们认识很多年了吗？」对应的意大利语", options: ["Ci vediamo domani in centro.", "A che ora ti alzi la domenica?", "Vi conoscete da molti anni?", "Mi chiamo Anna e mi sveglio presto."], a: 2, explain: "Vi conoscete da molti anni? = 你们认识很多年了吗？" },
+    { q: "Voi ___ ___ spesso? (sentirsi)", a: [["vi"],["sentite"]], explain: "vi sentite：你们常联系吗？", type: 'fill' },
+    { q: "Io ___ ___ alle sette. (svegliarsi)", a: [["mi"],["sveglio"]], explain: "mi sveglio。", type: 'fill' },
+    { q: "选出与中文「我们在山里玩得很开心。」对应的意大利语", options: ["Vi conoscete da molti anni?", "Mi chiamo Anna e mi sveglio presto.", "Ci divertiamo molto in montagna.", "A che ora ti alzi la domenica?"], a: 2, explain: "Ci divertiamo molto in montagna. = 我们在山里玩得很开心。" },
+    { q: "选出与中文「马尔科和卢卡每天联系。」对应的意大利语", options: ["Ci divertiamo molto in montagna.", "Marco e Luca si sentono ogni giorno.", "A che ora ti alzi la domenica?", "Marco si veste in fretta."], a: 1, explain: "Marco e Luca si sentono ogni giorno. = 马尔科和卢卡每天联系。" },
+    { q: "选出与中文「我叫安娜，起得很早。」对应的意大利语", options: ["Mi chiamo Anna e mi sveglio presto.", "Vi conoscete da molti anni?", "A che ora ti alzi la domenica?", "Marco e Luca si sentono ogni giorno."], a: 0, explain: "Mi chiamo Anna e mi sveglio presto. = 我叫安娜，起得很早。" },
+    { q: "选出意大利语「Mi chiamo Anna e mi sveglio presto.」的正确中文意思", options: ["马尔科很快穿好衣服。", "马尔科和卢卡每天联系。", "我们明天在市中心见。", "我叫安娜，起得很早。"], a: 3, explain: "Mi chiamo Anna e mi sveglio presto. = 我叫安娜，起得很早。" },
+    { q: "Tu ___ ___ in fretta? (vestirsi)", a: [["ti"],["vesti"]], explain: "ti vesti。", type: 'fill' },
+    { q: "选出意大利语「Ci vediamo domani in centro.」的正确中文意思", options: ["我们在山里玩得很开心。", "我们明天在市中心见。", "马尔科和卢卡每天联系。", "我叫安娜，起得很早。"], a: 1, explain: "Ci vediamo domani in centro. = 我们明天在市中心见。" }
   ]
 },
 {
@@ -352,10 +432,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'In Italia ___ molto vino.', options: ['si beve', 'si bevono', 'ci si beve'], a: 0, explain: 'si beve：人们喝很多酒。' },
-    { q: 'Qui ___ i biglietti.', options: ['si vendono', 'si vende', 'si vende i'], a: 0, explain: 'biglietti 复数 → si vendono。' },
-    { q: 'A teatro ___ stare in silenzio.', options: ['si deve', 'si devono', 'ci si deve'], a: 0, explain: 'si deve + 不定式。' },
-    { q: 'In palestra ___ ci si diverte. 空格处应填：', options: ['ci si diverte', 'si diverte', 'si si diverte'], a: 0, explain: '自反动词无人称用 ci si + 第三人称单数。' }
+    { q: "In Italia ___ molto vino.", options: ["si beve", "si bevono", "ci si beve"], a: 0, explain: "si beve：人们喝很多酒。" },
+    { q: "Qui ___ i biglietti.", options: ["si vendono", "si vende", "si vende i"], a: 0, explain: "biglietti 复数 → si vendono。" },
+    { q: "A teatro ___ stare in silenzio.", options: ["si deve", "si devono", "ci si deve"], a: 0, explain: "si deve + 不定式。" },
+    { q: "In palestra ___ ci si diverte. 空格处应填：", options: ["ci si diverte", "si diverte", "si si diverte"], a: 0, explain: "自反动词无人称用 ci si + 第三人称单数。" },
+    { q: "A scuola ___ ci si alza quando entra il professore. 下列哪项正确？", options: ["ci si alza", "si alza", "si si alza"], a: 0, explain: "自反动词无人称：ci si alza。" },
+    { q: "A che ora ___ in ufficio? (arrivare)", a: [["si arriva"]], explain: "Si arriva：大家几点到办公室？", type: 'fill' },
+    { q: "选出意大利语「In questo negozio si vendono scarpe italiane.」的正确中文意思", options: ["圣诞节时人们互赠礼物。", "这家店卖意大利鞋。", "这里说英语。", "在意大利吃得很好。"], a: 1, explain: "In questo negozio si vendono scarpe italiane. = 这家店卖意大利鞋。" },
+    { q: "La ___ ci si alza presto.（星期天大家起得早。）", a: [["domenica"]], explain: "完整句子：La domenica ci si alza presto.", type: 'fill' },
+    { q: "La domenica ___ presto. (alzarsi)", a: [["ci si alza"]], explain: "ci si alza：星期天大家起得早。", type: 'fill' },
+    { q: "选出与中文「这里说英语。」对应的意大利语", options: ["In questo negozio si vendono scarpe italiane.", "Come si dice “grazie” in cinese?", "Qui si parla inglese.", "All’esame si devono portare i documenti."], a: 2, explain: "Qui si parla inglese. = 这里说英语。" },
+    { q: "选出与中文「考试时必须携带证件。」对应的意大利语", options: ["All’esame si devono portare i documenti.", "In questo negozio si vendono scarpe italiane.", "Qui si parla inglese.", "In Italia si mangia bene."], a: 0, explain: "All’esame si devono portare i documenti. = 考试时必须携带证件。" },
+    { q: "选出意大利语「All’esame si devono portare i documenti.」的正确中文意思", options: ["考试时必须携带证件。", "圣诞节时人们互赠礼物。", "教室里不准吸烟。", "这家店卖意大利鞋。"], a: 0, explain: "All’esame si devono portare i documenti. = 考试时必须携带证件。" },
+    { q: "选出意大利语「Non si fuma in classe.」的正确中文意思", options: ["“grazie”用中文怎么说？", "这家店卖意大利鞋。", "这里说英语。", "教室里不准吸烟。"], a: 3, explain: "Non si fuma in classe. = 教室里不准吸烟。" },
+    { q: "选出意大利语「In Italia si mangia bene.」的正确中文意思", options: ["在意大利吃得很好。", "“grazie”用中文怎么说？", "圣诞节时人们互赠礼物。", "这家店卖意大利鞋。"], a: 0, explain: "In Italia si mangia bene. = 在意大利吃得很好。" },
+    { q: "选出意大利语「A Natale si scambiano i regali.」的正确中文意思", options: ["“grazie”用中文怎么说？", "圣诞节时人们互赠礼物。", "考试时必须携带证件。", "教室里不准吸烟。"], a: 1, explain: "A Natale si scambiano i regali. = 圣诞节时人们互赠礼物。" },
+    { q: "In biblioteca non ___ parlare ad alta voce.", options: ["si può", "si possono", "ci si può"], a: 0, explain: "si può + 不定式。" },
+    { q: "In Italia ___ molto bene. (mangiare)", a: [["si mangia"]], explain: "si mangia：人们吃得很好。", type: 'fill' },
+    { q: "选出与中文「在意大利吃得很好。」对应的意大利语", options: ["In questo negozio si vendono scarpe italiane.", "Come si dice “grazie” in cinese?", "All’esame si devono portare i documenti.", "In Italia si mangia bene."], a: 3, explain: "In Italia si mangia bene. = 在意大利吃得很好。" },
+    { q: "Durante le feste ___ molti regali.", options: ["si fanno", "si fa", "ci si fa"], a: 0, explain: "regali 是复数宾语，si passivante 用 fanno。" },
+    { q: "Qui non ___ fumare. (potere)", a: [["si può","si puo"]], explain: "Non si può fumare：这里禁止吸烟。", type: 'fill' }
   ]
 },
 {
@@ -418,10 +514,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Ieri sera ___ una telefonata lunga. (fare)', a: [['ho fatto']], explain: 'fare → fatto；avere 第一人称 ho。', type: 'fill' },
-    { q: 'Marta ___ a Roma due giorni fa.', options: ['è arrivata', 'ha arrivato', 'è arrivato'], a: 0, explain: 'arrivare 用 essere；Marta 阴性单数 → è arrivata。' },
-    { q: 'Avete ___ il biglietto? (prendere)', options: ['preso', 'prenduto', 'prendato'], a: 0, explain: 'prendere → preso。' },
-    { q: 'I bambini non ___ ancora. (arrivare)', a: [['sono arrivati']], explain: 'arrivare 用 essere；bambini 阳性复数 → sono arrivati。', type: 'fill' }
+    { q: "Ieri sera ___ una telefonata lunga. (fare)", a: [["ho fatto"]], explain: "fare → fatto；avere 第一人称 ho。", type: 'fill' },
+    { q: "Marta ___ a Roma due giorni fa.", options: ["è arrivata", "ha arrivato", "è arrivato"], a: 0, explain: "arrivare 用 essere；Marta 阴性单数 → è arrivata。" },
+    { q: "Avete ___ il biglietto? (prendere)", options: ["preso", "prenduto", "prendato"], a: 0, explain: "prendere → preso。" },
+    { q: "I bambini non ___ ancora. (arrivare)", a: [["sono arrivati"]], explain: "arrivare 用 essere；bambini 阳性复数 → sono arrivati。", type: 'fill' },
+    { q: "选出意大利语「Abbiamo comprato il pane.」的正确中文意思", options: ["我们买了面包。", "我们一整天都待在家里。", "我买了菜，并给玛塔写了条消息。", "我出生在那不勒斯，但住在米兰。"], a: 0, explain: "Abbiamo comprato il pane. = 我们买了面包。" },
+    { q: "选出意大利语「Ieri ho mangiato una pizza buonissima.」的正确中文意思", options: ["我出生在那不勒斯，但住在米兰。", "昨天我吃了一张特别好吃的披萨。", "女孩们一起出去了。", "我们一整天都待在家里。"], a: 1, explain: "Ieri ho mangiato una pizza buonissima. = 昨天我吃了一张特别好吃的披萨。" },
+    { q: "选出与中文「我出生在那不勒斯，但住在米兰。」对应的意大利语", options: ["Sono nato a Napoli, ma vivo a Milano.", "Ho fatto la spesa e ho scritto un messaggio a Marta.", "Siamo andati al cinema con gli amici.", "Marco è arrivato tardi."], a: 0, explain: "Sono nato a Napoli, ma vivo a Milano. = 我出生在那不勒斯，但住在米兰。" },
+    { q: "选出意大利语「Siamo rimasti a casa tutto il giorno.」的正确中文意思", options: ["我们一整天都待在家里。", "我们买了面包。", "我买了菜，并给玛塔写了条消息。", "女孩们一起出去了。"], a: 0, explain: "Siamo rimasti a casa tutto il giorno. = 我们一整天都待在家里。" },
+    { q: "选出意大利语「Ho fatto la spesa e ho scritto un messaggio a Marta.」的正确中文意思", options: ["我出生在那不勒斯，但住在米兰。", "我们买了面包。", "我们和朋友去了电影院。", "我买了菜，并给玛塔写了条消息。"], a: 3, explain: "Ho fatto la spesa e ho scritto un messaggio a Marta. = 我买了菜，并给玛塔写了条消息。" },
+    { q: "Abbiamo ___ una lettera alla zia. (scrivere)", a: [["scritto"]], explain: "scrivere → scritto。", type: 'fill' },
+    { q: "选出意大利语「Le ragazze sono uscite insieme.」的正确中文意思", options: ["我们买了面包。", "女孩们一起出去了。", "我买了菜，并给玛塔写了条消息。", "我们和朋友去了电影院。"], a: 1, explain: "Le ragazze sono uscite insieme. = 女孩们一起出去了。" },
+    { q: "选出与中文「我们和朋友去了电影院。」对应的意大利语", options: ["Sono nato a Napoli, ma vivo a Milano.", "Le ragazze sono uscite insieme.", "Siamo andati al cinema con gli amici.", "Abbiamo comprato il pane."], a: 2, explain: "Siamo andati al cinema con gli amici. = 我们和朋友去了电影院。" },
+    { q: "Tu ___ a Firenze l’anno scorso?", options: ["sei andato/a", "hai andato", "sei andato"], a: 0, explain: "andare 用 essere，分词随主语性别变化：sei andato（男）/ sei andata（女）。" },
+    { q: "Le ragazze ___ insieme.", options: ["sono uscite", "hanno uscito", "sono usciti"], a: 0, explain: "uscire 用 essere；ragazze 阴性复数 → sono uscite。" },
+    { q: "选出意大利语「Sono nato a Napoli, ma vivo a Milano.」的正确中文意思", options: ["我出生在那不勒斯，但住在米兰。", "我们和朋友去了电影院。", "昨天我吃了一张特别好吃的披萨。", "我们买了面包。"], a: 0, explain: "Sono nato a Napoli, ma vivo a Milano. = 我出生在那不勒斯，但住在米兰。" },
+    { q: "Abbiamo ___ un film bellissimo. (vedere)", a: [["visto"]], explain: "vedere → visto。", type: 'fill' },
+    { q: "I ragazzi ___ a casa tardi.", options: ["sono tornati", "hanno tornato", "sono tornato"], a: 0, explain: "tornare 用 essere；ragazzi 是阳性复数 → sono tornati。" },
+    { q: "Ieri ho ___ una pizza buonissima. (mangiare)", a: [["mangiato"]], explain: "mangiare → mangiato。", type: 'fill' },
+    { q: "Loro hanno ___ la verità. (dire)", a: [["detto"]], explain: "dire → detto。", type: 'fill' },
+    { q: "选出意大利语「Siamo andati al cinema con gli amici.」的正确中文意思", options: ["马尔科来晚了。", "我买了菜，并给玛塔写了条消息。", "我们和朋友去了电影院。", "女孩们一起出去了。"], a: 2, explain: "Siamo andati al cinema con gli amici. = 我们和朋友去了电影院。" }
   ]
 },
 {
@@ -480,10 +592,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Le riviste? ___ leggo in treno.', options: ['Le', 'Li', 'La'], a: 0, explain: 'riviste 阴性复数 → Le leggo。' },
-    { q: 'Il regalo? ___ comprato ieri.', options: ['L’ho', 'Lo ho', 'L’hai'], a: 0, explain: 'regalo 阳性单数 → L’ho comprato。' },
-    { q: 'Hai invitato i ragazzi? Sì, ___ invitati.', options: ['li ho', 'le ho', 'l’ho'], a: 0, explain: 'ragazzi 阳性复数 → li ho invitati。' },
-    { q: 'Le foto? ___ guardo volentieri. (guardare, 用代词)', a: [['le guardo']], explain: 'foto 阴性复数 → le guardo。', type: 'fill' }
+    { q: "Le riviste? ___ leggo in treno.", options: ["Le", "Li", "La"], a: 0, explain: "riviste 阴性复数 → Le leggo。" },
+    { q: "Il regalo? ___ comprato ieri.", options: ["L’ho", "Lo ho", "L’hai"], a: 0, explain: "regalo 阳性单数 → L’ho comprato。" },
+    { q: "Hai invitato i ragazzi? Sì, ___ invitati.", options: ["li ho", "le ho", "l’ho"], a: 0, explain: "ragazzi 阳性复数 → li ho invitati。" },
+    { q: "Le foto? ___ guardo volentieri. (guardare, 用代词)", a: [["le guardo"]], explain: "foto 阴性复数 → le guardo。", type: 'fill' },
+    { q: "选出与中文「你看那部电影了吗？看了。」对应的意大利语", options: ["I tuoi amici? Li invito alla festa.", "Le hai invitate? Sì, le ho invitate.", "Hai visto il film? Sì, l’ho visto.", "Il libro? Lo leggo stasera."], a: 2, explain: "Hai visto il film? Sì, l’ho visto. = 你看那部电影了吗？看了。" },
+    { q: "选出与中文「你买披萨了吗？买了。」对应的意大利语", options: ["La pizza? La mangio volentieri.", "Hai comprato la pizza? Sì, l’ho comprata.", "Il libro? Lo leggo stasera.", "I tuoi amici? Li invito alla festa."], a: 1, explain: "Hai comprato la pizza? Sì, l’ho comprata. = 你买披萨了吗？买了。" },
+    { q: "Hai visto Anna? Sì, ___ vista ieri.", options: ["l’ho", "la ho", "l’hai"], a: 0, explain: "Anna 阴性单数 → l’ho vista。" },
+    { q: "选出与中文「你想看那部电影吗？想，我想看。」对应的意大利语", options: ["Hai visto il film? Sì, l’ho visto.", "Le hai invitate? Sì, le ho invitate.", "Vuoi vedere il film? Sì, voglio vederlo.", "Hai comprato la pizza? Sì, l’ho comprata."], a: 2, explain: "Vuoi vedere il film? Sì, voglio vederlo. = 你想看那部电影吗？想，我想看。" },
+    { q: "Il libro? ___ leggo stasera. (lo)", a: [["lo"]], explain: "libro 阳性单数 → lo leggo。", type: 'fill' },
+    { q: "选出与中文「你邀请她们了吗？邀请了。」对应的意大利语", options: ["Vuoi vedere il film? Sì, voglio vederlo.", "Hai comprato la pizza? Sì, l’ho comprata.", "Le hai invitate? Sì, le ho invitate.", "Hai visto il film? Sì, l’ho visto."], a: 2, explain: "Le hai invitate? Sì, le ho invitate. = 你邀请她们了吗？邀请了。" },
+    { q: "Hai ___ la pizza? Sì, l’ho comprata.（你买披萨了吗？买了。）", a: [["comprato"]], explain: "完整句子：Hai comprato la pizza? Sì, l’ho comprata.", type: 'fill' },
+    { q: "Il ___? Lo leggo stasera.（那本书？我今晚读。）", a: [["libro"]], explain: "完整句子：Il libro? Lo leggo stasera.", type: 'fill' },
+    { q: "选出意大利语「Le hai invitate? Sì, le ho invitate.」的正确中文意思", options: ["你看那部电影了吗？看了。", "你邀请她们了吗？邀请了。", "你想看那部电影吗？想，我想看。", "那本书？我今晚读。"], a: 1, explain: "Le hai invitate? Sì, le ho invitate. = 你邀请她们了吗？邀请了。" },
+    { q: "选出意大利语「La pizza? La mangio volentieri.」的正确中文意思", options: ["那本书？我今晚读。", "披萨？我很乐意吃。", "你想看那部电影吗？想，我想看。", "你看那部电影了吗？看了。"], a: 1, explain: "La pizza? La mangio volentieri. = 披萨？我很乐意吃。" },
+    { q: "I documenti? ___ porto io.", options: ["Li", "Le", "Lo"], a: 0, explain: "documenti 阳性复数 → Li porto。" },
+    { q: "选出与中文「披萨？我很乐意吃。」对应的意大利语", options: ["La pizza? La mangio volentieri.", "Vuoi vedere il film? Sì, voglio vederlo.", "I tuoi amici? Li invito alla festa.", "Hai visto il film? Sì, l’ho visto."], a: 0, explain: "La pizza? La mangio volentieri. = 披萨？我很乐意吃。" },
+    { q: "选出意大利语「Hai visto il film? Sì, l’ho visto.」的正确中文意思", options: ["你看那部电影了吗？看了。", "你买披萨了吗？买了。", "你想看那部电影吗？想，我想看。", "那本书？我今晚读。"], a: 0, explain: "Hai visto il film? Sì, l’ho visto. = 你看那部电影了吗？看了。" },
+    { q: "La pizza? ___ mangio volentieri. (la)", a: [["la"]], explain: "pizza 阴性单数 → la mangio。", type: 'fill' },
+    { q: "选出意大利语「I tuoi amici? Li invito alla festa.」的正确中文意思", options: ["那本书？我今晚读。", "你想看那部电影吗？想，我想看。", "你的朋友们？我邀请他们来派对。", "你买披萨了吗？买了。"], a: 2, explain: "I tuoi amici? Li invito alla festa. = 你的朋友们？我邀请他们来派对。" },
+    { q: "选出意大利语「Vuoi vedere il film? Sì, voglio vederlo.」的正确中文意思", options: ["那本书？我今晚读。", "披萨？我很乐意吃。", "你想看那部电影吗？想，我想看。", "你买披萨了吗？买了。"], a: 2, explain: "Vuoi vedere il film? Sì, voglio vederlo. = 你想看那部电影吗？想，我想看。" }
   ]
 },
 {
@@ -547,10 +675,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Domani vado ___ Firenze.', options: ['a', 'in', 'da'], a: 0, explain: '城市用 a：a Firenze。' },
-    { q: 'Il concerto comincia ___ otto.', options: ['alle', 'al', 'in'], a: 0, explain: '几点用 a + 定冠词：alle otto。' },
-    { q: 'Ho visited ___ musei di Roma. 选择正确形式：', options: ['dei', 'dei, ', 'degli'], a: 0, explain: 'di + i = dei（musei 阳性复数）。' },
-    { q: 'Studio italiano ___ tre anni.', a: [['da']], explain: 'da tre anni 表示持续三年。', type: 'fill' }
+    { q: "Domani vado ___ Firenze.", options: ["a", "in", "da"], a: 0, explain: "城市用 a：a Firenze。" },
+    { q: "Il concerto comincia ___ otto.", options: ["alle", "al", "in"], a: 0, explain: "几点用 a + 定冠词：alle otto。" },
+    { q: "Ho visited ___ musei di Roma. 选择正确形式：", options: ["dei", "dei, ", "degli"], a: 0, explain: "di + i = dei（musei 阳性复数）。" },
+    { q: "Studio italiano ___ tre anni.", a: [["da"]], explain: "da tre anni 表示持续三年。", type: 'fill' },
+    { q: "选出意大利语「Il corso comincia lunedì e finisce tra due mesi.」的正确中文意思", options: ["这是给我姐姐的礼物。", "我买了一些有趣的书。", "课程周一开始，两个月后结束。", "夏天我们去海边，冬天去山里。"], a: 2, explain: "Il corso comincia lunedì e finisce tra due mesi. = 课程周一开始，两个月后结束。" },
+    { q: "选出与中文「我坐火车去罗马，在马尔科家住三天。」对应的意大利语", options: ["Vado al mare con gli amici degli anni ’90.", "Ho comprato dei libri interessanti.", "Vado a Roma in treno e resto da Marco per tre giorni.", "Parliamo di un film italiano."], a: 2, explain: "Vado a Roma in treno e resto da Marco per tre giorni. = 我坐火车去罗马，在马尔科家住三天。" },
+    { q: "Questo è il libro ___ studente.", options: ["dello", "del", "dello, "], a: 0, explain: "di + lo = dello（studente 以 st 开头）。" },
+    { q: "选出意大利语「In estate andiamo al mare, in inverno in montagna.」的正确中文意思", options: ["请给我一些面包和水。", "夏天我们去海边，冬天去山里。", "我坐火车去罗马，在马尔科家住三天。", "我们在谈一部意大利电影。"], a: 1, explain: "In estate andiamo al mare, in inverno in montagna. = 夏天我们去海边，冬天去山里。" },
+    { q: "选出与中文「夏天我们去海边，冬天去山里。」对应的意大利语", options: ["In estate andiamo al mare, in inverno in montagna.", "Vado al mare con gli amici degli anni ’90.", "Questo è un regalo per mia sorella.", "Vorrei del pane e dell’acqua, per favore."], a: 0, explain: "In estate andiamo al mare, in inverno in montagna. = 夏天我们去海边，冬天去山里。" },
+    { q: "Andiamo ___ amici stasera.", options: ["dagli", "dai", "degli"], a: 0, explain: "da + gli = dagli（amici 以元音开头，用 gli）。" },
+    { q: "Il libro è ___ tavolo.", options: ["sul", "su il", "sullo"], a: 0, explain: "su + il = sul。" },
+    { q: "选出与中文「我买了一些有趣的书。」对应的意大利语", options: ["Parliamo di un film italiano.", "Vorrei del pane e dell’acqua, per favore.", "Ho comprato dei libri interessanti.", "Il corso comincia lunedì e finisce tra due mesi."], a: 2, explain: "Ho comprato dei libri interessanti. = 我买了一些有趣的书。" },
+    { q: "选出与中文「我和 90 年代的朋友们去海边。」对应的意大利语", options: ["Vado al mare con gli amici degli anni ’90.", "Vorrei del pane e dell’acqua, per favore.", "Questo è un regalo per mia sorella.", "Vengo a scuola in autobus."], a: 0, explain: "Vado al mare con gli amici degli anni ’90. = 我和 90 年代的朋友们去海边。" },
+    { q: "选出与中文「课程周一开始，两个月后结束。」对应的意大利语", options: ["Il corso comincia lunedì e finisce tra due mesi.", "Vado a Roma in treno e resto da Marco per tre giorni.", "Vorrei del pane e dell’acqua, per favore.", "Parliamo di un film italiano."], a: 0, explain: "Il corso comincia lunedì e finisce tra due mesi. = 课程周一开始，两个月后结束。" },
+    { q: "Domani vado ___ medico.", a: [["dal"]], explain: "dal medico：去看医生。", type: 'fill' },
+    { q: "Il corso finisce ___ due settimane.", a: [["tra","fra"]], explain: "tra/fra due settimane：两周后。", type: 'fill' },
+    { q: "选出意大利语「Vado a Roma in treno e resto da Marco per tre giorni.」的正确中文意思", options: ["我坐火车去罗马，在马尔科家住三天。", "这是给我姐姐的礼物。", "我买了一些有趣的书。", "我们在谈一部意大利电影。"], a: 0, explain: "Vado a Roma in treno e resto da Marco per tre giorni. = 我坐火车去罗马，在马尔科家住三天。" },
+    { q: "Vado ___ ufficio postale.", options: ["all’", "al", "alla"], a: 0, explain: "a + l’ = all’（ufficio 元音开头）。" },
+    { q: "In estate andiamo ___ mare.", a: [["al"]], explain: "al mare：去海边。", type: 'fill' },
+    { q: "___ a scuola in autobus.（我坐公交车去学校。）", a: [["Vengo"]], explain: "完整句子：Vengo a scuola in autobus.", type: 'fill' }
   ]
 },
 {
@@ -609,10 +753,26 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     }
   ],
   quiz: [
-    { q: 'Hai scritto a Luca? Sì, ___ scritto ieri.', options: ['gli ho', 'le ho', 'l’ho'], a: 0, explain: 'a Luca → gli；近过去时分词不配合：gli ho scritto。' },
-    { q: 'A voi ___ la pizza?', options: ['piace', 'piacciono', 'vi piace'], a: 2, explain: 'pizza 单数，piace；a voi → vi piace。' },
-    { q: 'Mi ___ molto i gatti.', options: ['piacciono', 'piace', 'piaci'], a: 0, explain: 'gatti 复数 → piacciono。' },
-    { q: 'Puoi dare ___ il libro? (a lei)', a: [['le']], explain: 'a lei → le（间接宾语代词）。', type: 'fill' }
+    { q: "Hai scritto a Luca? Sì, ___ scritto ieri.", options: ["gli ho", "le ho", "l’ho"], a: 0, explain: "a Luca → gli；近过去时分词不配合：gli ho scritto。" },
+    { q: "A voi ___ la pizza?", options: ["piace", "piacciono", "vi piace"], a: 2, explain: "pizza 单数，piace；a voi → vi piace。" },
+    { q: "Mi ___ molto i gatti.", options: ["piacciono", "piace", "piaci"], a: 0, explain: "gatti 复数 → piacciono。" },
+    { q: "Puoi dare ___ il libro? (a lei)", a: [["le"]], explain: "a lei → le（间接宾语代词）。", type: 'fill' },
+    { q: "Ti ___ i film italiani?", options: ["piacciono", "piace", "piaci"], a: 0, explain: "film 是复数 → piacciono。" },
+    { q: "Gli ___ stasera.（我今晚给他打电话。）", a: [["telefono"]], explain: "完整句子：Gli telefono stasera.", type: 'fill' },
+    { q: "Gli ___ molto andare in montagna.", options: ["piace", "piacciono", "piacciono, "], a: 0, explain: "andare 是不定式，用 piace。" },
+    { q: "___ rispondo subito. (a te)", a: [["ti"]], explain: "a te → ti rispondo。", type: 'fill' },
+    { q: "选出意大利语「Offro un caffè a voi → Vi offro un caffè.」的正确中文意思", options: ["你喜欢意大利菜吗？", "我请你们喝咖啡。", "我给马尔科打电话 → 我今晚给他打。", "他非常喜欢 Fantozzi 的电影。"], a: 1, explain: "Offro un caffè a voi → Vi offro un caffè. = 我请你们喝咖啡。" },
+    { q: "Mi ___ leggere.（我喜欢阅读。）", a: [["piace"]], explain: "完整句子：Mi piace leggere.", type: 'fill' },
+    { q: "选出与中文「我们喜欢去山里。」对应的意大利语", options: ["Telefono a Marco → Gli telefono stasera.", "Ci piace andare in montagna.", "Gli piacciono molto i film di Fantozzi.", "Ti piace la cucina italiana?"], a: 1, explain: "Ci piace andare in montagna. = 我们喜欢去山里。" },
+    { q: "选出与中文「你喜欢意大利菜吗？」对应的意大利语", options: ["Gli piacciono molto i film di Fantozzi.", "Offro un caffè a voi → Vi offro un caffè.", "Ci piace andare in montagna.", "Ti piace la cucina italiana?"], a: 3, explain: "Ti piace la cucina italiana? = 你喜欢意大利菜吗？" },
+    { q: "选出意大利语「Telefono a Marco → Gli telefono stasera.」的正确中文意思", options: ["我们喜欢去山里。", "我给妈妈写信 → 我每天给她写。", "我请你们喝咖啡。", "我给马尔科打电话 → 我今晚给他打。"], a: 3, explain: "Telefono a Marco → Gli telefono stasera. = 我给马尔科打电话 → 我今晚给他打。" },
+    { q: "选出与中文「我给妈妈写信 → 我每天给她写。」对应的意大利语", options: ["Ci piace andare in montagna.", "Scrivo a mia madre → Le scrivo ogni giorno.", "Offro un caffè a voi → Vi offro un caffè.", "Ti piace la cucina italiana?"], a: 1, explain: "Scrivo a mia madre → Le scrivo ogni giorno. = 我给妈妈写信 → 我每天给她写。" },
+    { q: "___ dai una mano? (a me)", a: [["mi"]], explain: "a me → mi dai una mano。", type: 'fill' },
+    { q: "选出与中文「我给马尔科打电话 → 我今晚给他打。」对应的意大利语", options: ["Ci piace andare in montagna.", "Gli piacciono molto i film di Fantozzi.", "Scrivo a mia madre → Le scrivo ogni giorno.", "Telefono a Marco → Gli telefono stasera."], a: 3, explain: "Telefono a Marco → Gli telefono stasera. = 我给马尔科打电话 → 我今晚给他打。" },
+    { q: "选出与中文「我请你们喝咖啡。」对应的意大利语", options: ["Gli piacciono molto i film di Fantozzi.", "Scrivo a mia madre → Le scrivo ogni giorno.", "Ti piace la cucina italiana?", "Offro un caffè a voi → Vi offro un caffè."], a: 3, explain: "Offro un caffè a voi → Vi offro un caffè. = 我请你们喝咖啡。" },
+    { q: "___ scrivo ogni giorno. (a mia madre)", a: [["le"]], explain: "a mia madre → le scrivo。", type: 'fill' },
+    { q: "A loro ___ le lasagne.", options: ["piacciono", "piace", "gli piace"], a: 0, explain: "lasagne 复数 → piacciono；loro 与 piacciono 搭配。" },
+    { q: "选出意大利语「Ti piace la cucina italiana?」的正确中文意思", options: ["他非常喜欢 Fantozzi 的电影。", "你喜欢意大利菜吗？", "我给妈妈写信 → 我每天给她写。", "我请你们喝咖啡。"], a: 1, explain: "Ti piace la cucina italiana? = 你喜欢意大利菜吗？" }
   ]
 }
 ]);
