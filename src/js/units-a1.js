@@ -313,6 +313,258 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
         { zh: '学生们在图书馆。', a: 'Gli studenti sono in biblioteca.', tokens: ['studenti', 'sono', 'Gli', 'in', 'biblioteca.'], explain: 'Gli studenti（主语）+ sono（系动词）+ in biblioteca（地点）。' },
         { zh: '我买了一个橙子和一本书。', a: 'Ho comprato un’arancia e un libro.', tokens: ['comprato', 'un’arancia', 'Ho', 'e', 'un', 'libro.'], explain: 'Ho comprato 是近过去时；un’arancia（元音开头的阴性）与 un libro 对比记忆。' }
       ]
+    },
+    {
+      id: '2-4', type: 'fill', title: '礼物清单 · 填冠词', instruction: '给每件礼物填上合适的定冠词，注意阴阳性、单复数和开头字母。',
+      items: [
+        { q: '___ lavatrice nuova', a: [['la']], hint: '阴性单数', explain: 'la lavatrice nuova（新洗衣机）。' },
+        { q: '___ occhiali da sole', a: [['gli']], hint: '阳性复数、元音开头', explain: 'gli occhiali da sole（太阳镜）：occhiali 阳性复数，用 gli。' },
+        { q: '___ scarpe di Ferragamo', a: [['le']], hint: '阴性复数', explain: 'le scarpe di Ferragamo（Ferragamo 鞋）。' },
+        { q: '___ vestito di Armani', a: [['il']], hint: '阳性单数', explain: 'il vestito di Armani（Armani 西装）。' },
+        { q: '___ zaino Invicta', a: [['lo']], hint: 'z 开头', explain: 'lo zaino Invicta：z 开头的阳性单数用 lo。' },
+        { q: '___ casco', a: [['il']], hint: '阳性单数', explain: 'il casco（头盔）。' },
+        { q: '___ moto', a: [['la']], hint: '阴性', explain: 'la moto（摩托车）：moto 是阴性名词。' },
+        { q: '___ appartamento in centro', a: [['l’', "l'"]], hint: '元音开头阳性', explain: 'l’appartamento in centro（市中心的公寓）。' },
+        { q: '___ bicicletta nuova', a: [['la']], hint: '阴性', explain: 'la bicicletta nuova（新自行车）。' },
+        { q: '___ stivali di Dolce e Gabbana', a: [['gli']], hint: 'st- 开头阳性复数', explain: 'gli stivali di Dolce e Gabbana：stivali 以 st 开头，阳性复数用 gli。' },
+        { q: '___ orologio', a: [['l’', "l'"]], hint: '元音开头阳性', explain: 'l’orologio（手表）。' },
+        { q: '___ borsa di Gucci', a: [['la']], hint: '阴性', explain: 'la borsa di Gucci（Gucci 手袋）。' },
+        { q: '___ computer portatile', a: [['il']], hint: '阳性', explain: 'il computer portatile（笔记本电脑）。' },
+        { q: '___ automobile elettrica', a: [['l’', "l'"]], hint: '元音开头阴性', explain: 'l’automobile elettrica（电动汽车）。' },
+        { q: '___ biglietti per La Scala', a: [['i']], hint: '阳性复数', explain: 'i biglietti per La Scala（斯卡拉歌剧院的门票）。' }
+      ]
+    },
+    {
+      id: '2-5', type: 'choice', title: '看图选冠词', instruction: '为每句话选出正确的定冠词。',
+      items: [
+        { q: '___ mattina beve il caffellatte.', options: ['La', 'Le'], a: 0, explain: 'mattina 阴性单数，用 la。' },
+        { q: 'Legge ___ giornale.', options: ['il', 'le'], a: 0, explain: 'giornale 阳性单数，用 il。' },
+        { q: 'Mangia ___ biscotti.', options: ['i', 'gli'], a: 0, explain: 'biscotti 一般阳性复数，用 i。' },
+        { q: 'Prende ___ valigetta.', options: ['la', 'il'], a: 0, explain: 'valigetta 阴性单数，用 la。' },
+        { q: 'Bacia ___ moglie.', options: ['la', 'le'], a: 0, explain: 'moglie 阴性单数，用 la。' },
+        { q: 'Saluta ___ famiglia.', options: ['la', 'lo'], a: 0, explain: 'famiglia 阴性单数，用 la。' },
+        { q: 'Compra ___ biglietto.', options: ['il', 'lo'], a: 0, explain: 'biglietto 一般阳性单数，用 il。' },
+        { q: 'Prende ___ autobus.', options: ['l’', 'la'], a: 0, explain: 'autobus 元音开头、阳性单数，用 l’（l’autobus）。' }
+      ]
+    },
+    {
+      id: '2-6', type: 'fill', title: 'Vacanze romane', instruction: '给这篇短文填上合适的定冠词，注意上下文里的阴阳性、单复数。',
+      items: [
+        { q: 'Tutti ___ stranieri conoscono Roma, ___ capitale d’Italia.', a: [['gli'], ['la']], hint: 'stranieri / capitale', explain: 'gli stranieri（外国人们，st 开头阳性复数）；la capitale d’Italia（意大利首都）。' },
+        { q: '___ turisti di solito visitano ___ monumenti famosi.', a: [['i'], ['i']], hint: '复数', explain: 'i turisti（游客们）；i monumenti（古迹）。' },
+        { q: 'come ___ Colosseo, ___ Colonna Traiana e ___ Basilica di San Pietro.', a: [['il'], ['la'], ['la']], hint: '专有名词', explain: 'il Colosseo（斗兽场）；la Colonna Traiana（图拉真柱）；la Basilica di San Pietro（圣彼得大教堂）。' },
+        { q: 'vanno a vedere ___ piazze più belle, come Piazza di Spagna.', a: [['le']], hint: '阴性复数', explain: 'le piazze（广场）。' },
+        { q: 'con ___ scalinata di Trinità dei Monti.', a: [['la']], hint: '阴性单数', explain: 'la scalinata（阶梯）。' },
+        { q: 'con ___ fontana del Bernini.', a: [['la']], hint: '阴性单数', explain: 'la fontana（喷泉）。' },
+        { q: '___ notte romana è vivace e divertente.', a: [['la']], hint: '阴性单数', explain: 'la notte romana（罗马的夜晚）。' },
+        { q: '___ ristoranti sono ottimi, ___ osterie sono piene.', a: [['i'], ['le']], hint: '看名词结尾', explain: 'i ristoranti（餐馆，阳性复数）；le osterie（小酒馆，阴性复数）。' },
+        { q: '___ bar sono aperti fino a tardi.', a: [['i']], hint: '阳性复数', explain: 'i bar（酒吧）。' },
+        { q: 'Dopo ___ cena ___ romani vanno a ballare.', a: [['la'], ['i']], hint: 'cena / romani', explain: 'la cena（晚餐）；i romani（罗马人）。' },
+        { q: '___ discoteche del centro sono molto frequentate.', a: [['le']], hint: '阴性复数', explain: 'le discoteche（迪斯科舞厅）。' },
+        { q: 'per chi rimane fuori tutta ___ notte.', a: [['la']], hint: '阴性单数', explain: 'tutta la notte（整夜）。' },
+        { q: 'è normale fare ___ colazione al bar.', a: [['la']], hint: '阴性单数', explain: 'fare la colazione（吃早餐）。' },
+        { q: 'con ___ amici prima di andare a casa.', a: [['gli']], hint: '元音开头阳性复数', explain: 'gli amici（朋友们）：amico 元音开头，阳性复数用 gli。' }
+      ]
+    },
+    {
+      id: '2-7', type: 'fill', title: '一项著名的运动', instruction: '只填阳性定冠词（il / lo / i / gli）。全部填对后，最后一行会拼出这项运动的答案。',
+      items: [
+        { q: 'È per ___ italiani ___ sport preferito.', a: [['gli'], ['lo']], hint: 'italiani / sport', explain: 'gli italiani（意大利人，阳性复数 st 开头）；lo sport（运动，sp 开头阳性单数用 lo）。' },
+        { q: '___ bambini giocano sempre con ___ genitori.', a: [['i'], ['i']], hint: '一般阳性复数', explain: 'i bambini（孩子们）；i genitori（父母）。' },
+        { q: '___ studenti giocano dopo la scuola con ___ amici.', a: [['gli'], ['gli']], hint: 'st 开头 / 元音开头', explain: 'gli studenti（学生们）；gli amici（朋友们，元音开头阳性复数）。' },
+        { q: '___ appassionati di questo sport vanno a vedere una partita e ___ stadi sono sempre pieni.', a: [['gli'], ['gli']], hint: '复数', explain: 'gli appassionati（爱好者们）；gli stadi（体育场，st 开头阳性复数）。' },
+        { q: '___ spettatori guardano ___ 22 uomini che rincorrono ___ pallone.', a: [['gli'], ['i'], ['il']], hint: 'sp 开头 / 数字 / 单数', explain: 'gli spettatori（观众们）；i 22 uomini（22 名男子）；il pallone（球）。' },
+        { q: 'Alla fine ___ tifosi vanno al bar per commentare la partita.', a: [['i']], hint: '阳性复数', explain: 'i tifosi（球迷们）。' },
+        { q: 'Conosci questo sport? Come si chiama? Il ___', a: [['calcio']], hint: '意大利人最热爱、22 人分两队踢的运动', explain: 'il calcio（足球）：意大利的国粹运动。' }
+      ]
+    },
+    {
+      id: '2-8', type: 'fill', title: '意大利人的饮食习惯 · 判断', instruction: '先填入正确的定冠词，再结合常识判断这句话是否符合意大利人的饮食习惯（解析里有说明）。',
+      items: [
+        { q: 'A colazione molti mangiano ___ cornetto.', a: [['il']], hint: '阳性单数', explain: 'il cornetto（羊角面包）：意大利人早餐常吃，符合习惯。' },
+        { q: 'Dopo pranzo molti bevono ___ cappuccino.', a: [['il']], hint: '阳性单数', explain: 'il cappuccino（卡布奇诺）：其实只在早上喝，饭后通常喝 espresso，不符合习惯。' },
+        { q: 'Prima di pranzo tutti bevono ___ amaro.', a: [['l’', "l'"]], hint: '元音开头阳性', explain: 'l’amaro（苦酒）是餐后饮用的，不是餐前，不符合习惯。' },
+        { q: 'A Natale e Capodanno è normale bere ___ spumante.', a: [['lo']], hint: 'sp 开头阳性', explain: 'lo spumante（起泡酒）：节日庆祝常见，符合习惯。' },
+        { q: 'Per primo è normale mangiare ___ insalata.', a: [['l’', "l'"]], hint: '元音开头阴性', explain: 'l’insalata（沙拉）：常作为前菜，符合习惯。' },
+        { q: 'A colazione molti mangiano ___ zuppa di pesce.', a: [['la']], hint: '阴性单数', explain: 'la zuppa di pesce（鱼汤）：不是早餐食物，不符合习惯。' },
+        { q: 'Alle 17 molti bambini fanno ___ merenda.', a: [['la']], hint: '阴性单数', explain: 'la merenda（下午点心）：符合习惯。' },
+        { q: 'È normale bere ___ latte a pranzo.', a: [['il']], hint: '阳性单数', explain: 'il latte（牛奶）：午餐一般不喝牛奶，不符合习惯。' },
+        { q: 'Normalmente gli italiani bevono ___ birra con la pizza.', a: [['la']], hint: '阴性单数', explain: 'la birra（啤酒）：披萨配啤酒很常见，符合习惯。' },
+        { q: 'Per aperitivo molti bevono ___ prosecco.', a: [['il']], hint: '阳性单数', explain: 'il prosecco（普罗塞克起泡酒）：开胃酒常见，符合习惯。' },
+        { q: 'Molti italiani mangiano ___ spaghetti.', a: [['gli']], hint: 'sp 开头阳性复数', explain: 'gli spaghetti（意大利面）：符合习惯。' },
+        { q: 'Con il pesce gli italiani bevono ___ vino rosso.', a: [['il']], hint: '阳性单数', explain: 'il vino rosso（红酒）：吃鱼一般配白酒，不符合习惯。' }
+      ]
+    },
+    {
+      id: '2-9', type: 'choice', title: '找出用错的冠词', instruction: '短文里有几处冠词用错了。逐句选出正文中被用错的那个冠词。',
+      items: [
+        { q: '…prendono <b>la</b> auto e lasciano le città.', options: ['la', 'le', 'l’'], a: 0, explain: 'auto 以元音开头，应为 l’auto，正文写成 la auto，所以错在 la。' },
+        { q: '…ci sono le isole, <b>la</b> spiaggia dell’Adriatico o del Tirreno…', options: ['la', 'le', 'i'], a: 0, explain: '这里指多条海岸沙滩，应为 le spiagge，正文 la 用错。' },
+        { q: 'Molti italiani amano <b>gli</b> laghi come il Lago di Garda…', options: ['gli', 'i', 'le'], a: 0, explain: 'laghi 是一般阳性复数，应为 i laghi，正文 gli 用错。' }
+      ]
+    },
+    {
+      id: '2-10', type: 'choice', title: '看图填不定冠词', instruction: '给每张图里的名词选出正确的不定冠词 un / uno / una / un’。',
+      items: [
+        { q: '___ giornale（报纸）', options: ['un', 'uno', 'una', 'un’'], a: 0, explain: 'giornale 阳性、辅音开头，用 un。' },
+        { q: '___ sedia（椅子）', options: ['un', 'uno', 'una', 'un’'], a: 2, explain: 'sedia 阴性、辅音开头，用 una。' },
+        { q: '___ spazzolino（牙刷）', options: ['un', 'uno', 'una', 'un’'], a: 1, explain: 'spazzolino 以 sp 开头，阳性用 uno。' },
+        { q: '___ ombrello（雨伞）', options: ['un', 'uno', 'una', 'un’'], a: 0, explain: 'ombrello 阳性、元音开头，用 un。' },
+        { q: '___ oliva（橄榄）', options: ['un', 'uno', 'una', 'un’'], a: 3, explain: 'oliva 阴性、元音开头，用 un’。' },
+        { q: '___ zaino（背包）', options: ['un', 'uno', 'una', 'un’'], a: 1, explain: 'zaino 以 z 开头，阳性用 uno。' },
+        { q: '___ bicicletta（自行车）', options: ['un', 'uno', 'una', 'un’'], a: 2, explain: 'bicicletta 阴性、辅音开头，用 una。' },
+        { q: '___ automobile（汽车）', options: ['un', 'uno', 'una', 'un’'], a: 3, explain: 'automobile 阴性、元音开头，用 un’。' }
+      ]
+    },
+    {
+      id: '2-11', type: 'fill', title: '名词按冠词归类', instruction: '把下列名词按正确冠词归类，在空格里填 un / uno / una / un’。',
+      items: [
+        { q: '___ ristorante indiano', a: [['un']], hint: '阳性、辅音开头', explain: 'un ristorante indiano。' },
+        { q: '___ servizio taxi', a: [['un']], hint: '阳性', explain: 'un servizio taxi。' },
+        { q: '___ zoo', a: [['uno']], hint: 'z 开头', explain: 'uno zoo：z 开头的阳性名词用 uno。' },
+        { q: '___ spiaggia', a: [['una']], hint: '阴性', explain: 'una spiaggia。' },
+        { q: '___ cinema', a: [['un']], hint: '阳性', explain: 'un cinema。' },
+        { q: '___ hotel', a: [['un']], hint: '阳性、h 不发音', explain: 'un hotel。' },
+        { q: '___ stadio', a: [['uno']], hint: 'st 开头', explain: 'uno stadio：st 开头的阳性名词用 uno。' },
+        { q: '___ pizzeria', a: [['una']], hint: '阴性', explain: 'una pizzeria。' },
+        { q: '___ università', a: [['un’', "un'"]], hint: '阴性、元音开头', explain: 'un’università。' },
+        { q: '___ scuola', a: [['una']], hint: '阴性', explain: 'una scuola。' },
+        { q: '___ parco', a: [['un']], hint: '阳性', explain: 'un parco。' },
+        { q: '___ supermercato', a: [['un']], hint: '阳性', explain: 'un supermercato。' },
+        { q: '___ banca', a: [['una']], hint: '阴性', explain: 'una banca。' },
+        { q: '___ ospedale', a: [['un']], hint: '阳性、元音开头', explain: 'un ospedale：元音开头的阳性用 un。' },
+        { q: '___ autostrada', a: [['un’', "un'"]], hint: '阴性、元音开头', explain: 'un’autostrada。' },
+        { q: '___ discoteca', a: [['una']], hint: '阴性', explain: 'una discoteca。' },
+        { q: '___ ufficio postale', a: [['un']], hint: '阳性', explain: 'un ufficio postale。' },
+        { q: '___ stazione', a: [['una']], hint: '阴性', explain: 'una stazione。' },
+        { q: '___ teatro', a: [['un']], hint: '阳性', explain: 'un teatro。' }
+      ]
+    },
+    {
+      id: '2-12', type: 'fill', title: '读短文猜人物', instruction: '先给短文选出正确的不定冠词，全部填对后，最后三行会给出这三位名人的名字（答案不提前显示）。',
+      items: [
+        { q: 'a. È ___ donna italiana, ___ imprenditrice, ___ stilista e ___ influencer molto famosa.', a: [['una'], ['un’', "un'"], ['una'], ['un’', "un'"]], hint: '注意 donna 是辅音开头', explain: 'una donna（辅音开头）、un’imprenditrice、una stilista、un’influencer。这位是时尚界的女企业家。' },
+        { q: 'a. 这位女企业家是谁？___', a: [['chiara', 'chiara ferragni']], hint: '名字里有“基娅拉”，姓氏是 Ferragni', explain: 'Chiara Ferragni（基娅拉·费拉尼），意大利知名时尚博主与企业家。' },
+        { q: 'b. È ___ attore comico italiano e anche ___ regista.', a: [['un'], ['un']], hint: '阳性', explain: 'un attore、un regista。这位是意大利著名喜剧演员兼导演。' },
+        { q: 'b. 这位喜剧演员是谁？___', a: [['roberto', 'roberto benigni']], hint: '名字里有“罗伯托”，主演过《美丽人生》', explain: 'Roberto Benigni（罗伯托·贝尼尼），《美丽人生》的导演与主演。' },
+        { q: 'c. È ___ italiano, ___ inventore, ___ pittore, ___ scienziato e ___ grande scrittore.', a: [['un'], ['un'], ['un'], ['un'], ['un']], hint: '阳性', explain: 'un italiano、un inventore、un pittore、un scienziato、un grande scrittore（grande 辅音开头，用 un）。' },
+        { q: 'c. 这位艺术大师是谁？___', a: [['leonardo', 'leonardo da vinci']], hint: '画过《蒙娜丽莎》', explain: 'Leonardo da Vinci（列奥纳多·达·芬奇），文艺复兴全才。' }
+      ]
+    },
+    {
+      id: '2-13', type: 'fill', title: '填冠词 · 判断真伪', instruction: '填入正确的不定冠词，并结合常识判断这句话是否成立（解析里有说明）。',
+      items: [
+        { q: 'Il cane è ___ animale.', a: [['un']], hint: '阳性', explain: 'un animale：狗是动物，成立。' },
+        { q: 'Il barista è ___ uomo che lavora in ___ bar.', a: [['un'], ['un']], hint: '阳性', explain: 'un uomo、un bar：咖啡师是在酒吧/咖啡馆工作的人，成立。' },
+        { q: 'La commessa è ___ donna che lavora in casa.', a: [['una']], hint: '阴性', explain: 'una donna：但 commessa 是店员，在店里工作，不在家里，不成立。' },
+        { q: 'Il tiramisù è ___ dolce.', a: [['un']], hint: '阳性', explain: 'un dolce：提拉米苏是甜点，成立。' },
+        { q: 'Il pesce è ___ persona che parla molto.', a: [['una']], hint: '阴性', explain: 'una persona：鱼当然不是人，不成立。' },
+        { q: 'Gli Uffizi sono ___ museo di Livorno.', a: [['un']], hint: '阳性', explain: 'un museo：乌菲齐美术馆在佛罗伦萨，不在里窝那，不成立。' },
+        { q: 'La Torre pendente è ___ monumento di Pisa.', a: [['un']], hint: '阳性', explain: 'un monumento：比萨斜塔是比萨的地标，成立。' },
+        { q: 'La pizza è ___ piatto tipico di Torino.', a: [['un']], hint: '阳性', explain: 'un piatto：披萨是那不勒斯的特色，不是都灵，不成立。' },
+        { q: 'Sofia Loren è ___ attrice italiana.', a: [['un’', "un'"]], hint: '元音开头阴性', explain: 'un’attrice：索菲亚·罗兰是意大利女演员，成立。' },
+        { q: 'Il portiere di notte lavora in ___ albergo.', a: [['un']], hint: '阳性、元音开头', explain: 'un albergo：夜间门房在酒店工作，成立。' },
+        { q: 'Il “corretto” è ___ esercizio di grammatica.', a: [['un']], hint: '阳性', explain: 'un esercizio：corretto 其实是一杯加咖啡的格拉帕酒，不是语法练习，不成立。' },
+        { q: 'Il limoncello è ___ liquore.', a: [['un']], hint: '阳性', explain: 'un liquore：柠檬利口酒是酒，成立。' }
+      ]
+    },
+    {
+      id: '2-14', type: 'fill', title: '行李箱里的物品', instruction: '给每件物品填上正确的不定冠词，再想想它最可能属于谁：游客 turista、球迷 tifoso 还是经理 manager。',
+      items: [
+        { q: '___ costume（泳衣）', a: [['un']], hint: '阳性', explain: 'un costume：游客的度假装备。' },
+        { q: '___ striscione con scritto FORZA ROMA（写有“FORZA ROMA”的横幅）', a: [['uno']], hint: 'str 开头', explain: 'uno striscione：球迷的助威横幅。' },
+        { q: '___ computer portatile（笔记本电脑）', a: [['un']], hint: '阳性', explain: 'un computer portatile：经理的办公用品。' },
+        { q: '___ agenda（日程本）', a: [['un’', "un'"]], hint: '元音开头阴性', explain: 'un’agenda：经理的日程本。' },
+        { q: '___ biglietto da visita（名片）', a: [['un']], hint: '阳性', explain: 'un biglietto da visita：经理的名片。' },
+        { q: '___ biglietto per lo stadio（球赛门票）', a: [['un']], hint: '阳性', explain: 'un biglietto per lo stadio：球迷的球票。' },
+        { q: '___ camicia hawaiana（夏威夷衬衫）', a: [['una']], hint: '阴性', explain: 'una camicia hawaiana：游客的度假衬衫。' },
+        { q: '___ cartella di documenti（文件夹）', a: [['una']], hint: '阴性', explain: 'una cartella di documenti：经理的文件。' },
+        { q: '___ cravatta（领带）', a: [['una']], hint: '阴性', explain: 'una cravatta：经理的领带。' },
+        { q: '___ giornale sportivo（体育报纸）', a: [['un']], hint: '阳性', explain: 'un giornale sportivo：球迷爱读的体育报。' },
+        { q: '___ maglietta della squadra（球队球衣）', a: [['una']], hint: '阴性', explain: 'una maglietta della squadra：球迷的球衣。' },
+        { q: '___ maschera subacquea（潜水面罩）', a: [['una']], hint: '阴性', explain: 'una maschera subacquea：游客的浮潜装备。' },
+        { q: '___ paio di pantaloncini sportivi（一条运动短裤）', a: [['un']], hint: 'paio 阳性', explain: 'un paio di pantaloncini sportivi：球迷的运动短裤。' },
+        { q: '___ passaporto（护照）', a: [['un']], hint: '阳性', explain: 'un passaporto：游客的护照。' },
+        { q: '___ penna（钢笔）', a: [['una']], hint: '阴性', explain: 'una penna：经理的笔。' },
+        { q: '___ scarpa della squadra（球队球鞋）', a: [['una']], hint: '阴性', explain: 'una scarpa della squadra：球迷的球鞋。' },
+        { q: '___ telo da spiaggia（沙滩巾）', a: [['un']], hint: '阳性', explain: 'un telo da spiaggia：游客的沙滩巾。' },
+        { q: '___ tubetto di crema solare（一支防晒霜）', a: [['un']], hint: 'tubetto 阳性', explain: 'un tubetto di crema solare：游客的防晒霜。' }
+      ]
+    },
+    {
+      id: '2-15', type: 'fill', title: '填不定冠词 · 12 句', instruction: '为每句话填入正确的不定冠词 un / uno / una / un’。',
+      items: [
+        { q: 'Massimo è ___ insegnante paziente.', a: [['un']], hint: '阳性', explain: 'un insegnante（insegnante 是阳性名词）。' },
+        { q: 'Questa è ___ estate caldissima.', a: [['un’', "un'"]], hint: '元音开头阴性', explain: 'un’estate。' },
+        { q: 'Ho ___ zio molto simpatico.', a: [['uno']], hint: 'z 开头', explain: 'uno zio。' },
+        { q: 'Grazia è ___ insegnante paziente.', a: [['un’', "un'"]], hint: '注意人名是女性', explain: 'un’insegnante（这里指女性教师，用 un’）。' },
+        { q: 'A colazione mangio ___ yogurt.', a: [['uno']], hint: 'y 开头', explain: 'uno yogurt：以 y 开头的阳性名词用 uno。' },
+        { q: 'Paul è ___ inglese, di Londra.', a: [['un']], hint: '阳性', explain: 'un inglese。' },
+        { q: 'In centro c’è ___ cinema.', a: [['un']], hint: '阳性', explain: 'un cinema。' },
+        { q: 'Vivo in ___ appartamento grande.', a: [['un']], hint: '阳性', explain: 'un appartamento grande（grande 辅音开头，用 un）。' },
+        { q: 'Eleonor è ___ inglese, di Liverpool.', a: [['un’', "un'"]], hint: '女性', explain: 'un’inglese。' },
+        { q: 'Jessica è ___ amica di mio fratello.', a: [['un’', "un'"]], hint: '元音开头阴性', explain: 'un’amica。' },
+        { q: 'Farid è ___ studente marocchino.', a: [['un']], hint: '阳性', explain: 'un studente。' },
+        { q: 'Lorenzo è ___ amico di Carla.', a: [['un']], hint: '阳性', explain: 'un amico。' }
+      ]
+    },
+    {
+      id: '2-16', type: 'fill', title: '这是哪部电影？', instruction: '先为短文选出正确的冠词，全部填对后，最后一行会拼出这部电影的名字（答案不提前显示）。',
+      items: [
+        { q: 'È ___ film italiano molto famoso e vincitore di ___ Oscar.', a: [['un'], ['un']], hint: '阳性', explain: 'un film、un Oscar。' },
+        { q: '___ storia si svolge su ___ isola greca durante ___ Seconda Guerra Mondiale.', a: [['la'], ['un’', "un'"], ['la']], hint: '注意 isola 元音开头', explain: 'la storia、un’isola、la Seconda Guerra Mondiale。' },
+        { q: 'Otto soldati italiani e ___ asino sono obbligati a rimanere sull’isola per 3 anni.', a: [['un']], hint: '元音开头阳性', explain: 'un asino（一头驴）。' },
+        { q: 'Dopo un po’ i soldati fanno amicizia con ___ gente del posto.', a: [['la']], hint: '阴性', explain: 'la gente（人们）。' },
+        { q: 'Dimenticano ___ guerra e ___ problemi.', a: [['la'], ['i']], hint: '单数 / 复数', explain: 'la guerra（战争）、i problemi（问题）。' },
+        { q: 'Solo ___ soldato rimane sull’isola perché ama ___ donna.', a: [['un'], ['una']], hint: '阳性 / 阴性', explain: 'un soldato、una donna。' },
+        { q: 'Vive lì e apre ___ ristorante.', a: [['un']], hint: '阳性', explain: 'un ristorante。' },
+        { q: 'Il nome è anche il titolo del film: M _ _ _ I _ _ _ _ _ _ N _. 写出这部电影的名字 ___', a: [['mediterraneo']], hint: '意大利人把这片海称作“我们的海”', explain: 'Mediterraneo（《地中海》）：影片讲二战期间意大利士兵滞留在希腊小岛的故事，片名正是地中海。' }
+      ]
+    },
+    {
+      id: '2-17', type: 'fill', title: '定冠词还是不定冠词？', instruction: '为每句话填入合适的定冠词或不定冠词。',
+      items: [
+        { q: '___ Italia è nell’Europa meridionale.', a: [['l’', "l'"]], hint: '国家名、元音开头', explain: 'l’Italia。' },
+        { q: '___ Vaticano è ___ stato indipendente.', a: [['il'], ['uno']], hint: '国家 / “一个”', explain: 'il Vaticano、uno stato indipendente。' },
+        { q: 'Venezia è ___ città del Veneto.', a: [['una']], hint: '“一座城市”', explain: 'una città del Veneto。' },
+        { q: 'Dante è ___ famoso poeta italiano.', a: [['un']], hint: 'famoso 辅音开头', explain: 'un famoso poeta italiano。' },
+        { q: 'Ferragosto (15 agosto) è ___ festa nazionale.', a: [['una']], hint: '阴性', explain: 'una festa nazionale。' },
+        { q: '___ Chianti è ___ vino toscano.', a: [['il'], ['un']], hint: '产区名 / “一种”', explain: 'il Chianti、un vino toscano。' },
+        { q: '___ 17 è un numero sfortunato.', a: [['il']], hint: '数字', explain: 'il 17（数字 17）。' },
+        { q: '___ “torta co’ bischeri” è ___ ottima torta toscana.', a: [['la'], ['un’', "un'"]], hint: '阴性 / ottima 元音开头', explain: 'la torta co’ bischeri、un’ottima torta toscana。' },
+        { q: 'Di solito ___ italiani dopo pranzo bevono ___ caffè.', a: [['gli'], ['il']], hint: '复数人群 / 泛指', explain: 'gli italiani、il caffè。' }
+      ]
+    },
+    {
+      id: '2-18', type: 'fill', title: '宪兵笑话 · 填冠词', instruction: '从 il / lo / l’ / un 中选出正确的冠词，补全这则小笑话。',
+      items: [
+        { q: 'Due carabinieri sono in ___ palazzo.', a: [['un']], hint: '“一栋楼”', explain: 'un palazzo。' },
+        { q: 'Cercano ___ criminale che abita all’ultimo piano.', a: [['un']], hint: '“一名罪犯”', explain: 'un criminale。' },
+        { q: 'Devono prendere ___ ascensore.', a: [['l’', "l'"]], hint: '元音开头阳性', explain: 'l’ascensore。' },
+        { q: '___ carabiniere dice all’altro: “Chiama ___ ascensore.”', a: [['il'], ['l’', "l'"]], hint: '特指 / 元音开头', explain: 'il carabiniere、l’ascensore。' },
+        { q: '___ secondo carabiniere allora urla: “Ascensore!”', a: [['il']], hint: '序数词', explain: 'il secondo carabiniere。' },
+        { q: '___ primo carabiniere arrabbiato dice: “Stupido! Usa ___ dito!”', a: [['il'], ['il']], hint: '序数词 / 身体部位', explain: 'il primo carabiniere、il dito。' },
+        { q: '___ secondo carabiniere allora mette ___ dito in bocca e urla: “Ascensore!”', a: [['il'], ['il']], hint: '序数词 / 身体部位', explain: 'il secondo carabiniere、il dito。' }
+      ]
+    },
+    {
+      id: '2-19', type: 'fill', title: '一封读者来信 · 综合填空', instruction: '读这封短信，为每处空格填入正确的定冠词或不定冠词。',
+      items: [
+        { q: 'Mi chiamo Maria e sono ___ insegnante di storia e ho ___ figlio di 16 anni.', a: [['un’', "un'"], ['un']], hint: '女性教师 / 一个儿子', explain: 'un’insegnante、un figlio。' },
+        { q: 'Io e ___ padre di Edoardo siamo divorziati da cinque anni.', a: [['il']], hint: '特指孩子的父亲', explain: 'il padre di Edoardo。' },
+        { q: 'Ora sono sposata con Carlo, ___ uomo meraviglioso.', a: [['un']], hint: '“一个很棒的人”', explain: 'un uomo meraviglioso。' },
+        { q: 'Carlo ha ___ figlia, Cosetta, di 10 anni.', a: [['una']], hint: '阴性', explain: 'una figlia。' },
+        { q: 'Vive con noi e Peppina, ___ nostra gatta.', a: [['la']], hint: '特指“我们的猫”', explain: 'la nostra gatta。' },
+        { q: 'Cosetta è ___ bambina allegra, che ama ___ sport e ___ studio.', a: [['una'], ['lo'], ['lo']], hint: '女孩 / sport / studio', explain: 'una bambina、lo sport（sp 开头）、lo studio（st 开头）。' },
+        { q: '___ vita in famiglia con Cosetta non è ___ problema.', a: [['la'], ['un']], hint: '生活 / “一个问题”', explain: 'la vita、un problema。' },
+        { q: '___ problemi, purtroppo, sono con Edoardo.', a: [['i']], hint: '复数', explain: 'i problemi。' },
+        { q: 'Edoardo è ___ ragazzo chiuso e non parla molto.', a: [['un']], hint: '阳性', explain: 'un ragazzo chiuso。' },
+        { q: 'Quando Carlo organizza ___ vacanze o ___ fine settimana per tutta ___ famiglia…', a: [['le'], ['il'], ['la']], hint: '复数 / 单数 / 特指', explain: 'le vacanze、il fine settimana、tutta la famiglia。' },
+        { q: 'Edoardo preferisce sempre andare con ___ amici.', a: [['gli']], hint: '元音开头阳性复数', explain: 'gli amici。' },
+        { q: 'So che Edoardo ha ___ ragazza.', a: [['una']], hint: '阴性', explain: 'una ragazza（女朋友）。' },
+        { q: 'Per questo non sta volentieri con noi e ___ sua sorellina.', a: [['la']], hint: '特指“他的妹妹”', explain: 'la sua sorellina。' },
+        { q: 'Ho bisogno di ___ consiglio, che devo fare?', a: [['un']], hint: '“一个建议”', explain: 'un consiglio。' }
+      ]
     }
   ],
   quiz: [
