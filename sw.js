@@ -10,7 +10,7 @@
      - 缓存命中直接用 ArrayBuffer 合成 206，重听/拖动/离线都不走网络；
      - 并发请求按 pathname 去重（pending），同一段音频只下载一次。
    音频缓存名固定（不随构建版本变化），核心缓存升级时不会被清掉。 */
-const VERSION = 'cc282f696f';
+const VERSION = '3c915b31f4';
 const CACHE = 'parola-' + VERSION;
 const AUDIO_CACHE = 'parola-audio-64-v1';
 const AUDIO_CDN = 'https://cdn.jsdelivr.net/gh/realrentao/parola-grammatica@main';
@@ -184,7 +184,10 @@ self.addEventListener('fetch', event => {
   }
 
   // 内容脚本（单元正文 / 听力全文）：stale-while-revalidate。
-  if (/\/assets\/js\/(units-[a-z0-9]+\.js|audio-data\.js)$/.test(url.pathname)) {
+  // units-a1.js 属首屏核心数据（也在 CORE 列表），必须 network-first，
+  // 否则 SWR 先吐旧缓存，用户会看到上一次改动的顺序（如第7题湖名排列）。
+  if (/\/assets\/js\/(units-[a-z0-9]+\.js|audio-data\.js)$/.test(url.pathname) &&
+      url.pathname.indexOf('units-a1.js') === -1) {
     event.respondWith(
       caches.match(req).then(hit => {
         const network = fetch(req).then(res => {

@@ -183,7 +183,10 @@ self.addEventListener('fetch', event => {
   }
 
   // 内容脚本（单元正文 / 听力全文）：stale-while-revalidate。
-  if (/\/assets\/js\/(units-[a-z0-9]+\.js|audio-data\.js)$/.test(url.pathname)) {
+  // units-a1.js 属首屏核心数据（也在 CORE 列表），必须 network-first，
+  // 否则 SWR 先吐旧缓存，用户会看到上一次改动的顺序（如第7题湖名排列）。
+  if (/\/assets\/js\/(units-[a-z0-9]+\.js|audio-data\.js)$/.test(url.pathname) &&
+      url.pathname.indexOf('units-a1.js') === -1) {
     event.respondWith(
       caches.match(req).then(hit => {
         const network = fetch(req).then(res => {

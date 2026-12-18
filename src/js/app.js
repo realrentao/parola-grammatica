@@ -2287,9 +2287,12 @@
           if (r === 'listening' || (r === 'unit' && location.hash.indexOf('/listening') !== -1)) prefetchSuggested();
         };
         warmAudio();
-        if (!refreshed && sessionStorage.getItem('parola_sw_reloaded') !== '1') {
+        // 用时间戳节流替代「每会话仅一次」：否则同一会话里已 reload 过一次，
+        // 后续 SW 版本更新（如题目顺序修正）就不会再自动刷新，用户会看到旧缓存。
+        const last = Number(sessionStorage.getItem('parola_sw_last') || 0);
+        if (!refreshed && Date.now() - last > 8000) {
           refreshed = true;
-          sessionStorage.setItem('parola_sw_reloaded', '1');
+          sessionStorage.setItem('parola_sw_last', String(Date.now()));
           location.reload();
         }
       });
