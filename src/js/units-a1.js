@@ -643,6 +643,82 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
         { zh: '我是中国人，但我住在意大利。', a: 'Sono cinese, ma vivo in Italia.', tokens: ['cinese,', 'ma', 'Sono', 'vivo', 'in', 'Italia.'], explain: 'Sono cinese 表国籍，名词前不加冠词。' },
         { zh: '房间里有张床和两扇窗。', a: 'In camera c’è un letto e ci sono due finestre.', tokens: ['camera', 'c’è', 'un', 'letto', 'e', 'ci', 'sono', 'due', 'finestre.', 'In'], explain: '单数用 c’è，复数用 ci sono。' }
       ]
+    },
+    {
+      id: '3-4', type: 'fill', title: '变位表填空', instruction: '补全现在时变位表：括号里已给出的人称形式不用填，把其余空格填上（只写动词变位）。',
+      items: [
+        { q: '<b>essere：</b>io ___, tu ___, lui / lei / Lei è, noi siamo, voi ___, loro ___', a: [['sono'], ['sei'], ['siete'], ['sono']], hint: 'sono – sei – è – siamo – siete – sono', explain: 'essere 变位：io sono, tu sei, lui/lei è, noi siamo, voi siete, loro sono。' },
+        { q: '<b>avere：</b>io ___, tu hai, lui / lei / Lei ___, noi ___, voi avete, loro ___', a: [['ho'], ['ha'], ['abbiamo'], ['hanno']], hint: 'ho – hai – ha – abbiamo – avete – hanno', explain: 'avere 变位：io ho, tu hai, lui/lei ha, noi abbiamo, voi avete, loro hanno。' }
+      ]
+    },
+    {
+      id: '3-5', type: 'choice', title: '看图猜状态', instruction: '看人物表情，选出符合他/她状态的短语（他/她怎么了？）。',
+      items: [
+        { q: '<img class="expr-face" src="assets/img/expr1.png" alt="Maria"> <b>Maria</b> 怎么了？', options: ['ha fame', 'è triste', 'ha sonno', 'ha freddo'], a: 1, explain: 'Maria 在哭，伤心 → è triste（她很悲伤）。' },
+        { q: '<img class="expr-face" src="assets/img/expr2.png" alt="Ugo"> <b>Ugo</b> 怎么了？', options: ['ha caldo', 'ha fame', 'è contento', 'ha sete'], a: 2, explain: 'Ugo 开怀大笑 → è contento（他很高兴）。' },
+        { q: '<img class="expr-face" src="assets/img/expr3.png" alt="Laura"> <b>Laura</b> 怎么了？', options: ['ha fame', 'ha sete', 'è triste', 'ha sonno'], a: 0, explain: 'Laura 脑子里想着披萨 → ha fame（她饿了）。' },
+        { q: '<img class="expr-face" src="assets/img/expr4.png" alt="Paola"> <b>Paola</b> 怎么了？', options: ['ha freddo', 'ha caldo', 'è sorpreso', 'ha sonno'], a: 3, explain: 'Paola 脑子里是床 → ha sonno（她困了）。' },
+        { q: '<img class="expr-face" src="assets/img/expr5.png" alt="Rita"> <b>Rita</b> 怎么了？', options: ['ha caldo', 'è arrabbiato', 'ha fame', 'ha sete'], a: 0, explain: 'Rita 皱眉、冒汗 → ha caldo（她觉得热）。' },
+        { q: '<img class="expr-face" src="assets/img/expr6.png" alt="Luigi"> <b>Luigi</b> 怎么了？', options: ['è sorpreso', 'ha freddo', 'ha sonno', 'ha caldo'], a: 1, explain: 'Luigi 围着围巾、冻得发抖 → ha freddo（他觉得冷）。' },
+        { q: '<img class="expr-face" src="assets/img/expr7.png" alt="Sergio"> <b>Sergio</b> 怎么了？', options: ['ha sete', 'ha sonno', 'è contento', 'è sorpreso'], a: 3, explain: 'Sergio 张着嘴、一脸意外 → è sorpreso（他很惊讶）。' },
+        { q: '<img class="expr-face" src="assets/img/expr8.png" alt="Fabio"> <b>Fabio</b> 怎么了？', options: ['ha caldo', 'ha fame', 'è arrabbiato', 'ha freddo'], a: 2, explain: 'Fabio 怒眉紧锁 → è arrabbiato（他生气了）。' },
+        { q: '<img class="expr-face" src="assets/img/expr9.png" alt="Carlo"> <b>Carlo</b> 怎么了？', options: ['ha sete', 'è triste', 'ha sonno', 'ha fame'], a: 0, explain: 'Carlo 吐着舌头想着一大杯啤酒 → ha sete（他渴了）。' }
+      ]
+    },
+    {
+      id: '3-6', type: 'choice', title: '选出正确的 essere', instruction: '选出与句意相符的 essere 变位形式。',
+      items: [
+        { q: 'Berlino ___ la capitale della Germania.', options: ['è', 'sono'], a: 0, explain: 'Berlino 是单数城市名 → è。' },
+        { q: 'Molti italiani ___ appassionati di opera.', options: ['sono', 'è'], a: 0, explain: 'Molti italiani 是阳性复数 → sono。' },
+        { q: 'La “Madama Butterfly” ___ un’opera di Giacomo Puccini.', options: ['è', 'sono'], a: 0, explain: '单数歌剧名 → è。' },
+        { q: 'Quando vediamo “La bohème” (noi) ___ sempre commossi.', options: ['siamo', 'siete'], a: 0, explain: 'noi 对应 siamo。' },
+        { q: '“Nabucco” e “Rigoletto” ___ opere di Giuseppe Verdi.', options: ['sono', 'siamo'], a: 0, explain: '两部歌剧是复数 → sono。' },
+        { q: 'Luciano Pavarotti ___ un famoso tenore italiano.', options: ['è', 'sei'], a: 0, explain: '第三人称单数 → è。' },
+        { q: 'Quando (voi) ___ a Verona andate all’Arena a vedere l’Aida.', options: ['siete', 'sono'], a: 0, explain: 'voi 对应 siete。' },
+        { q: 'Mimì ___ la protagonista de “La bohème”.', options: ['è', 'sei'], a: 0, explain: 'Mimì 第三人称单数 → è。' },
+        { q: '“Io ___ un melomane” significa: “io ___ un appassionato d’opera”.', options: ['sono', 'sei'], a: 0, explain: 'io 对应 sono。' }
+      ]
+    },
+    {
+      id: '3-7', type: 'choice', title: '选出正确的 avere · 猜国籍', instruction: '选出正确的 avere 变位，再根据短文线索猜出说话人来自哪个国家（不剧透，先想再点提示）。',
+      items: [
+        { q: 'La nostra nazione è nel Nord Europa e (ha / avete) un clima molto umido. Tutti pensano che (noi) (avete / abbiamo) un carattere riservato… Avete / Abbiamo una monarchia e parliamo una lingua che molti studiano. — Sai chi siamo?', options: ['i finlandesi', 'gli inglesi', 'i danesi'], a: 1, hint: '北欧、君主制、很多人学这门语言', explain: 'ha / abbiamo / Abbiamo；北欧君主制、英语被很多人学习 → gli inglesi（英国人）。' },
+        { q: 'Siamo nel continente americano. La nostra nazione (hanno / ha) un gran numero di italiani e le famiglie italiane qui (avete / hanno) una lunga tradizione. Avete / Abbiamo una lingua parlata anche in Europa e la nostra musica e le nostre danze (ha / hanno) fama in tutto il mondo. — Sai chi siamo?', options: ['i messicani', 'i cileni', 'i brasiliani'], a: 2, hint: '美洲、大量意大利移民、音乐舞蹈世界闻名', explain: 'ha / hanno / Abbiamo / hanno；美洲、意大利移民众多、桑巴与足球闻名 → i brasiliani（巴西人）。' },
+        { q: 'Se (tu) (hai / ha) voglia di passare delle belle vacanze vieni da noi! Avete / Abbiamo isole bellissime e un clima caldo. La nostra nazione (hai / ha) una storia antica e i nostri filosofi (ha / hanno) una parte importante nella storia della filosofia. Per scrivere (ho / abbiamo) un alfabeto particolare. — Sai chi siamo?', options: ['i greci', 'gli spagnoli', 'i portoghesi'], a: 0, hint: '岛屿众多、气候炎热、古代哲学发源地、独特字母', explain: 'hai / Abbiamo / ha / hanno / abbiamo；爱琴海岛屿、古希腊哲学、希腊字母 → i greci（希腊人）。' }
+      ]
+    },
+    {
+      id: '3-8', type: 'fill', title: '短文填空 · 猜城市', instruction: '用 essere 或 avere 的现在时形式填空，最后根据线索猜出描述的是哪座城市。',
+      items: [
+        { q: 'Questa (essere) ___ la città più importante della Toscana. (Avere) ___ circa 400.000 abitanti. Il turismo (essere) ___ importantissimo per la sua economia, infatti le sue opere d’arte (essere) ___ conosciute e famose in tutto il mondo. In questa città ci (essere) ___ molti musei, come la Galleria degli Uffizi, che (avere) ___ moltissimi visitatori ogni anno.', a: [['è'], ['ha'], ['è'], ['sono'], ['sono'], ['ha']], hint: '托斯卡纳首府、乌菲齐美术馆', explain: 'è / Ha / è / sono / sono / ha。' },
+        { q: 'Il suo centro storico (essere) ___ un gioiello del Rinascimento italiano: qui ci (essere) ___ monumenti famosi come il Duomo, il Battistero e il Campanile di Giotto. Le chiese poi (avere) ___ tutte opere d’arte da ammirare. Se (tu) (essere) ___ in questa città devi vedere il Ponte Vecchio, con le botteghe di gioiellieri che (avere) ___ le vetrine più belle del mondo.', a: [['è'], ['sono'], ['hanno'], ['sei'], ['hanno']], hint: '花之圣母大教堂、老桥', explain: 'è / sono / hanno / sei / hanno。' },
+        { q: 'E devi andare al giardino di Boboli: un parco che (essere) ___ a sud del fiume Arno, dietro al Palazzo Pitti. Dentro il giardino di Boboli c’ (essere) ___ una strana fontana molto famosa. — Quale città è? ___', a: [['è'], ['è'], ['Firenze', 'firenze']], hint: '阿诺河、皮蒂宫、波波里花园', explain: 'è / è；这座城市是 Firenze（佛罗伦萨）。' }
+      ]
+    },
+    {
+      id: '3-9', type: 'choice', title: 'c’è 还是 ci sono？', instruction: '单数用 c’è，复数用 ci sono。选出正确的一项。',
+      items: [
+        { q: 'Nel nord Italia ___ le Alpi.', options: ['ci sono', 'c’è'], a: 0, explain: 'le Alpi 是复数 → ci sono。' },
+        { q: 'Vicino Roma ___ il mare.', options: ['c’è', 'ci sono'], a: 0, explain: 'il mare 是单数 → c’è。' },
+        { q: 'A Milano ___ la nebbia.', options: ['c’è', 'ci sono'], a: 0, explain: 'la nebbia 是单数 → c’è。' },
+        { q: 'A Venezia ___ i canali.', options: ['ci sono', 'c’è'], a: 0, explain: 'i canali 是复数 → ci sono。' },
+        { q: 'In Puglia non ___ montagne.', options: ['ci sono', 'c’è'], a: 0, explain: 'montagne 是复数 → ci sono。' },
+        { q: 'In Emilia Romagna ___ la Pianura Padana.', options: ['c’è', 'ci sono'], a: 0, explain: 'la Pianura Padana 是单数 → c’è。' },
+        { q: 'In Umbria non ___ il mare.', options: ['c’è', 'ci sono'], a: 0, explain: 'il mare 是单数 → c’è。' },
+        { q: 'In Italia ___ molte isole.', options: ['ci sono', 'c’è'], a: 0, explain: 'molte isole 是复数 → ci sono。' }
+      ]
+    },
+    {
+      id: '3-10', type: 'match', title: '问答连线', instruction: '先点左边的问句，再点右边对应的答句（答句里已给出正确的 essere / avere 形式）。',
+      pairs: [
+        { l: 'Hai tempo di prendere un caffè?', r: 'No, ho fretta, non ho tempo.' },
+        { l: 'Come stai?', r: 'Non bene, ho mal di testa.' },
+        { l: 'Guardiamo un film?', r: 'Sì. Questo film è tristissimo.' },
+        { l: 'Sei / Hai sete?', r: 'Sì, ho sete.' },
+        { l: 'Che ore sono?', r: 'È mezzogiorno.' },
+        { l: 'Che sei / hai? Piangi?', r: 'No, ho sonno. Vado a letto.' },
+        { l: 'Cuciniamo qualcosa?', r: 'Sì, prendiamo una birra.' }
+      ]
     }
   ],
   quiz: [
