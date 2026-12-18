@@ -158,7 +158,7 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
         { q: 'albergo →', options: ['alberghi', 'alberghii', 'alberghe', 'alberge'], a: 0, explain: '-go → -ghi：alberghi。' },
         { q: 'radio →', options: ['radii', 'radi', 'radio', 'radie'], a: 2, explain: 'radio 单复数同形。' },
         { q: 'greco →', options: ['grechi', 'greci', 'grecci', 'greche'], a: 1, explain: '-co → -ci：greci。' },
-        { q: 'problema →', options: ['probleme', 'problema', 'problemii', 'problemi'], a: 3, explain: '-ma（希腊语阳性）→ -mi：problemi。', note: '<div class="bridge-title">终点湖名四选一：</div><div class="bridge-lakes"><span class="lake-chip">Lago di Garda</span><span class="lake-chip">Lago Maggiore</span><span class="lake-chip">Lago di Como</span><span class="lake-chip">Lago Trasimeno</span></div>' }
+        { q: 'problema →', options: ['probleme', 'problema', 'problemii', 'problemi'], a: 3, explain: '-ma（希腊语阳性）→ -mi：problemi。', note: '<div class="bridge-title">终点湖名四选一：</div><div class="bridge-lakes"><span class="lake-chip">Lago di Como</span><span class="lake-chip">Lago Maggiore</span><span class="lake-chip">Lago Trasimeno</span><span class="lake-chip">Lago di Garda</span></div>' }
       ],
       finale: {
         q: '小路尽头是意大利最大的湖：Lago di ___',
