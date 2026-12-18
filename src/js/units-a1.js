@@ -158,7 +158,7 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
         { q: 'albergo →', options: ['alberghi', 'alberghii', 'alberghe', 'alberge'], a: 0, explain: '-go → -ghi：alberghi。' },
         { q: 'radio →', options: ['radii', 'radi', 'radio', 'radie'], a: 2, explain: 'radio 单复数同形。' },
         { q: 'greco →', options: ['grechi', 'greci', 'grecci', 'greche'], a: 1, explain: '-co → -ci：greci。' },
-        { q: 'problema →', options: ['probleme', 'problema', 'problemii', 'problemi'], a: 3, explain: '-ma（希腊语阳性）→ -mi：problemi。', note: '<b>终点湖名四选一：</b><span class="it">Lago di Garda</span> · <span class="it">Lago Maggiore</span> · <span class="it">Lago di Como</span> · <span class="it">Lago Trasimeno</span>' }
+        { q: 'problema →', options: ['probleme', 'problema', 'problemii', 'problemi'], a: 3, explain: '-ma（希腊语阳性）→ -mi：problemi。', note: '<span class="lake-hint">四选一</span><span class="lake-chip">Lago di Como</span><span class="lake-chip">Lago Maggiore</span><span class="lake-chip">Lago Trasimeno</span><span class="lake-chip">Lago di Garda</span>' }
       ],
       finale: {
         q: '小路尽头是意大利最大的湖：Lago di ___',
