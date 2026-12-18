@@ -239,7 +239,7 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     { q: "La ___ di italiano è molto interessante.", options: ["lezione", "leziona", "lezioni"], a: 0, explain: "lezione 是阴性单数，-zione 结尾通常为阴性。" },
     { q: "I ___ sono italiani.", options: ["turisti", "turiste", "turista"], a: 0, explain: "turista 阴阳同形，阳性复数 -i：turisti。" },
     { q: "Le ___ sono chiuse.", options: ["porte", "porta", "porti"], a: 0, explain: "porta（阴性）→ porte。" },
-    { q: "<span class=\"it\">cappuccino</span> → ___", a: [["cappuccini"]], explain: "cappuccino 以 -o 结尾，复数 -i：cappuccini。", type: 'fill' },
+    { q: "单数 <span class=\"it\">cappuccino</span> → 复数 ___", a: [["cappuccini"]], explain: "cappuccino 以 -o 结尾，复数 -i：cappuccini。", type: 'fill' },
     { q: "3 (salsiccia) ___", a: [["salsicce"]], explain: "la salsiccia → le salsicce（香肠）。", type: 'fill' },
     { q: "<span class=\"it\">studente</span> →", options: ["Marco", "Anna"], a: 0, explain: "lo studente（男学生）是阳性，连 Marco。" },
     { q: "R-I-M-I-N-I → ___", a: [["rimini"]], explain: "RIMINI（里米尼）：亚得里亚海边的海滨城市，正是前面短文描述的那座城市。", type: 'fill' },
