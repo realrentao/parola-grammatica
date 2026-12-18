@@ -855,7 +855,7 @@
         <div class="chain-rail-wrap">${rail}<div class="chain-rail-tip" data-rail-tip>${railTip}</div></div>
         <div class="ex-list">${ex.items.map((it, i) => `<div class="q-item chain-step" data-idx="${i}">
           <div class="q-prompt"><span class="qn">${i + 1}</span><div>${it.q}</div></div>
-          <div class="q-body">${choiceListHTML(it.options)}<div class="q-feedback" hidden></div></div>
+          <div class="q-body">${choiceListHTML(it.options)}${it.note ? `<div class="q-note">${it.note}</div>` : ''}<div class="q-feedback" hidden></div></div>
         </div>`).join('')}</div>
         <div class="chain-finale" data-chain-finale>
           <div class="chain-finale-badge">${ico('flag')} 终点 · ${mode === 'acrostic' ? '拼出城市名' : '走出湖名'}</div>
