@@ -542,9 +542,11 @@ svg { display: block; }
 .hint-btn { font-size: 12.5px; font-weight: 600; color: var(--green); padding: 4px 8px; border-radius: 7px; }
 .hint-btn:hover { background: var(--green-soft); }
 .hint-text { font-size: 12.5px; color: var(--muted); margin-top: 6px; padding-left: 2px; }
-.q-note { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; background: var(--surface-2); border: 1px dashed var(--line-strong); border-radius: 12px; padding: 10px 12px; }
-.q-note .lake-hint { font-size: 12px; font-weight: 700; color: var(--muted); margin-right: 2px; white-space: nowrap; }
-.q-note .lake-chip { font-family: var(--font-display); font-size: 12.5px; font-weight: 600; font-style: italic; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 999px; padding: 5px 11px; white-space: nowrap; }
+.bridge-bubble { background: linear-gradient(135deg, var(--gold-soft), var(--surface-2)); border: 1px dashed var(--gold); }
+.bridge-bubble .q-body { margin-top: 0; }
+.bridge-title { font-size: 12.5px; font-weight: 700; color: var(--ink-3); margin-bottom: 9px; }
+.bridge-lakes { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 8px; }
+.lake-chip { font-family: var(--font-display); font-size: 13px; font-weight: 600; font-style: italic; color: var(--ink); background: var(--surface); border: 1px solid var(--line-strong); border-radius: 11px; padding: 8px 12px; white-space: nowrap; }
 .ex-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
 .ex-score { font-size: 13px; color: var(--muted); font-weight: 600; }
 .ex-score b { color: var(--ink); }
