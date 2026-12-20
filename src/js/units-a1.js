@@ -794,6 +794,99 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
     {
       id: '4-3', type: 'match', title: '形容词配对', instruction: '把形容词原形与它在句中的正确形式配对。',
       pairs: [ { l: 'alto (ragazze)', r: 'alte' }, { l: 'simpatico (ragazzi)', r: 'simpatici' }, { l: 'facile (esame)', r: 'facile' }, { l: 'facile (esami)', r: 'facili' }, { l: 'buono (pizza)', r: 'buona' }, { l: 'verde (giardini)', r: 'verdi' } ]
+    },
+    {
+      id: '4-4', type: 'choice', title: '短文里的形容词 · 归类', instruction: '读短文，判断每个形容词修饰的是阳性还是阴性、单数还是复数。',
+      items: [
+        { q: '<span class="it">un libro interessante</span> — interessante 是？', options: ['maschile singolare', 'maschile plurale', 'femminile singolare'], a: 0, explain: 'libro 是阳性单数，interessante 以 -e 结尾阴阳同形，这里是阳性单数。' },
+        { q: '<span class="it">tempo abbondante</span> — abbondante 是？', options: ['maschile singolare', 'femminile singolare', 'femminile plurale'], a: 0, explain: 'tempo 是阳性单数 → abbondante 阳性单数。' },
+        { q: '<span class="it">una persona rilassata</span> — rilassata 是？', options: ['femminile singolare', 'maschile singolare', 'femminile plurale'], a: 0, explain: 'persona 是阴性单数 → rilassata。' },
+        { q: '<span class="it">la porta chiusa</span> — chiusa 是？', options: ['femminile singolare', 'maschile singolare', 'maschile plurale'], a: 0, explain: 'porta 阴性单数 → chiusa。' },
+        { q: '<span class="it">la televisione spenta</span> — spenta 是？', options: ['femminile singolare', 'maschile plurale', 'femminile plurale'], a: 0, explain: 'televisione 阴性单数 → spenta。' },
+        { q: '<span class="it">una posizione comoda</span> — comoda 是？', options: ['femminile singolare', 'maschile singolare', 'femminile plurale'], a: 0, explain: 'posizione 阴性单数 → comoda。' },
+        { q: '<span class="it">la posizione ideale</span> — ideale 是？', options: ['femminile singolare', 'maschile singolare', 'femminile plurale'], a: 0, explain: 'ideale 以 -e 结尾阴阳同形，修饰 posizione（阴性单数）。' },
+        { q: '<span class="it">le gambe allungate</span> — allungate 是？', options: ['femminile plurale', 'femminile singolare', 'maschile plurale'], a: 0, explain: 'gambe 阴性复数 → allungate。' },
+        { q: '<span class="it">i piedi distesi</span> — distesi 是？', options: ['maschile plurale', 'maschile singolare', 'femminile plurale'], a: 0, explain: 'piedi 阳性复数 → distesi。' },
+        { q: '<span class="it">la luce forte / debole</span> — forte、debole 是？', options: ['femminile singolare', 'maschile singolare', 'femminile plurale'], a: 0, explain: 'luce 阴性单数；forte / debole 以 -e 结尾阴阳同形，这里是阴性单数。' },
+        { q: '<span class="it">l’atmosfera adatta</span> — adatta 是？', options: ['femminile singolare', 'maschile singolare', 'maschile plurale'], a: 0, explain: 'atmosfera 阴性单数 → adatta。' }
+      ]
+    },
+    {
+      id: '4-5', type: 'choice', title: 'Andrea 还是 Simone？', instruction: 'Andrea 是位拄拐的老人，Simone 是位打网球的年轻女孩。判断每个形容词该给谁。',
+      items: [
+        { q: '<b>anziano</b>（年老的）适合谁？', options: ['Andrea', 'Simone'], a: 0, explain: 'Andrea 是老人 → anziano（阳性单数）。' },
+        { q: '<b>calvo</b>（秃顶的）适合谁？', options: ['Andrea', 'Simone'], a: 0, explain: 'Andrea 秃顶 → calvo。' },
+        { q: '<b>basso</b>（矮的）适合谁？', options: ['Andrea', 'Simone'], a: 0, explain: 'Andrea 个子矮 → basso。' },
+        { q: '<b>miope</b>（近视的）适合谁？', options: ['Andrea', 'Simone'], a: 0, explain: 'Andrea 戴眼镜 → miope。' },
+        { q: '<b>alta</b>（高的）适合谁？', options: ['Simone', 'Andrea'], a: 0, explain: 'Simone 年轻高挑 → alta（阴性单数）。' },
+        { q: '<b>giovane</b>（年轻的）适合谁？', options: ['Simone', 'Andrea'], a: 0, explain: 'Simone 年轻 → giovane。' },
+        { q: '<b>bionda</b>（金发的）适合谁？', options: ['Simone', 'Andrea'], a: 0, explain: 'Simone 金发 → bionda。' },
+        { q: '<b>riccia</b>（卷发的）适合谁？', options: ['Simone', 'Andrea'], a: 0, explain: 'Simone 卷发 → riccia。' },
+        { q: '<b>sportiva</b>（爱运动的）适合谁？', options: ['Simone', 'Andrea'], a: 0, explain: 'Simone 打网球 → sportiva。' },
+        { q: '<b>felice</b>（快乐的）适合谁？', options: ['Simone', 'Andrea'], a: 0, explain: 'Simone 笑容满面 → felice。' }
+      ]
+    },
+    {
+      id: '4-6', type: 'choice', title: '选出正确搭配 · 猜最南端', instruction: '每行只有一个性数搭配正确。选出全部正确项后，再猜出意大利最南端的地点（答案放在最后一题，不剧透）。',
+      items: [
+        { q: '哪个搭配正确？', options: ['un cane bianca', 'un cane bianche', 'un cane bianco'], a: 2, explain: 'cane 是阳性单数 → un cane bianco。' },
+        { q: '哪个搭配正确？', options: ['un letto grande', 'un letto grandi', 'un letto granda'], a: 0, explain: 'letto 阳性单数 → un letto grande。' },
+        { q: '哪个搭配正确？', options: ['un gatto nero', 'un gatto neri', 'un gatto nera'], a: 0, explain: 'gatto 阳性单数 → un gatto nero。' },
+        { q: '哪个搭配正确？', options: ['un film americano', 'un film americane', 'un film americani'], a: 0, explain: 'film 阳性单数 → un film americano。' },
+        { q: '哪个搭配正确？', options: ['un lavoro stressante', 'un lavoro stressanti', 'un lavoro stressanta'], a: 0, explain: 'lavoro 阳性单数 → un lavoro stressante。' },
+        { q: '意大利最南端的地点是？', options: ['Linosa', 'Lampedusa', 'Pantelleria', 'Siracusa'], a: 1, explain: 'Lampedusa（兰佩杜萨岛）是意大利最南端的有人居住岛屿。' }
+      ]
+    },
+    {
+      id: '4-7', type: 'choice', title: '星座与宠物 · 选对形容词', instruction: '读短文，选出与名词性数一致的形容词形式。',
+      items: [
+        { q: 'I cani sono ___ e simpatici.', options: ['fedeli', 'fedele'], a: 0, explain: 'cani 阳性复数 → fedeli（忠实的）。' },
+        { q: 'Alcune persone preferiscono i cani, perché sono fedeli e ___.', options: ['simpatici', 'simpatiche'], a: 0, explain: 'cani 阳性复数 → simpatici。' },
+        { q: 'Altre persone vogliono i gatti, perché sono più ___ e puliti.', options: ['eleganti', 'elegante'], a: 0, explain: 'gatti 阳性复数 → eleganti（优雅的）。' },
+        { q: 'Sono eleganti e ___ (i gatti).', options: ['puliti', 'pulite'], a: 0, explain: 'gatti 阳性复数 → puliti（干净的）。' },
+        { q: 'Ogni segno zodiacale ha un animale ___?', options: ['ideale', 'ideali'], a: 0, explain: 'un animale 单数 → ideale。' },
+        { q: 'L’animale ___ per l’Ariete è il cane.', options: ['perfetto', 'perfette'], a: 0, explain: 'animale 阳性单数 → perfetto。' },
+        { q: 'Il Toro deve prendere un animale ___ o lento.', options: ['pigro', 'pigri'], a: 0, explain: 'un animale 单数 → pigro（懒的）。' },
+        { q: 'Un animale pigro o ___, come la tartaruga.', options: ['lento', 'lenta'], a: 0, explain: 'animale 阳性单数 → lento（慢的）。' },
+        { q: 'Un animale ___ e indipendente come il gatto.', options: ['solitario', 'solitaria'], a: 0, explain: 'animale 阳性单数 → solitario（独居的）。' },
+        { q: 'Solitario e ___ come il gatto.', options: ['indipendente', 'indipendenti'], a: 0, explain: 'animale 单数 → indipendente（独立的，-e 结尾阴阳同形）。' },
+        { q: 'Per la Bilancia il gatto non va bene, perché non è abbastanza ___.', options: ['affettuoso', 'affettuose'], a: 0, explain: 'gatto 阳性单数 → affettuoso（亲人的）。' },
+        { q: 'L’Acquario sta bene con cani ___.', options: ['anziani', 'anziane'], a: 0, explain: 'cani 阳性复数 → anziani（年长的）。' },
+        { q: 'Ha una personalità ___ e gentili.', options: ['generosa', 'generoso'], a: 0, explain: 'personalità 是阴性 → generosa（慷慨的）。' },
+        { q: 'Per la Vergine va bene un animale ___ e ordinato.', options: ['preciso', 'precise'], a: 0, explain: 'un animale 阳性单数 → preciso（精确的）。' },
+        { q: 'Preciso e ___, come il gatto della Birmiana.', options: ['ordinato', 'ordinata'], a: 0, explain: 'animale 阳性单数 → ordinato（有条理的）。' },
+        { q: 'Il gatto della Birmiana è anche intelligente e ___.', options: ['socievole', 'socievoli'], a: 0, explain: 'gatto 单数 → socievole（合群的，-e 结尾不变）。' },
+        { q: 'I Gemelli apprezzano i pappagalli, ___ come loro.', options: ['chiacchieroni', 'chiacchierona'], a: 0, explain: 'pappagalli 阳性复数 → chiacchieroni（话多的）。' },
+        { q: 'I cani Beagle hanno un ___ cuore.', options: ['grande', 'grandi'], a: 0, explain: 'un cuore 阳性单数 → grande（大大的心）。' }
+      ]
+    },
+    {
+      id: '4-8', type: 'fill', title: '补全词尾 · 判断真伪', instruction: '先补全形容词词尾，再判断这句话说的是真是假（意大利常识）。',
+      items: [
+        { q: 'Es. L’inverno è molto cald___.（例句：冬天很热 → 假）', a: [['o']], hint: 'caldo', explain: 'caldo；例句判定为假（falso）。' },
+        { q: 'Al sud la temperatura primaverile è fredd___.', a: [['a']], hint: 'fredda；这句话是真是假？', explain: 'fredda（阴性单数）；意大利南部春天并不冷 → 假。' },
+        { q: 'I mesi estiv___ sono cald___.', a: [['i'], ['i']], hint: 'estivi / caldi；这句话是真是假？', explain: 'mesi 阳性复数 → estivi；caldi。夏天很热 → 真。' },
+        { q: 'Il 15 agosto è una festa nazional___.', a: [['e']], hint: 'nazionale；这句话是真是假？', explain: 'festa 阴性单数，nazionale 以 -e 结尾阴阳同形 → 真（8月15日是国家节日 Ferragosto）。' },
+        { q: 'D’estate c’è pioggia abbondant___.', a: [['e']], hint: 'abbondante；这句话是真是假？', explain: 'pioggia 阴性单数，abbondante 以 -e 结尾不变 → 假（意大利夏天少雨）。' },
+        { q: 'D’inverno comincia l’anno scolastic___.', a: [['o']], hint: 'scolastico；这句话是真是假？', explain: 'anno 阳性单数 → scolastico → 真（学年在秋冬开始）。' },
+        { q: 'Il primo maggio è un giorno festiv___.', a: [['o']], hint: 'festivo；这句话是真是假？', explain: 'giorno 阳性单数 → festivo → 真（5月1日劳动节）。' },
+        { q: 'D’inverno le località sciistiche sono pien___ di turisti.', a: [['e']], hint: 'piene；这句话是真是假？', explain: 'località 阴性复数 → piene → 真。' },
+        { q: 'Nel periodo invern___ c’è il Carnevale.', a: [['e']], hint: 'invernale；这句话是真是假？', explain: 'periodo 阳性单数，invernale 以 -e 结尾不变 → 真（狂欢节在冬末）。' }
+      ]
+    },
+    {
+      id: '4-9', type: 'fill', title: '反义词改写短文', instruction: '把下列句中划线的形容词换成意思相反的词，重写这段关于 Mario 公寓的话。',
+      items: [
+        { q: 'L’appartamento di Mario è <s>piccolo</s>, ma ___ .', a: [['grande']], hint: 'piccolo 的反义词', explain: 'piccolo（小）↔ grande（大）。' },
+        { q: 'L’appartamento di Mario è grande, ma ___ (bello 的反义词).', a: [['brutto']], hint: 'bello 的反义词', explain: 'bello（美）↔ brutto（丑）。' },
+        { q: 'Ci sono ___ stanze (poche 的反义词) e la camera da letto è grande.', a: [['molte']], hint: 'poche 的反义词', explain: 'poche（少）↔ molte（多）。' },
+        { q: 'In camera Mario ha un letto ___ (grande 的反义词).', a: [['piccolo']], hint: 'grande 的反义词', explain: 'grande（大）↔ piccolo（小）。' },
+        { q: '…un tavolo ___ (vecchio 的反义词), una libreria ___ (nuova 的反义词)…', a: [['nuovo'], ['vecchia']], hint: '注意性数一致', explain: 'vecchio ↔ nuovo；nuova ↔ vecchia（libreria 阴性单数）。' },
+        { q: '…e delle ___ foto (belle 的反义词) dei suoi viaggi.', a: [['brutte']], hint: 'belle 的反义词', explain: 'belle（漂亮）↔ brutte（难看），foto 阴性复数。' },
+        { q: 'Mario infatti è un ___ fotografo (bravo 的反义词).', a: [['cattivo']], hint: 'bravo 的反义词', explain: 'bravo（好）↔ cattivo（差）。' },
+        { q: 'Alessandra è più ___ di Mario (giovane 的反义词).', a: [['vecchia']], hint: 'giovane 的反义词', explain: 'giovane（年轻）↔ vecchia（年长），Alessandra 是阴性。' },
+        { q: 'È ___ e ___ (simpatica、interessante 的反义词).', a: [['antipatica'], ['noiosa']], hint: '两个都要变', explain: 'simpatica ↔ antipatica（不讨喜）；interessante ↔ noiosa（无趣，阴性单数）。' }
+      ]
     }
   ],
   quiz: [
