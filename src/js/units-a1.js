@@ -812,7 +812,7 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '4-5', type: 'choice', title: 'Andrea 还是 Simone？', instruction: 'Andrea 是位拄拐的老人，Simone 是位打网球的年轻女孩。判断每个形容词该给谁。',
+      id: '4-5', type: 'choice', title: 'Andrea 还是 Simone？', instruction: 'Andrea 是位拄拐的老人，Simone 是位打网球的年轻女孩。看图判断每个形容词该给谁。<div class="person-compare"><div class="person-item"><img class="person-pic" src="assets/img/person1.png" alt="Andrea"><span class="person-name">Andrea</span></div><div class="person-item"><img class="person-pic" src="assets/img/person2.png" alt="Simone"><span class="person-name">Simone</span></div></div>',
       items: [
         { q: '<b>anziano</b>（年老的）适合谁？', options: ['Andrea', 'Simone'], a: 0, explain: 'Andrea 是老人 → anziano（阳性单数）。' },
         { q: '<b>calvo</b>（秃顶的）适合谁？', options: ['Andrea', 'Simone'], a: 0, explain: 'Andrea 秃顶 → calvo。' },
