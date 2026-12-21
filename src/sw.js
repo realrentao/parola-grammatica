@@ -1,7 +1,8 @@
 /* PAROLA · Service Worker（构建时由 tools/build.mjs 写入版本号）
-   核心资源：cache-first（本地命中秒开，未命中才走网络）——构建时对核心文件做内容哈希，
-     内容变化 → VERSION 变化 → 新 CACHE 全量重装 → controllerchange 自动刷新，故无需 network-first；
-   内容脚本：stale-while-revalidate（缓存命中秒开、后台更新）；音频见下。
+   核心资源与内容脚本（单元正文 / 听力全文）：统一 cache-first（本地命中秒开，未命中才走网络）——
+     构建时对核心文件做内容哈希，内容变化 → VERSION 变化 → 新 CACHE 全量重装 →
+     controllerchange 自动刷新，故既无需 network-first，也无需 stale-while-revalidate
+     的后台 revalidate（高延迟网络下会多发请求抢带宽）；音频见下。
    音频（assets/audio/，已压为 64kbps 单声道）：
      - 上游改为 jsDelivr CDN（国内实测约 3s，github.io 需 20s+），失败自动回退源站；
      - 一次下载同时完成「起播 + 整段缓存」：缓存未命中时用 tee 把同一条 CDN 流
@@ -35,6 +36,24 @@ self.addEventListener('install', event => {
   );
 });
 
+/* 其余级别正文与听力全文：空闲时错峰串行预热。
+   改为「延迟 600ms + 逐个串行」而不是激活时一次性并发 5 个约 1MB 文件，
+   避免与首屏（index.html / core.js / app.css）抢国内到 github.io 的高延迟带宽；
+   每个文件拉完即写缓存，命中缓存后切单元/听力即秒开。 */
+const WARMUP_URLS = [
+  './assets/js/units-a1.js', './assets/js/units-a2.js', './assets/js/units-b1.js',
+  './assets/js/units-b2.js', './assets/js/audio-data.js'
+];
+function warmup(cache) {
+  return WARMUP_URLS.reduce((chain, u) => chain.then(() =>
+    new Promise(r => setTimeout(r, 600))
+      .then(() => cache.match(u))
+      .then(hit => hit || fetch(u).then(res => {
+        if (res && res.ok) return cache.put(u, res.clone());
+      }).catch(() => {}))
+  ), Promise.resolve());
+}
+
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys()
@@ -42,14 +61,9 @@ self.addEventListener('activate', event => {
         k.indexOf('parola-') === 0 && k !== CACHE && k !== AUDIO_CACHE
       ).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
-      // 后台预热其余级别正文与听力全文：不阻塞激活，命中缓存后切单元/听力即秒开。
+      // 不阻塞激活；预热在首屏之后错峰进行，命中缓存后切单元/听力即秒开。
       .then(() => caches.open(CACHE))
-      .then(cache => Promise.all([
-        './assets/js/units-a1.js', './assets/js/units-a2.js', './assets/js/units-b1.js',
-        './assets/js/units-b2.js', './assets/js/audio-data.js'
-      ].map(u => cache.match(u).then(hit => hit || fetch(u).then(res => {
-        if (res && res.ok) return cache.put(u, res.clone());
-      }).catch(() => {})))))
+      .then(warmup)
   );
 });
 
@@ -182,27 +196,9 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 内容脚本（单元正文 / 听力全文）：stale-while-revalidate。
-  // units-a1.js 属首屏核心数据（也在 CORE 列表），必须 network-first，
-  // 否则 SWR 先吐旧缓存，用户会看到上一次改动的顺序（如第7题湖名排列）。
-  if (/\/assets\/js\/(units-[a-z0-9]+\.js|audio-data\.js)$/.test(url.pathname) &&
-      url.pathname.indexOf('units-a1.js') === -1) {
-    event.respondWith(
-      caches.match(req).then(hit => {
-        const network = fetch(req).then(res => {
-          if (res && res.ok && res.type === 'basic') {
-            const copy = res.clone();
-            caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {});
-          }
-          return res;
-        }).catch(() => hit || Response.error());
-        return hit || network;
-      })
-    );
-    return;
-  }
-
-  // 核心资源 cache-first：本地命中直接返回（首屏秒开，不再每次都走高延迟的 github.io）。
+  // 核心资源与内容脚本（单元正文 / 听力全文）统一 cache-first：
+  // 本地命中直接返回（首屏与切单元秒开，不再每次都走高延迟的 github.io，
+  // 也不再发多余的后台 revalidate 请求抢带宽）。
   // 内容更新由「内容哈希 → VERSION → 新 CACHE 重装 → controllerchange 自动刷新」保证，
   // 因此缓存命中不会让用户看到旧内容；未命中才走网络并回填。
   event.respondWith(
