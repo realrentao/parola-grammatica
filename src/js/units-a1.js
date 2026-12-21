@@ -966,6 +966,146 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
         { zh: '我们每天早上在酒吧喝一杯咖啡。', a: 'Ogni mattina prendiamo un caffè al bar.', tokens: ['mattina', 'prendiamo', 'un', 'caffè', 'al', 'bar.', 'Ogni'], explain: 'prendere → prendiamo；al bar = a + il bar。' },
         { zh: '我明天早上出发去罗马。', a: 'Domani mattina parto per Roma.', tokens: ['mattina', 'parto', 'per', 'Roma.', 'Domani'], explain: 'partire → parto；现在时可表示近期将来。' }
       ]
+    },
+    {
+      id: '5-4', type: 'match', title: '职业与工作 · 连线', instruction: '把职业与它对应的工作描述配对。',
+      pairs: [
+        { l: 'Il postino（邮递员）', r: 'porta la posta（送信）' },
+        { l: 'Il commesso（店员）', r: 'serve i clienti di un negozio（在商店接待顾客）' },
+        { l: 'Lo spazzino（清洁工）', r: 'pulisce le strade（清扫街道）' },
+        { l: 'La barista（酒吧女招待）', r: 'lavora nel bar（在酒吧工作）' },
+        { l: 'Il pittore（画家）', r: 'dipinge quadri（画油画）' },
+        { l: 'La cantante（女歌手）', r: 'canta le canzoni（唱歌）' },
+        { l: 'L’infermiera（护士）', r: 'lavora in ospedale（在医院工作）' },
+        { l: 'Il cuoco（厨师）', r: 'prepara da mangiare（准备食物）' },
+        { l: 'Il militare（军人）', r: 'esegue gli ordini（执行命令）' },
+        { l: 'La casalinga（家庭主妇）', r: 'lavora in casa（在家操持家务）' },
+        { l: 'L’impiegata（女职员）', r: 'lavora in un ufficio（在办公室工作）' },
+        { l: 'L’ingegnere（工程师）', r: 'progetta macchine（设计机器）' },
+        { l: 'Lo scrittore（作家）', r: 'scrive libri（写书）' }
+      ]
+    },
+    {
+      id: '5-5', type: 'fill', title: '四组动词变位表 · 补全', instruction: '补全 parlare / vedere / partire / finire 四个动词的现在时变位表（部分形式已给出）。',
+      items: [
+        { q: '<b>parlare</b>：io parlo · tu ___ · lui/lei parla · noi ___ · voi ___ · loro ___', a: [['parli'], ['parliamo'], ['parlate'], ['parlano']], hint: '-are 词尾', explain: 'parlo / parli / parla / parliamo / parlate / parlano。' },
+        { q: '<b>vedere</b>：io ___ · tu ___ · lui/lei vede · noi ___ · voi ___ · loro ___', a: [['vedo'], ['vedi'], ['vediamo'], ['vedete'], ['vedono']], hint: '-ere 词尾', explain: 'vedo / vedi / vede / vediamo / vedete / vedono。' },
+        { q: '<b>partire</b>：io parto · tu ___ · lui/lei ___ · noi partiamo · voi ___ · loro ___', a: [['parti'], ['parte'], ['partite'], ['partono']], hint: '普通 -ire，不加 -isc-', explain: 'parto / parti / parte / partiamo / partite / partono。' },
+        { q: '<b>finire</b>：io ___ · tu finisci · lui/lei ___ · noi ___ · voi finite · loro ___', a: [['finisco'], ['finisce'], ['finiamo'], ['finiscono']], hint: '-isc 型：单数加 -isc-', explain: 'finisco / finisci / finisce / finiamo / finite / finiscono；noi/voi 不加 -isc-。' }
+      ]
+    },
+    {
+      id: '5-6', type: 'fill', title: 'Verbi in -are · 填空', instruction: '用括号里 -are 动词的现在时形式填空。',
+      items: [
+        { q: 'Io (lavorare) ___ in banca.', a: [['lavoro']], hint: 'io → -o', explain: 'lavorare → lavoro（我在银行工作）。' },
+        { q: 'Stefano (parlare) ___ bene l’inglese perché (abitare) ___ in America.', a: [['parla'], ['abita']], hint: 'lui → -a', explain: 'parla / abita（斯特凡诺英语说得好，因为住在美国）。' },
+        { q: 'Quando (voi / giocare) ___ a calcio?', a: [['giocate']], hint: 'voi → -ate', explain: 'giocare → giocate（你们什么时候踢足球？）。' },
+        { q: '(io / Pensare) ___ spesso alla mia famiglia.', a: [['penso']], hint: 'io → -o', explain: 'pensare → penso（我经常想起家人）。' },
+        { q: 'Scusi, a che ora (arrivare) ___ il treno?', a: [['arriva']], hint: 'il treno 是第三人称单数', explain: 'arrivare → arriva（火车几点到？）。' },
+        { q: 'Perché non (tu / comprare) ___ un biglietto della lotteria?', a: [['compri']], hint: 'tu → -i', explain: 'comprare → compri（你为什么不买张彩票？）。' },
+        { q: 'Anna (portare) ___ la figlia a scuola.', a: [['porta']], hint: 'lui/lei → -a', explain: 'portare → porta（安娜送女儿上学）。' },
+        { q: 'Normalmente gli italiani (studiare) ___ inglese a scuola.', a: [['studiano']], hint: 'loro → -ano', explain: 'studiare → studiano（意大利人通常在学校学英语）。' },
+        { q: '(noi / Tornare) ___ a Roma lunedì.', a: [['torniamo']], hint: 'noi → -iamo', explain: 'tornare → torniamo（我们周一回罗马）。' },
+        { q: 'Francesca (suonare) ___ il violino.', a: [['suona']], hint: 'lei → -a', explain: 'suonare → suona（弗朗切斯卡拉小提琴）。' }
+      ]
+    },
+    {
+      id: '5-7', type: 'fill', title: 'Verbi in -ere · 填空', instruction: '用括号里 -ere 动词的现在时形式填空。',
+      items: [
+        { q: '(tu / Vedere) ___ quella donna? È russa.', a: [['vedi']], hint: 'vedere → tu', explain: 'vedere → vedi（你看见那个女人了吗？她是俄罗斯人）。' },
+        { q: '(io / Perdere) ___ sempre le chiavi di casa.', a: [['perdo']], hint: 'perdere → io', explain: 'perdere → perdo（我总丢家门钥匙）。' },
+        { q: 'Scusi, (Lei / chiudere) ___ la porta per piacere?', a: [['chiude']], hint: 'Lei 尊称 → 第三人称单数', explain: 'chiudere → chiude（劳驾关一下门好吗？）。' },
+        { q: '(io / Vivere) ___ in Inghilterra da 4 anni.', a: [['vivo']], hint: 'vivere → io', explain: 'vivere → vivo（我在英国住了四年了）。' },
+        { q: 'Se non (voi / mettere) ___ l’indirizzo corretto, il pacco non arriva.', a: [['mettete']], hint: 'mettere → voi', explain: 'mettere → mettete（如果你们不写对地址，包裹就到不了）。' },
+        { q: 'Loro non (permettere) ___ al figlio di uscire la sera.', a: [['permettono']], hint: 'permettere → loro', explain: 'permettere → permettono（他们不允许儿子晚上出门）。' },
+        { q: 'Noi (vivere) ___ in un appartamento.', a: [['viviamo']], hint: 'vivere → noi', explain: 'vivere → viviamo（我们住在一套公寓里）。' },
+        { q: 'Paola (cadere) ___ spesso da cavallo.', a: [['cade']], hint: 'cadere → lei', explain: 'cadere → cade（保拉经常从马上摔下来）。' },
+        { q: 'Alberto è un pittore e (vendere) ___ molti quadri.', a: [['vende']], hint: 'vendere → lui', explain: 'vendere → vende（阿尔贝托是画家，卖很多画）。' },
+        { q: 'Noi (vedere) ___ molti film in lingua originale.', a: [['vediamo']], hint: 'vedere → noi', explain: 'vedere → vediamo（我们看很多原声电影）。' }
+      ]
+    },
+    {
+      id: '5-8', type: 'fill', title: 'Verbi in -ire · 填空', instruction: '用括号里 -ire 动词的现在时形式填空，注意 dormire 型与 -isc 型的区别。',
+      items: [
+        { q: 'Quale vino (Lei / preferire) ___? D’estate (io / preferire) ___ il bianco.', a: [['preferisce'], ['preferisco']], hint: 'preferire 是 -isc 型', explain: 'preferisce（您喜欢哪种酒？）/ preferisco（我喜欢白葡萄酒）。' },
+        { q: 'L’aereo per Parigi (partire) ___ alle 18:30.', a: [['parte']], hint: 'partire 普通 -ire → -e', explain: 'partire → parte（去巴黎的飞机 18:30 起飞）。' },
+        { q: 'A che ora (tu / finire) ___ di lavorare?', a: [['finisci']], hint: 'finire 是 -isc 型', explain: 'finire → finisci（你几点下班？）。' },
+        { q: '(tu / Sentire) ___ questa musica?', a: [['senti']], hint: 'sentire 普通 -ire → -i', explain: 'sentire → senti（你听见这音乐吗？）。' },
+        { q: 'Il concerto (finire) ___ fra un’ora.', a: [['finisce']], hint: 'finire 是 -isc 型', explain: 'finire → finisce（音乐会一小时后结束）。' },
+        { q: 'Anna (dormire) ___ sempre troppo.', a: [['dorme']], hint: 'dormire 普通 -ire → -e', explain: 'dormire → dorme（安娜总是睡太多）。' },
+        { q: 'Loro non (capire) ___ l’inglese.', a: [['capiscono']], hint: 'capire 是 -isc 型，loro → -iscono', explain: 'capire → capiscono（他们不懂英语）。' },
+        { q: 'Oggi (offrire) ___ noi!', a: [['offriamo']], hint: 'offrire → noi', explain: 'offrire → offriamo（今天我们请客！）。' },
+        { q: 'Oggi (io / pulire) ___ il bagno.', a: [['pulisco']], hint: 'pulire 是 -isc 型', explain: 'pulire → pulisco（今天我打扫浴室）。' },
+        { q: 'A che ora (voi / partire) ___?', a: [['partite']], hint: 'partire → voi', explain: 'partire → partite（你们几点出发？）。' }
+      ]
+    },
+    {
+      id: '5-9', type: 'fill', title: '三组动词混合填空', instruction: '每句填入括号里动词的正确现在时形式，注意区分 -are / -ere / -ire。',
+      items: [
+        { q: 'Paola (vivere) ___ a Venezia e (lavorare) ___ in un negozio di abbigliamento.', a: [['vive'], ['lavora']], hint: 'vivere / lavorare → lei', explain: 'vive / lavora（保拉住在威尼斯，在一家服装店工作）。' },
+        { q: 'Quando (io / studiare) ___, (io / ascoltare) ___ sempre la radio.', a: [['studio'], ['ascolto']], hint: 'io → -o', explain: 'studio / ascolto（我学习的时候总听收音机）。' },
+        { q: 'Ornella e Luca (partire) ___ oggi per le vacanze. (Prendere) ___ il treno fino a Napoli e poi il traghetto fino a Ischia.', a: [['partono'], ['prendono']], hint: 'loro → -ono', explain: 'partono / prendono（奥尔内拉和卢卡今天出发度假，坐火车到那不勒斯再坐渡轮去伊斯基亚）。' },
+        { q: 'Perché non (tu / pulire) ___ la cucina, quando (tu / mangiare) ___?', a: [['pulisci'], ['mangi']], hint: 'pulire 是 -isc 型 / mangiare 普通 -are', explain: 'pulisci / mangi（你吃完饭为什么不打扫厨房？）。' },
+        { q: 'Voi (lavorare) ___ troppo.', a: [['lavorate']], hint: 'voi → -ate', explain: 'lavorare → lavorate（你们工作太辛苦了）。' },
+        { q: 'Signor Fabi, se (preferire) ___ un appuntamento per la prossima settimana, sono libero martedì.', a: [['preferisce']], hint: 'Lei 尊称 → -isc 型第三人称', explain: 'preferire → preferisce（法比先生，如果您想约下周，我周二有空）。' },
+        { q: 'Annalisa (giocare) ___ molto bene a tennis.', a: [['gioca']], hint: 'lei → -a', explain: 'giocare → gioca（安娜莉萨网球打得很好）。' },
+        { q: 'Quando l’insegnante (parlare) ___ veloce, gli studenti non (capire) ___ quasi niente.', a: [['parla'], ['capiscono']], hint: 'parlare → lei / capire → loro（-isc 型）', explain: 'parla / capiscono（老师讲得快时，学生几乎什么都听不懂）。' },
+        { q: 'Questo esercizio non (finire) ___ mai!', a: [['finisce']], hint: 'finire 是 -isc 型', explain: 'finire → finisce（这个练习永远做不完！）。' },
+        { q: 'Signora, (vedere) ___ quella fontana? L’autobus (passare) ___ proprio là davanti.', a: [['vede'], ['passa']], hint: 'Lei 尊称 / lui（l’autobus）', explain: 'vede / passa（夫人，您看见那个喷泉了吗？公交车就从那前面经过）。' }
+      ]
+    },
+    {
+      id: '5-10', type: 'fill', title: '短文里的现在时动词 · 找原形', instruction: '下面是一段关于社交网络的短文。写出每个划线动词的现在时形式对应的动词不定式。',
+      items: [
+        { q: 'Chi non <b>conosce</b> Facebook? → ___', a: [['conoscere']], hint: '第三人称单数', explain: 'conosce → conoscere（认识），第三人称单数。' },
+        { q: 'Voi <b>usate</b> questo social network? → ___', a: [['usare']], hint: '第二人称复数', explain: 'usate → usare（使用），第二人称复数。' },
+        { q: 'Su Facebook <b>succedono</b> molti fatti strani. → ___', a: [['succedere']], hint: '第三人称复数', explain: 'succedono → succedere（发生），第三人称复数。' },
+        { q: 'Due ragazzi <b>diventano</b> amici su Facebook. → ___', a: [['diventare']], hint: '第三人称复数', explain: 'diventano → diventare（成为），第三人称复数。' },
+        { q: 'Dopo un po’ di mesi, <b>decidono</b> di incontrarsi. → ___', a: [['decidere']], hint: '第三人称复数', explain: 'decidono → decidere（决定），第三人称复数。' },
+        { q: 'Ora <b>sono</b> felicemente sposati. → ___', a: [['essere']], hint: '不规则动词', explain: 'sono → essere（是），第一人称复数。' },
+        { q: 'Un ragazzo italo-egiziano <b>cerca</b> e <b>trova</b> la madre. → ___ / ___', a: [['cercare'], ['trovare']], hint: '都是第三人称单数', explain: 'cerca → cercare（寻找）；trova → trovare（找到）。' },
+        { q: 'Una donna <b>ritrova</b> dopo 8 anni il suo gatto. → ___', a: [['ritrovare']], hint: '第三人称单数', explain: 'ritrova → ritrovare（重新找到）。' },
+        { q: 'Quando <b>legge</b> la pagina Facebook del WWF. → ___', a: [['leggere']], hint: '第三人称单数，-ere 不规则', explain: 'legge → leggere（读），第三人称单数。' },
+        { q: 'Una classe di studenti <b>contatta</b> la maestra. → ___', a: [['contattare']], hint: '第三人称单数', explain: 'contatta → contattare（联系），第三人称单数。' }
+      ]
+    },
+    {
+      id: '5-11', type: 'fill', title: '猜人物 · 选对动词再猜身份', instruction: '先填入括号里动词的正确形式，再根据线索猜出这段自述说的是谁（答案放在最后一空，不提前显示）。',
+      items: [
+        { q: 'a. Sono italiano e (girare) ___ tutto il mondo per cantare, ma vivo in Italia. Gli italiani mi (conoscere) ___ e comprano i miei dischi. Mi chiamo Andrea, sono un tenore e (cantare) ___ molti tipi di musica.', a: [['giro'], ['conoscono'], ['canto']], hint: '都是第一/第三人称现在时', explain: 'giro / conoscono / canto（我周游世界唱歌，但住在意大利；意大利人认识我、买我的唱片；我叫安德烈，是男高音，唱很多种音乐）。' },
+        { q: 'a. 这位男高音是谁？（名字首字母 A. B.）→ ___', a: [['Andrea Bocelli', 'andrea bocelli', 'Bocelli', 'bocelli']], hint: '意大利盲人男高音', explain: 'Andrea Bocelli（安德烈·波切利），意大利著名男高音。' },
+        { q: 'b. Sono una persona molto importante. (abitare) ___ in un piccolo stato indipendente dentro l’Italia. La domenica molta gente (aspettare) ___ di vedermi quando parlo. Le guardie del mio stato (parlare) ___ tedesco perché sono tutte svizzere.', a: [['abito'], ['aspetta'], ['parlano']], hint: '注意 gente 是单数', explain: 'abito / aspetta / parlano（我是位重要人物，住在意大利境内一个独立小国；周日很多人等我讲话；我的卫兵说德语，因为他们都是瑞士人）。' },
+        { q: 'b. 这位重要人物是谁？（两个字，首字母 I. P.）→ ___', a: [['Il Papa', 'il papa', 'Papa', 'papa']], hint: '住在梵蒂冈', explain: 'Il Papa（教宗），住在梵蒂冈城国，卫兵是瑞士近卫队。' },
+        { q: 'c. Sono italiana, viaggio molto e vivo fra gli Stati Uniti e l’Italia. (Lavorare) ___ nella famosa casa di moda creata da mio fratello Gianni. Uomini e donne (indossare) ___ i vestiti che io disegno. Mi chiamo Donatella.', a: [['lavoro'], ['indossano']], hint: 'lavorare → io / indossare → loro', explain: 'lavoro / indossano（我是意大利人，在哥哥詹尼创立的著名时装屋工作；男女都穿我设计的服装；我叫多娜泰拉）。' },
+        { q: 'c. 这位时装设计师是谁？（名字首字母 D. V.）→ ___', a: [['Donatella Versace', 'donatella versace', 'Versace', 'versace']], hint: '哥哥叫 Gianni', explain: 'Donatella Versace（多娜泰拉·范思哲），范思哲时装屋创始人詹尼·范思哲的妹妹。' }
+      ]
+    },
+    {
+      id: '5-12', type: 'fill', title: '猜城市 · 填动词看线索', instruction: '先填入动词的现在时形式，再从线索里猜出这座城市（答案放在每段最后一空，不提前显示）。',
+      items: [
+        { q: '1. In questa città gli abitanti (viaggiare) ___ con barche, vaporetto o a piedi e ogni anno a febbraio o a marzo (organizzare) ___ le bellissime feste in maschera. La città (ospitare) ___ un famoso Festival del Cinema e ogni due anni (allestire) ___ la Biennale d’Arte Moderna.', a: [['viaggiano'], ['organizzano'], ['ospita'], ['allestisce']], hint: 'viaggiare / organizzare → loro；ospitare / allestire → lei', explain: 'viaggiano / organizzano / ospita / allestisce（居民乘船、水上巴士或步行出行，每年二三月举办狂欢节，举办电影节和双年展）。' },
+        { q: '1. Come si chiama? ___（首字母 E，末字母 Z）', a: [['Venezia', 'venezia']], hint: '水城、面具狂欢节、电影节', explain: 'Venezia（威尼斯）：建在水上的城市，以贡多拉、狂欢节和威尼斯电影节闻名。' },
+        { q: '2. Quando (tu / visitare) ___ questa città trovi tante cose da vedere. Se (tu / decidere) ___ di girare il centro, (scoprire) ___ angoli particolari. Se (tu / camminare) ___ lungo il mare, (tu / vedere) ___ un vulcano famosissimo. A Natale devi visitare via San Gregorio Armeno, che in quel periodo (diventare) ___ una strada piena di artigiani che (vendere) ___ le statue del presepe. Gli abitanti (mangiare) ___ la vera pizza e (preparare) ___ il caffè più buono d’Italia.', a: [['visiti'], ['decidi'], ['scopri'], ['cammini'], ['vedi'], ['diventa'], ['vendono'], ['mangiano'], ['preparano']], hint: 'tu → -i；loro → -ano', explain: 'visiti / decidi / scopri / cammini / vedi / diventa / vendono / mangiano / preparano（有维苏威火山、圣诞街、正宗披萨和咖啡）。' },
+        { q: '2. Come si chiama? ___（首字母 P）', a: [['Napoli', 'napoli']], hint: '火山、圣诞马槽街、披萨之乡', explain: 'Napoli（那不勒斯）：维苏威火山脚下，圣诞马槽街，正宗披萨和咖啡的发源地。' },
+        { q: '3. È una piccola città della Basilicata. Gli abitanti (abitare) ___ in collina, in una zona con molte rocce. Quando i turisti (camminare) ___ fra i Sassi, (ammirare) ___ le antiche case scavate come grotte. Qui i turisti (visitare) ___ anche la cattedrale medievale. Non lontano dalla città (noi / trovare) ___ un bel castello, il Castello Tramontano.', a: [['abitano'], ['camminano'], ['ammirano'], ['visitano'], ['troviamo']], hint: 'loro → -ano；noi → -iamo', explain: 'abitano / camminano / ammirano / visitano / troviamo（巴西利卡塔大区，石头民居 Sassi，被列入世界遗产）。' },
+        { q: '3. Come si chiama? ___（首字母 M，末字母 A）', a: [['Matera', 'matera']], hint: 'Sassi 石头城、世界遗产', explain: 'Matera（马泰拉）：以 Sassi 石头洞穴民居闻名，1993 年列入联合国教科文组织世界遗产。' }
+      ]
+    },
+    {
+      id: '5-13', type: 'fill', title: 'L’amica geniale · 短文填空', instruction: '读这段关于埃莱娜·费兰特的小说介绍，用括号里动词的现在时形式填空。',
+      items: [
+        { q: 'Nessuno (conoscere) ___ la vera identità di questa scrittrice.', a: [['conosce']], hint: 'nessuno → 第三人称单数', explain: 'conosce（没有人知道这位作家的真实身份）。' },
+        { q: 'Alcuni (affermare) ___ che forse è un uomo.', a: [['affermano']], hint: 'alcuni → 第三人称复数', explain: 'affermano（有些人声称她可能是个男人）。' },
+        { q: 'I romanzi (raccontare) ___ la storia di due donne, Elena e Raffaella.', a: [['raccontano']], hint: 'i romanzi → 第三人称复数', explain: 'raccontano（小说讲述了两个女人的故事）。' },
+        { q: 'I romanzi (descrivere) ___ circa 60 anni della loro vita.', a: [['descrivono']], hint: 'descrivere → loro', explain: 'descrivono（描述了她们大约六十年的生活）。' },
+        { q: 'Lenù (crescere) ___ in un quartiere della periferia di Napoli.', a: [['cresce']], hint: 'crescere → lei', explain: 'cresce（莉努在那不勒斯郊区的街区长大）。' },
+        { q: 'Le due amiche (diventare) ___ grandi amiche.', a: [['diventano']], hint: 'diventare → loro', explain: 'diventano（两个女孩成了好朋友）。' },
+        { q: 'Le loro vite però (cambiare) ___ molto negli anni.', a: [['cambiano']], hint: 'le vite → 第三人称复数', explain: 'cambiano（然而她们的生活在这些年里变化很大）。' },
+        { q: 'Le due amiche (perdere) ___ i contatti.', a: [['perdono']], hint: 'perdere → loro', explain: 'perdono（两个朋友失去了联系）。' },
+        { q: 'Nei romanzi (noi / leggere) ___ non solo le loro avventure.', a: [['leggiamo']], hint: 'leggere → noi', explain: 'leggiamo（在小说里我们不仅读到她们的冒险）。' },
+        { q: 'Ma (noi / vedere) ___ anche la vita nell’Italia di quegli anni.', a: [['vediamo']], hint: 'vedere → noi', explain: 'vediamo（也看到那个年代意大利的生活）。' },
+        { q: 'Questi romanzi (essere) ___ l’ispirazione per una famosa serie televisiva.', a: [['sono']], hint: 'essere → loro', explain: 'sono（这些小说是一部著名电视剧的灵感来源）。' }
+      ]
     }
   ],
   quiz: [
