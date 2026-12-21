@@ -10,7 +10,7 @@
      - 缓存命中直接用 ArrayBuffer 合成 206，重听/拖动/离线都不走网络；
      - 并发请求按 pathname 去重（pending），同一段音频只下载一次。
    音频缓存名固定（不随构建版本变化），核心缓存升级时不会被清掉。 */
-const VERSION = '8abac1359d';
+const VERSION = '0020f15152';
 const CACHE = 'parola-' + VERSION;
 const AUDIO_CACHE = 'parola-audio-64-v1';
 const AUDIO_CDN = 'https://cdn.jsdelivr.net/gh/realrentao/parola-grammatica@main';
