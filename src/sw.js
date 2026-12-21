@@ -1,5 +1,6 @@
 /* PAROLA · Service Worker（构建时由 tools/build.mjs 写入版本号）
-   核心资源：network-first（联网永远拿最新，离线回退缓存）；
+   核心资源：cache-first（本地命中秒开，未命中才走网络）——构建时对核心文件做内容哈希，
+     内容变化 → VERSION 变化 → 新 CACHE 全量重装 → controllerchange 自动刷新，故无需 network-first；
    内容脚本：stale-while-revalidate（缓存命中秒开、后台更新）；音频见下。
    音频（assets/audio/，已压为 64kbps 单声道）：
      - 上游改为 jsDelivr CDN（国内实测约 3s，github.io 需 20s+），失败自动回退源站；
@@ -19,8 +20,7 @@ const CORE = [
   './favicon.svg',
   './assets/css/app.css',
   './assets/css/fonts.css',
-  './assets/js/core.js',
-  './assets/js/units-a1.js'
+  './assets/js/core.js'
 ];
 
 // 同一 pathname 的并发音频请求共享一个 in-flight 任务：
@@ -45,8 +45,8 @@ self.addEventListener('activate', event => {
       // 后台预热其余级别正文与听力全文：不阻塞激活，命中缓存后切单元/听力即秒开。
       .then(() => caches.open(CACHE))
       .then(cache => Promise.all([
-        './assets/js/units-a2.js', './assets/js/units-b1.js', './assets/js/units-b2.js',
-        './assets/js/audio-data.js'
+        './assets/js/units-a1.js', './assets/js/units-a2.js', './assets/js/units-b1.js',
+        './assets/js/units-b2.js', './assets/js/audio-data.js'
       ].map(u => cache.match(u).then(hit => hit || fetch(u).then(res => {
         if (res && res.ok) return cache.put(u, res.clone());
       }).catch(() => {})))))
@@ -202,18 +202,22 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // 核心资源 network-first：联网永远拿最新版，离线回退缓存。
+  // 核心资源 cache-first：本地命中直接返回（首屏秒开，不再每次都走高延迟的 github.io）。
+  // 内容更新由「内容哈希 → VERSION → 新 CACHE 重装 → controllerchange 自动刷新」保证，
+  // 因此缓存命中不会让用户看到旧内容；未命中才走网络并回填。
   event.respondWith(
-    fetch(req).then(res => {
-      if (res && res.ok && res.type === 'basic') {
-        const copy = res.clone();
-        caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {});
-      }
-      return res;
-    }).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => {
+    caches.match(req, { ignoreSearch: true }).then(hit => {
       if (hit) return hit;
-      if (req.mode === 'navigate') return caches.match('./index.html');
-      throw new Error('offline');
-    }))
+      return fetch(req).then(res => {
+        if (res && res.ok && res.type === 'basic') {
+          const copy = res.clone();
+          caches.open(CACHE).then(cache => cache.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }).catch(() => {
+        if (req.mode === 'navigate') return caches.match('./index.html');
+        throw new Error('offline');
+      });
+    })
   );
 });

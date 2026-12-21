@@ -2274,7 +2274,8 @@
       // updateViaCache:'none' 让浏览器每次都重新拉取 sw.js，配合 network-first 保证内容更新可见。
       const reg = () => {
         navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => {
-          r.update().catch(() => {});
+          // register 本身已触发更新检查（updateViaCache:'none' 每次拉最新 sw.js），
+          // 无需再手动 r.update()——那会在首屏多发一次 sw.js 请求，拖慢高延迟网络。
           // 有新版 SW 在等待时立即激活它，避免旧缓存继续命中。
           if (r.waiting) r.waiting.postMessage({ type: 'SKIP_WAITING' });
         }).catch(() => {});
