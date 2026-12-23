@@ -499,6 +499,10 @@ svg { display: block; }
 .person-pic { width: 54px; height: 66px; object-fit: contain; }
 .person-name { font-family: var(--font-display); font-style: italic; font-weight: 700; font-size: 15px; color: var(--ink); }
 @media (max-width: 420px) { .person-compare { gap: 10px; } .person-pic { width: 44px; height: 54px; } .person-name { font-size: 13px; } }
+.ex-pics { display: flex; flex-wrap: wrap; gap: 10px 14px; margin-top: 10px; }
+.pic-cell { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-3); }
+.pic-cell .dialog-pic { margin: 0; }
+.person-item .expr-face { margin-right: 0; }
 .ex-list { display: flex; flex-direction: column; gap: 10px; }
 .q-item { padding: 14px 15px 13px; border-radius: 15px; border: 1px solid var(--line); background: var(--surface-2); transition: border-color .2s, background .2s; }
 .q-item.correct { border-color: #b9dccb; background: var(--green-tint); }

@@ -136,16 +136,16 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '6-8', type: 'choice', title: '看图选句：potere 还是 sapere？', instruction: '看图片，选出与图意相符的句子（potere 客观“不能”，sapere 不会“没学会”）。',
+      id: '6-8', type: 'choice', title: '看图选句：potere 还是 sapere？', instruction: `看下面的图，选出与图意相符的句子（potere 客观“不能”，sapere 不会“没学会”）。<div class="ex-pics"><span class="pic-cell"><b>图 1</b><div class="dialog-pic"><img src="${U6_P1}" alt="婴儿"></div></span><span class="pic-cell"><b>图 2</b><div class="dialog-pic"><img src="${U6_P2}" alt="嘴被围巾蒙住的人"></div></span><span class="pic-cell"><b>图 3</b><div class="dialog-pic"><img src="${U6_P3}" alt="拄拐、腿打石膏的人"></div></span><span class="pic-cell"><b>图 4</b><div class="dialog-pic"><img src="${U6_P4}" alt="滑雪的人"></div></span><span class="pic-cell"><b>图 5</b><div class="dialog-pic"><img src="${U6_P5}" alt="把书拿倒的小孩"></div></span><span class="pic-cell"><b>图 6</b><div class="dialog-pic"><img src="${U6_P6}" alt="戴眼镜看不清报纸的老人"></div></span><span class="pic-cell"><b>图 7</b><div class="dialog-pic"><img src="${U6_P7}" alt="对着蛋糕发愁的人"></div></span><span class="pic-cell"><b>图 8</b><div class="dialog-pic"><img src="${U6_P8}" alt="用筷子手忙脚乱的人"></div></span></div>`,
       items: [
-        { q: `<div class="dialog-pic"><img src="${U6_P1}" alt="婴儿"></div>图 1 对应哪一句？`, options: ['non sa parlare', 'non può parlare', 'non sa leggere'], a: 0, explain: '婴儿还没学会说话 → non sa parlare（不会说）。' },
-        { q: `<div class="dialog-pic"><img src="${U6_P2}" alt="嘴被围巾蒙住的人"></div>图 2 对应哪一句？`, options: ['non sa parlare', 'non può leggere', 'non può parlare'], a: 2, explain: '嘴被蒙住，客观不能说 → non può parlare（不能说）。' },
-        { q: `<div class="dialog-pic"><img src="${U6_P3}" alt="拄拐、腿打石膏的人"></div>图 3 对应哪一句？`, options: ['non può sciare', 'non sa sciare', 'non può parlare'], a: 0, explain: '腿受伤，客观不能滑雪 → non può sciare。' },
-        { q: `<div class="dialog-pic"><img src="${U6_P4}" alt="滑雪的人"></div>图 4 对应哪一句？`, options: ['non può sciare', 'non sa sciare', 'non sa leggere'], a: 1, explain: '姿势生疏、还没学会 → non sa sciare（不会滑雪）。' },
-        { q: `<div class="dialog-pic"><img src="${U6_P5}" alt="把书拿倒的小孩"></div>图 5 对应哪一句？`, options: ['non sa leggere', 'non può leggere', 'non sa parlare'], a: 0, explain: '把书拿倒，还不识字 → non sa leggere（不会读）。' },
-        { q: `<div class="dialog-pic"><img src="${U6_P6}" alt="戴眼镜看不清报纸的老人"></div>图 6 对应哪一句？`, options: ['non sa leggere', 'non può leggere', 'non può mangiare la torta'], a: 1, explain: '视力所限看不了 → non può leggere（不能读）。' },
-        { q: `<div class="dialog-pic"><img src="${U6_P7}" alt="对着蛋糕发愁的人"></div>图 7 对应哪一句？`, options: ['non sa mangiare con le bacchette', 'non può mangiare la torta', 'non può sciare'], a: 1, explain: '牙疼或忌口，客观不能吃 → non può mangiare la torta。' },
-        { q: `<div class="dialog-pic"><img src="${U6_P8}" alt="用筷子手忙脚乱的人"></div>图 8 对应哪一句？`, options: ['non sa mangiare con le bacchette', 'non può mangiare la torta', 'non sa leggere'], a: 0, explain: '没学会用筷子 → non sa mangiare con le bacchette。' }
+        { q: `图 1 对应哪一句？`, options: ['non sa parlare', 'non può parlare', 'non sa leggere'], a: 0, explain: '婴儿还没学会说话 → non sa parlare（不会说）。' },
+        { q: `图 2 对应哪一句？`, options: ['non sa parlare', 'non può leggere', 'non può parlare'], a: 2, explain: '嘴被蒙住，客观不能说 → non può parlare（不能说）。' },
+        { q: `图 3 对应哪一句？`, options: ['non può sciare', 'non sa sciare', 'non può parlare'], a: 0, explain: '腿受伤，客观不能滑雪 → non può sciare。' },
+        { q: `图 4 对应哪一句？`, options: ['non può sciare', 'non sa sciare', 'non sa leggere'], a: 1, explain: '姿势生疏、还没学会 → non sa sciare（不会滑雪）。' },
+        { q: `图 5 对应哪一句？`, options: ['non sa leggere', 'non può leggere', 'non sa parlare'], a: 0, explain: '把书拿倒，还不识字 → non sa leggere（不会读）。' },
+        { q: `图 6 对应哪一句？`, options: ['non sa leggere', 'non può leggere', 'non può mangiare la torta'], a: 1, explain: '视力所限看不了 → non può leggere（不能读）。' },
+        { q: `图 7 对应哪一句？`, options: ['non sa mangiare con le bacchette', 'non può mangiare la torta', 'non può sciare'], a: 1, explain: '牙疼或忌口，客观不能吃 → non può mangiare la torta。' },
+        { q: `图 8 对应哪一句？`, options: ['non sa mangiare con le bacchette', 'non può mangiare la torta', 'non sa leggere'], a: 0, explain: '没学会用筷子 → non sa mangiare con le bacchette。' }
       ]
     },
     {
@@ -164,9 +164,9 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '6-10', type: 'choice', title: 'Marta 和 Alice 短文选词', instruction: '阅读短文并选出划线处正确的动词形式。',
+      id: '6-10', type: 'choice', title: 'Marta 和 Alice 短文选词', instruction: `阅读短文并选出划线处正确的动词形式。<div class="ex-pics"><span class="pic-cell"><b>Marta 和 Alice</b><div class="dialog-pic"><img src="${U6_GIRLS}" alt="Marta 和 Alice"></div></span></div>`,
       items: [
-        { q: `<div class="dialog-pic"><img src="${U6_GIRLS}" alt="Marta 和 Alice"></div>Marta non ___ andare a scuola perché ha paura di prendere un brutto voto.`, options: ['sa', 'vuole'], a: 1, explain: '害怕考砸所以“不想”去 → vuole。' },
+        { q: `Marta non ___ andare a scuola perché ha paura di prendere un brutto voto.`, options: ['sa', 'vuole'], a: 1, explain: '害怕考砸所以“不想”去 → vuole。' },
         { q: 'Chiede ad Alice se ___ prendere il suo posto e fare il compito per lei.', options: ['può', 'deve'], a: 0, explain: '问“能不能”替她 → può。' },
         { q: 'Alice è più brava in italiano e filosofia e ___ i libri allo sport.', options: ['preferisce', 'può'], a: 0, explain: 'preferire 直接作谓语 → preferisce（她更喜欢书）。' },
         { q: 'I genitori naturalmente non ___ niente di tutto questo.', options: ['sanno', 'vogliono'], a: 0, explain: '“什么都不知道”用 sapere → sanno。' },
@@ -184,9 +184,9 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '6-12', type: 'fill', title: '心理测试：乐观还是悲观？', instruction: '用括号中动词的现在时形式填空，看看你更接近哪一边。',
+      id: '6-12', type: 'fill', title: '心理测试：乐观还是悲观？', instruction: `用括号中动词的现在时形式填空，看看你更接近哪一边。<div class="ex-pics"><span class="pic-cell"><b>乐观的人</b><div class="dialog-pic"><img src="${U6_OPT}" alt="乐观的人"></div></span><span class="pic-cell"><b>悲观的人</b><div class="dialog-pic"><img src="${U6_PESS}" alt="悲观的人"></div></span></div>`,
       items: [
-        { q: `<div class="dialog-pic"><img src="${U6_OPT}" alt="乐观的人"></div><div class="dialog-pic"><img src="${U6_PESS}" alt="悲观的人"></div>Quando (tu) (essere) ___ invitato/a a una festa?`, a: [['sei']], hint: 'tu + essere', explain: 'essere → sei（你被邀请参加聚会时）。' },
+        { q: `Quando (tu) (essere) ___ invitato/a a una festa?`, a: [['sei']], hint: 'tu + essere', explain: 'essere → sei（你被邀请参加聚会时）。' },
         { q: '(Tu) (essere) ___ molto contento/a.', a: [['sei']], hint: 'tu + essere', explain: 'essere → sei。' },
         { q: 'Tu trovi una scusa e non (tu) (volere) ___ andare.', a: [['vuoi']], hint: 'tu + volere', explain: 'volere → vuoi。' },
         { q: 'Cosa pensi del tuo aspetto? (Io) (stare) ___ molto bene.', a: [['sto']], hint: 'io + stare', explain: 'stare → sto（我感觉很好）。' },
@@ -298,11 +298,11 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '7-4', type: 'choice', title: '对话配图（上）', instruction: '看每道题的图判断：图中两人正在做什么？选出对应的对话开头。',
+      id: '7-4', type: 'choice', title: '对话配图（上）', instruction: `看下面的图判断：图中两人正在做什么？选出对应的对话开头。<div class="ex-pics"><span class="pic-cell"><b>图 1</b><div class="dialog-pic"><img src="${U7_DIALOG_PIC_1}" alt="图1"></div></span><span class="pic-cell"><b>图 2</b><div class="dialog-pic"><img src="${U7_DIALOG_PIC_2}" alt="图2"></div></span><span class="pic-cell"><b>图 3</b><div class="dialog-pic"><img src="${U7_DIALOG_PIC_3}" alt="图3"></div></span></div>`,
       items: [
-        { q: `<div class="dialog-pic"><img src="${U7_DIALOG_PIC_1}" alt="图1"></div><b>图 1</b> 这对年轻人正在打招呼。他们说的是哪一段？`, options: ['Buongiorno Signora Sodini, come va?', 'Franco, come va?', 'Buona sera Professor Nucci.'], a: 1, explain: '图 1 是两位年轻人，正是对话 c「Franco, come va? … Vado in palestra qui vicino」里 Franco 与 Lucia 的见面。' },
-        { q: `<div class="dialog-pic"><img src="${U7_DIALOG_PIC_2}" alt="图2"></div><b>图 2</b> 两人在正式握手问候。哪一段最符合？`, options: ['Buongiorno Signora Sodini, come va?', 'Buona sera Professor Nucci.', 'Ciao Andrea!'], a: 0, explain: '图 2 是 Loppi 先生与 Sodini 女士的正式问候，对应对话 a「Buongiorno Signora Sodini, come va?」。' },
-        { q: `<div class="dialog-pic"><img src="${U7_DIALOG_PIC_3}" alt="图3"></div><b>图 3</b> 一位拿着书本的人正与另一位交谈。哪一段最符合？`, options: ['Franco, come va?', 'Buona sera Professor Nucci.', 'Ciao Federica, come stai?'], a: 1, explain: '图 3 是 Roberto 与 Nucci 教授，对应对话 b「Buona sera Professor Nucci … Ho qualche problema con la tesi」。' }
+        { q: `<b>图 1</b> 这对年轻人正在打招呼。他们说的是哪一段？`, options: ['Buongiorno Signora Sodini, come va?', 'Franco, come va?', 'Buona sera Professor Nucci.'], a: 1, explain: '图 1 是两位年轻人，正是对话 c「Franco, come va? … Vado in palestra qui vicino」里 Franco 与 Lucia 的见面。' },
+        { q: `<b>图 2</b> 两人在正式握手问候。哪一段最符合？`, options: ['Buongiorno Signora Sodini, come va?', 'Buona sera Professor Nucci.', 'Ciao Andrea!'], a: 0, explain: '图 2 是 Loppi 先生与 Sodini 女士的正式问候，对应对话 a「Buongiorno Signora Sodini, come va?」。' },
+        { q: `<b>图 3</b> 一位拿着书本的人正与另一位交谈。哪一段最符合？`, options: ['Franco, come va?', 'Buona sera Professor Nucci.', 'Ciao Federica, come stai?'], a: 1, explain: '图 3 是 Roberto 与 Nucci 教授，对应对话 b「Buona sera Professor Nucci … Ho qualche problema con la tesi」。' }
       ]
     },
     {
@@ -418,16 +418,16 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '8-4', type: 'choice', title: '看图说“正在做”', instruction: '每幅图中的人正在做什么？选出正确的进行时表达（stare + gerundio）。',
+      id: '8-4', type: 'choice', title: '看图说“正在做”', instruction: `看下面的图：每幅图中的人正在做什么？选出正确的进行时表达（stare + gerundio）。<div class="ex-pics"><span class="pic-cell"><b>图 1</b><div class="dialog-pic"><img src="${U8_G1}" alt="图1"></div></span><span class="pic-cell"><b>图 2</b><div class="dialog-pic"><img src="${U8_G2}" alt="图2"></div></span><span class="pic-cell"><b>图 3</b><div class="dialog-pic"><img src="${U8_G3}" alt="图3"></div></span><span class="pic-cell"><b>图 4</b><div class="dialog-pic"><img src="${U8_G4}" alt="图4"></div></span><span class="pic-cell"><b>图 5</b><div class="dialog-pic"><img src="${U8_G5}" alt="图5"></div></span><span class="pic-cell"><b>图 6</b><div class="dialog-pic"><img src="${U8_G6}" alt="图6"></div></span><span class="pic-cell"><b>图 7</b><div class="dialog-pic"><img src="${U8_G7}" alt="图7"></div></span><span class="pic-cell"><b>图 8</b><div class="dialog-pic"><img src="${U8_G8}" alt="图8"></div></span></div>`,
       items: [
-        { q: `<div class="dialog-pic"><img src="${U8_G1}" alt="图1"></div>图 1 这个人正在做什么？`, options: ['sta mangiando', 'sta leggendo un libro', 'sta telefonando'], a: 0, explain: '他坐在餐桌前吃东西：sta mangiando（他正在吃）。' },
-        { q: `<div class="dialog-pic"><img src="${U8_G2}" alt="图2"></div>图 2 两个孩子正在做什么？`, options: ['stanno dormendo', 'stanno cantando', 'stanno piangendo'], a: 1, explain: '两个孩子张嘴大声唱：stanno cantando（他们正在唱歌）。旁边图 8 才是 stanno piangendo（哭）。' },
-        { q: `<div class="dialog-pic"><img src="${U8_G3}" alt="图3"></div>图 3 两个人正在做什么？`, options: ['stanno dormendo', 'stanno mangiando', 'stanno cantando'], a: 0, explain: '两人在床上睡觉：stanno dormendo。' },
-        { q: `<div class="dialog-pic"><img src="${U8_G4}" alt="图4"></div>图 4 这位先生正在做什么？`, options: ['sta aprendo la porta', 'sta telefonando', 'sta facendo il caffè'], a: 1, explain: '他在打电话：sta telefonando。' },
-        { q: `<div class="dialog-pic"><img src="${U8_G5}" alt="图5"></div>图 5 这位先生正在做什么？`, options: ['sta aprendo la porta', 'sta leggendo un libro', 'sta mangiando'], a: 0, explain: '他正在开门：sta aprendo la porta。' },
-        { q: `<div class="dialog-pic"><img src="${U8_G6}" alt="图6"></div>图 6 这位女士正在做什么？`, options: ['sta facendo il caffè', 'sta dormendo', 'sta piangendo'], a: 0, explain: '她在炉子上煮咖啡：sta facendo il caffè。' },
-        { q: `<div class="dialog-pic"><img src="${U8_G7}" alt="图7"></div>图 7 这个人正在做什么？`, options: ['sta mangiando', 'sta leggendo un libro', 'sta telefonando'], a: 1, explain: '他在看书：sta leggendo un libro（leggere → leggendo）。' },
-        { q: `<div class="dialog-pic"><img src="${U8_G8}" alt="图8"></div>图 8 这三个人正在做什么？`, options: ['stanno cantando', 'stanno dormendo', 'stanno piangendo'], a: 2, explain: '三人张大嘴流泪：stanno piangendo（他们正在哭）。' }
+        { q: `图 1 这个人正在做什么？`, options: ['sta mangiando', 'sta leggendo un libro', 'sta telefonando'], a: 0, explain: '他坐在餐桌前吃东西：sta mangiando（他正在吃）。' },
+        { q: `图 2 两个孩子正在做什么？`, options: ['stanno dormendo', 'stanno cantando', 'stanno piangendo'], a: 1, explain: '两个孩子张嘴大声唱：stanno cantando（他们正在唱歌）。旁边图 8 才是 stanno piangendo（哭）。' },
+        { q: `图 3 两个人正在做什么？`, options: ['stanno dormendo', 'stanno mangiando', 'stanno cantando'], a: 0, explain: '两人在床上睡觉：stanno dormendo。' },
+        { q: `图 4 这位先生正在做什么？`, options: ['sta aprendo la porta', 'sta telefonando', 'sta facendo il caffè'], a: 1, explain: '他在打电话：sta telefonando。' },
+        { q: `图 5 这位先生正在做什么？`, options: ['sta aprendo la porta', 'sta leggendo un libro', 'sta mangiando'], a: 0, explain: '他正在开门：sta aprendo la porta。' },
+        { q: `图 6 这位女士正在做什么？`, options: ['sta facendo il caffè', 'sta dormendo', 'sta piangendo'], a: 0, explain: '她在炉子上煮咖啡：sta facendo il caffè。' },
+        { q: `图 7 这个人正在做什么？`, options: ['sta mangiando', 'sta leggendo un libro', 'sta telefonando'], a: 1, explain: '他在看书：sta leggendo un libro（leggere → leggendo）。' },
+        { q: `图 8 这三个人正在做什么？`, options: ['stanno cantando', 'stanno dormendo', 'stanno piangendo'], a: 2, explain: '三人张大嘴流泪：stanno piangendo（他们正在哭）。' }
       ]
     },
     {
@@ -481,16 +481,16 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '8-9', type: 'choice', title: '看图说“马上要做”', instruction: '每幅图中的人马上要做什么？选出正确的 stare per + 不定式表达。',
+      id: '8-9', type: 'choice', title: '看图说“马上要做”', instruction: `看下面的图：每幅图中的人马上要做什么？选出正确的 stare per + 不定式表达。<div class="ex-pics"><span class="pic-cell"><b>图 1</b><div class="dialog-pic"><img src="${U8_P1}" alt="图1"></div></span><span class="pic-cell"><b>图 2</b><div class="dialog-pic"><img src="${U8_P2}" alt="图2"></div></span><span class="pic-cell"><b>图 3</b><div class="dialog-pic"><img src="${U8_P3}" alt="图3"></div></span><span class="pic-cell"><b>图 4</b><div class="dialog-pic"><img src="${U8_P4}" alt="图4"></div></span><span class="pic-cell"><b>图 5</b><div class="dialog-pic"><img src="${U8_P5}" alt="图5"></div></span><span class="pic-cell"><b>图 6</b><div class="dialog-pic"><img src="${U8_P6}" alt="图6"></div></span><span class="pic-cell"><b>图 7</b><div class="dialog-pic"><img src="${U8_P7}" alt="图7"></div></span><span class="pic-cell"><b>图 8</b><div class="dialog-pic"><img src="${U8_P8}" alt="图8"></div></span></div>`,
       items: [
-        { q: `<div class="dialog-pic"><img src="${U8_P1}" alt="图1"></div>图 1 这个人马上要做什么？（例子：Sta per leggere un libro.）`, options: ['Sta per aprire la finestra', 'Sta per leggere un libro', 'Sta per uscire di casa'], a: 1, explain: '他拿着书：Sta per leggere un libro.（他马上要看书。）' },
-        { q: `<div class="dialog-pic"><img src="${U8_P2}" alt="图2"></div>图 2 这个人马上要做什么？`, options: ['Sta per aprire la finestra', 'Sta per entrare in casa', 'Sta per leggere un libro'], a: 0, explain: '他站在窗边：Sta per aprire la finestra.（他马上要开窗。）' },
-        { q: `<div class="dialog-pic"><img src="${U8_P3}" alt="图3"></div>图 3 这个人马上要做什么？`, options: ['Sta per uscire di casa', 'Sta per mettere lo zucchero', 'Sta per mangiare'], a: 0, explain: '他正穿外套准备出门：Sta per uscire di casa.（他马上要出门。）' },
-        { q: `<div class="dialog-pic"><img src="${U8_P4}" alt="图4"></div>图 4 这两个人马上要做什么？`, options: ['Stanno per mangiare', 'Stanno per bere', 'Stanno per fare una doccia'], a: 0, explain: '两人在餐桌旁摆好食物：Stanno per mangiare.（他们马上要吃饭。）' },
-        { q: `<div class="dialog-pic"><img src="${U8_P5}" alt="图5"></div>图 5 这两个人马上要做什么？`, options: ['Stanno per mangiare', 'Stanno per bere', 'Stanno per entrare in casa'], a: 1, explain: '两人举着杯子：Stanno per bere.（他们马上要喝东西。）' },
-        { q: `<div class="dialog-pic"><img src="${U8_P6}" alt="图6"></div>图 6 这位女士马上要做什么？`, options: ['Sta per fare una doccia', 'Sta per bere', 'Sta per uscire di casa'], a: 0, explain: '她在淋浴间：Sta per fare una doccia.（她马上要洗澡。）' },
-        { q: `<div class="dialog-pic"><img src="${U8_P7}" alt="图7"></div>图 7 这个人马上要做什么？`, options: ['Sta per mettere lo zucchero nel caffè', 'Sta per leggere un libro', 'Sta per aprire la finestra'], a: 0, explain: '他拿着糖罐对着咖啡杯：Sta per mettere lo zucchero nel caffè.（他马上要往咖啡里加糖。）' },
-        { q: `<div class="dialog-pic"><img src="${U8_P8}" alt="图8"></div>图 8 这个人马上要做什么？`, options: ['Sta per uscire di casa', 'Sta per entrare in casa', 'Sta per bere'], a: 1, explain: '他正把钥匙插进门锁进屋：Sta per entrare in casa.（他马上要进门。）' }
+        { q: `图 1 这个人马上要做什么？（例子：Sta per leggere un libro.）`, options: ['Sta per aprire la finestra', 'Sta per leggere un libro', 'Sta per uscire di casa'], a: 1, explain: '他拿着书：Sta per leggere un libro.（他马上要看书。）' },
+        { q: `图 2 这个人马上要做什么？`, options: ['Sta per aprire la finestra', 'Sta per entrare in casa', 'Sta per leggere un libro'], a: 0, explain: '他站在窗边：Sta per aprire la finestra.（他马上要开窗。）' },
+        { q: `图 3 这个人马上要做什么？`, options: ['Sta per uscire di casa', 'Sta per mettere lo zucchero', 'Sta per mangiare'], a: 0, explain: '他正穿外套准备出门：Sta per uscire di casa.（他马上要出门。）' },
+        { q: `图 4 这两个人马上要做什么？`, options: ['Stanno per mangiare', 'Stanno per bere', 'Stanno per fare una doccia'], a: 0, explain: '两人在餐桌旁摆好食物：Stanno per mangiare.（他们马上要吃饭。）' },
+        { q: `图 5 这两个人马上要做什么？`, options: ['Stanno per mangiare', 'Stanno per bere', 'Stanno per entrare in casa'], a: 1, explain: '两人举着杯子：Stanno per bere.（他们马上要喝东西。）' },
+        { q: `图 6 这位女士马上要做什么？`, options: ['Sta per fare una doccia', 'Sta per bere', 'Sta per uscire di casa'], a: 0, explain: '她在淋浴间：Sta per fare una doccia.（她马上要洗澡。）' },
+        { q: `图 7 这个人马上要做什么？`, options: ['Sta per mettere lo zucchero nel caffè', 'Sta per leggere un libro', 'Sta per aprire la finestra'], a: 0, explain: '他拿着糖罐对着咖啡杯：Sta per mettere lo zucchero nel caffè.（他马上要往咖啡里加糖。）' },
+        { q: `图 8 这个人马上要做什么？`, options: ['Sta per uscire di casa', 'Sta per entrare in casa', 'Sta per bere'], a: 1, explain: '他正把钥匙插进门锁进屋：Sta per entrare in casa.（他马上要进门。）' }
       ]
     }
   ],
@@ -684,9 +684,9 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '10-7', type: 'fill', title: 'Lucia 的行李清单', instruction: 'Lucia 和丈夫 Lico 去西西里海边度假。按括号里的人称，用正确的物主形容词补全清单。',
+      id: '10-7', type: 'fill', title: 'Lucia 的行李清单', instruction: `Lucia 和丈夫 Lico 去西西里海边度假。按括号里的人称，用正确的物主形容词补全清单。<div class="ex-pics"><span class="pic-cell"><b>Lucia 的行李</b><div class="dialog-pic"><img src="${U10_LUGGAGE}" alt="Lucia 的行李"></div></span></div>`,
       items: [
-        { q: `<div class="dialog-pic"><img src="${U10_LUGGAGE}" alt="Lucia 的行李"></div>i documenti (di Lucia e Lico) → ___ documenti`, a: [['nostri']], hint: 'di Lucia e Lico = 我们', explain: '两人共有 → i nostri documenti。' },
+        { q: `i documenti (di Lucia e Lico) → ___ documenti`, a: [['nostri']], hint: 'di Lucia e Lico = 我们', explain: '两人共有 → i nostri documenti。' },
         { q: 'la prenotazione dell’albergo (di Lucia e Lico) → ___ prenotazione', a: [['nostra']], hint: '阴性单数', explain: 'prenotazione 阴性单数 → la nostra。' },
         { q: 'i biglietti aerei (di Lucia e Lico) → ___ biglietti aerei', a: [['nostri']], hint: '阳性复数', explain: 'biglietti 阳性复数 → i nostri。' },
         { q: 'le valigie (di Lucia e Lico) → ___ valigie', a: [['nostre']], hint: '阴性复数', explain: 'valigie 阴性复数 → le nostre。' },
@@ -712,9 +712,9 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '10-9', type: 'fill', title: 'Mario 的家谱', instruction: '看家谱图，用正确的物主形容词与人名补全句子。',
+      id: '10-9', type: 'fill', title: 'Mario 的家谱', instruction: `看家谱图，用正确的物主形容词与人名补全句子。<div class="ex-pics"><span class="pic-cell"><b>Mario 的家谱</b><div class="dialog-pic"><img src="${U10_TREE}" alt="Mario 的家谱"></div></span></div>`,
       items: [
-        { q: `<div class="dialog-pic"><img src="${U10_TREE}" alt="Mario 的家谱"></div>___ nonna materna si chiama ___ .`, a: [['Sua'], ['Anna']], hint: '外祖母', explain: 'Mario 的外祖母是 Anna（母亲 Milena 的母亲）。' },
+        { q: `___ nonna materna si chiama ___ .`, a: [['Sua'], ['Anna']], hint: '外祖母', explain: 'Mario 的外祖母是 Anna（母亲 Milena 的母亲）。' },
         { q: '___ moglie si chiama ___ .', a: [['Sua'], ['Vincenza']], hint: '妻子', explain: 'Mario 的妻子是 Vincenza。' },
         { q: '___ fratello si chiama Sandro.', a: [['Suo']], hint: '兄弟', explain: 'Mario 的兄弟是 Sandro。' },
         { q: '___ nipoti si chiamano ___ , ___ e ___ .', a: [['Suoi'], ['Alberto'], ['Serena'], ['Pietro']], hint: '侄子侄女', explain: 'Sandro 的孩子：Alberto、Serena、Pietro。' },
@@ -726,9 +726,9 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '10-10', type: 'fill', title: '电话对话', instruction: '看人物图，在对话空格填入正确的物主形容词（单数亲属前可不加冠词）。',
+      id: '10-10', type: 'fill', title: '电话对话', instruction: `看人物图，在对话空格填入正确的物主形容词（单数亲属前可不加冠词）。<div class="person-compare"><div class="person-item"><img class="person-pic" src="${U10_PHONE_A}" alt="电话对话一"><span class="person-name">对话一 · Teresa</span></div><div class="person-item"><img class="person-pic" src="${U10_PHONE_B}" alt="电话对话二"><span class="person-name">对话二 · Bianchi 先生</span></div></div>`,
       items: [
-        { q: `<div class="person-compare"><div class="person-item"><img class="person-pic" src="${U10_PHONE_A}" alt="电话对话一"><div class="person-name">对话一 · Teresa</div></div><div class="person-item"><img class="person-pic" src="${U10_PHONE_B}" alt="电话对话二"><div class="person-name">对话二 · Bianchi 先生</div></div></div>对话一：Ciao Teresa, posso parlare con ___ madre? — Mi dispiace, non c’è. È fuori con ___ papà.`, a: [['tua'], ['suo']], hint: '单数亲属前可不加冠词', explain: 'tua madre / suo papà：单数亲属名词前省略冠词。' },
+        { q: `对话一：Ciao Teresa, posso parlare con ___ madre? — Mi dispiace, non c’è. È fuori con ___ papà.`, a: [['tua'], ['suo']], hint: '单数亲属前可不加冠词', explain: 'tua madre / suo papà：单数亲属名词前省略冠词。' },
         { q: '对话二：Buongiorno, Giovanni Bianchi è ___ padre? — Sì, vuole parlare con lui?', a: [['tuo']], hint: '尊称 Lei 的语境', explain: 'tuo padre：单数亲属名词前省略冠词。' }
       ]
     },

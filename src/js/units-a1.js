@@ -657,17 +657,17 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '3-5', type: 'choice', title: '看图猜状态', instruction: '看人物表情，选出符合他/她状态的短语（他/她怎么了？）。',
+      id: '3-5', type: 'choice', title: '看图猜状态', instruction: `看人物表情，选出符合他/她状态的短语（他/她怎么了？）。<div class="person-compare"><div class="person-item"><img class="expr-face" src="assets/img/expr1.png" alt="Maria"><span class="person-name">Maria</span></div><div class="person-item"><img class="expr-face" src="assets/img/expr2.png" alt="Ugo"><span class="person-name">Ugo</span></div><div class="person-item"><img class="expr-face" src="assets/img/expr3.png" alt="Laura"><span class="person-name">Laura</span></div><div class="person-item"><img class="expr-face" src="assets/img/expr4.png" alt="Paola"><span class="person-name">Paola</span></div><div class="person-item"><img class="expr-face" src="assets/img/expr5.png" alt="Rita"><span class="person-name">Rita</span></div><div class="person-item"><img class="expr-face" src="assets/img/expr6.png" alt="Luigi"><span class="person-name">Luigi</span></div><div class="person-item"><img class="expr-face" src="assets/img/expr7.png" alt="Sergio"><span class="person-name">Sergio</span></div><div class="person-item"><img class="expr-face" src="assets/img/expr8.png" alt="Fabio"><span class="person-name">Fabio</span></div><div class="person-item"><img class="expr-face" src="assets/img/expr9.png" alt="Carlo"><span class="person-name">Carlo</span></div></div>`,
       items: [
-        { q: '<img class="expr-face" src="assets/img/expr1.png" alt="Maria"> <b>Maria</b> 怎么了？', options: ['ha fame', 'è triste', 'ha sonno', 'ha freddo'], a: 1, explain: 'Maria 在哭，伤心 → è triste（她很悲伤）。' },
-        { q: '<img class="expr-face" src="assets/img/expr2.png" alt="Ugo"> <b>Ugo</b> 怎么了？', options: ['ha caldo', 'ha fame', 'è contento', 'ha sete'], a: 2, explain: 'Ugo 开怀大笑 → è contento（他很高兴）。' },
-        { q: '<img class="expr-face" src="assets/img/expr3.png" alt="Laura"> <b>Laura</b> 怎么了？', options: ['ha fame', 'ha sete', 'è triste', 'ha sonno'], a: 0, explain: 'Laura 脑子里想着披萨 → ha fame（她饿了）。' },
-        { q: '<img class="expr-face" src="assets/img/expr4.png" alt="Paola"> <b>Paola</b> 怎么了？', options: ['ha freddo', 'ha caldo', 'è sorpreso', 'ha sonno'], a: 3, explain: 'Paola 脑子里是床 → ha sonno（她困了）。' },
-        { q: '<img class="expr-face" src="assets/img/expr5.png" alt="Rita"> <b>Rita</b> 怎么了？', options: ['ha caldo', 'è arrabbiato', 'ha fame', 'ha sete'], a: 0, explain: 'Rita 皱眉、冒汗 → ha caldo（她觉得热）。' },
-        { q: '<img class="expr-face" src="assets/img/expr6.png" alt="Luigi"> <b>Luigi</b> 怎么了？', options: ['è sorpreso', 'ha freddo', 'ha sonno', 'ha caldo'], a: 1, explain: 'Luigi 围着围巾、冻得发抖 → ha freddo（他觉得冷）。' },
-        { q: '<img class="expr-face" src="assets/img/expr7.png" alt="Sergio"> <b>Sergio</b> 怎么了？', options: ['ha sete', 'ha sonno', 'è contento', 'è sorpreso'], a: 3, explain: 'Sergio 张着嘴、一脸意外 → è sorpreso（他很惊讶）。' },
-        { q: '<img class="expr-face" src="assets/img/expr8.png" alt="Fabio"> <b>Fabio</b> 怎么了？', options: ['ha caldo', 'ha fame', 'è arrabbiato', 'ha freddo'], a: 2, explain: 'Fabio 怒眉紧锁 → è arrabbiato（他生气了）。' },
-        { q: '<img class="expr-face" src="assets/img/expr9.png" alt="Carlo"> <b>Carlo</b> 怎么了？', options: ['ha sete', 'è triste', 'ha sonno', 'ha fame'], a: 0, explain: 'Carlo 吐着舌头想着一大杯啤酒 → ha sete（他渴了）。' }
+        { q: '<b>Maria</b> 怎么了？', options: ['ha fame', 'è triste', 'ha sonno', 'ha freddo'], a: 1, explain: 'Maria 在哭，伤心 → è triste（她很悲伤）。' },
+        { q: '<b>Ugo</b> 怎么了？', options: ['ha caldo', 'ha fame', 'è contento', 'ha sete'], a: 2, explain: 'Ugo 开怀大笑 → è contento（他很高兴）。' },
+        { q: '<b>Laura</b> 怎么了？', options: ['ha fame', 'ha sete', 'è triste', 'ha sonno'], a: 0, explain: 'Laura 脑子里想着披萨 → ha fame（她饿了）。' },
+        { q: '<b>Paola</b> 怎么了？', options: ['ha freddo', 'ha caldo', 'è sorpreso', 'ha sonno'], a: 3, explain: 'Paola 脑子里是床 → ha sonno（她困了）。' },
+        { q: '<b>Rita</b> 怎么了？', options: ['ha caldo', 'è arrabbiato', 'ha fame', 'ha sete'], a: 0, explain: 'Rita 皱眉、冒汗 → ha caldo（她觉得热）。' },
+        { q: '<b>Luigi</b> 怎么了？', options: ['è sorpreso', 'ha freddo', 'ha sonno', 'ha caldo'], a: 1, explain: 'Luigi 围着围巾、冻得发抖 → ha freddo（他觉得冷）。' },
+        { q: '<b>Sergio</b> 怎么了？', options: ['ha sete', 'ha sonno', 'è contento', 'è sorpreso'], a: 3, explain: 'Sergio 张着嘴、一脸意外 → è sorpreso（他很惊讶）。' },
+        { q: '<b>Fabio</b> 怎么了？', options: ['ha caldo', 'ha fame', 'è arrabbiato', 'ha freddo'], a: 2, explain: 'Fabio 怒眉紧锁 → è arrabbiato（他生气了）。' },
+        { q: '<b>Carlo</b> 怎么了？', options: ['ha sete', 'è triste', 'ha sonno', 'ha fame'], a: 0, explain: 'Carlo 吐着舌头想着一大杯啤酒 → ha sete（他渴了）。' }
       ]
     },
     {
@@ -1128,23 +1128,23 @@ window.GRAMMAR_UNITS = (window.GRAMMAR_UNITS || []).concat([
       ]
     },
     {
-      id: '5-15', type: 'fill', title: '介绍 Andrea、Veronica 和 Caterina · 改成第三人称', instruction: '读三位的自我介绍，把下面的第三人称描述补充完整——填入动词的第三人称单数形式。示例：Si <i>chiama</i> Andrea Fiorini e <i>ha</i> 26 anni.',
+      id: '5-15', type: 'fill', title: '介绍 Andrea、Veronica 和 Caterina · 改成第三人称', instruction: `读三位的自我介绍，把下面的第三人称描述补充完整——填入动词的第三人称单数形式。示例：Si <i>chiama</i> Andrea Fiorini e <i>ha</i> 26 anni.<div class="person-compare"><div class="person-item"><img class="expr-face" src="${PERSON_ANDREA_F}" alt="Andrea"><span class="person-name">Andrea</span></div><div class="person-item"><img class="expr-face" src="${PERSON_VERONICA}" alt="Veronica"><span class="person-name">Veronica</span></div><div class="person-item"><img class="expr-face" src="${PERSON_CATERINA}" alt="Caterina"><span class="person-name">Caterina</span></div></div>`,
       items: [
-        { q: `<img class="expr-face" src="${PERSON_ANDREA_F}" alt="Andrea"> <b>Andrea</b>：Si ___ Andrea Fiorini e ___ 26 anni.`, a: [['chiama'], ['ha']], hint: 'si chiamare / avere', explain: 'Si chiama… e ha 26 anni（他叫安德烈亚，26 岁）。' },
-        { q: `<img class="expr-face" src="${PERSON_ANDREA_F}" alt="Andrea"> ___ di Milano e ___ in centro, dove ___ in un’agenzia turistica.`, a: [['è'], ['abita'], ['lavora']], hint: 'essere / abitare / lavorare', explain: 'È di Milano, abita in centro e lavora in un’agenzia turistica（他是米兰人，住在市中心，在一家旅行社工作）。' },
-        { q: `<img class="expr-face" src="${PERSON_ANDREA_F}" alt="Andrea"> Di solito ___ a lavorare alle 9:00 e ___ alle 5:00.`, a: [['comincia'], ['finisce']], hint: 'cominciare / finire', explain: 'Comincia alle 9:00 e finisce alle 5:00（他通常 9 点开始工作，5 点结束）。' },
-        { q: `<img class="expr-face" src="${PERSON_ANDREA_F}" alt="Andrea"> ___ a tennis con un amico tre volte alla settimana.`, a: [['gioca']], hint: 'giocare → lui', explain: 'Gioca a tennis（他每周和朋友打三次网球）。' },
-        { q: `<img class="expr-face" src="${PERSON_ANDREA_F}" alt="Andrea"> Non ___ fidanzato perché ___ rimanere libero e indipendente.`, a: [['è'], ['preferisce']], hint: 'essere / preferire', explain: 'Non è fidanzato e preferisce rimanere libero（他没有订婚，更喜欢保持自由独立）。' },
-        { q: `<img class="expr-face" src="${PERSON_ANDREA_F}" alt="Andrea"> ___ molti amici e una vita molto attiva. La sera ___ spesso.`, a: [['ha'], ['esce']], hint: 'avere / uscire', explain: 'Ha molti amici e la sera esce spesso（他朋友很多，晚上常外出）。' },
-        { q: `<img class="expr-face" src="${PERSON_VERONICA}" alt="Veronica"> <b>Veronica</b>：Si ___ Veronica Biaggi e ___ 49 anni.`, a: [['chiama'], ['ha']], hint: 'si chiamare / avere', explain: 'Si chiama… e ha 49 anni（她叫维罗妮卡，49 岁）。' },
-        { q: `<img class="expr-face" src="${PERSON_VERONICA}" alt="Veronica"> ___ di Reggio Emilia, ma ___ a Bologna dove ___ in una scuola elementare.`, a: [['è'], ['vive'], ['insegna']], hint: 'essere / vivere / insegnare', explain: 'È di Reggio Emilia, vive a Bologna e insegna in una scuola elementare（她是雷焦艾米利亚人，住在博洛尼亚，在一所小学教书）。' },
-        { q: `<img class="expr-face" src="${PERSON_VERONICA}" alt="Veronica"> ___ sposata e ___ due figli, un maschio e una femmina.`, a: [['è'], ['ha']], hint: 'essere / avere', explain: 'È sposata e ha due figli（她已婚，有两个孩子，一男一女）。' },
-        { q: `<img class="expr-face" src="${PERSON_VERONICA}" alt="Veronica"> Nel tempo libero ___ molto, ___ appassionata di libri e ___ molti soldi nelle librerie.`, a: [['legge'], ['è'], ['spende']], hint: 'leggere / essere / spendere', explain: 'Legge molto, è appassionata di libri e spende molti soldi nelle librerie（她常读书，酷爱书籍，在书店花很多钱）。' },
-        { q: `<img class="expr-face" src="${PERSON_VERONICA}" alt="Veronica"> Qualche volta ___ di scrivere un libro per bambini, ma ora non ___ molto tempo.`, a: [['pensa'], ['ha']], hint: 'pensare / avere', explain: 'Pensa di scrivere un libro per bambini, ma ora non ha molto tempo（她想写一本童书，但现在没什么时间）。' },
-        { q: `<img class="expr-face" src="${PERSON_CATERINA}" alt="Caterina"> <b>Caterina</b>：Si ___ Caterina Cassu, ___ 28 anni.`, a: [['chiama'], ['ha']], hint: 'si chiamare / avere', explain: 'Si chiama… e ha 28 anni（她叫卡特琳娜，28 岁）。' },
-        { q: `<img class="expr-face" src="${PERSON_CATERINA}" alt="Caterina"> ___ sarda e ___ a Nuoro, dove ___ in una società informatica come designer grafico.`, a: [['è'], ['vive'], ['lavora']], hint: 'essere / vivere / lavorare', explain: 'È sarda, vive a Nuoro e lavora in una società informatica（她是撒丁人，住在努奥罗，在一家信息技术公司做平面设计师）。' },
-        { q: `<img class="expr-face" src="${PERSON_CATERINA}" alt="Caterina"> ___ un lavoro molto creativo e quando non ___ idee, ___ la macchina e ___ lungo la costa.`, a: [['è'], ['ha'], ['prende'], ['gira']], hint: 'essere / avere / prendere / girare', explain: 'È un lavoro creativo; quando non ha idee, prende la macchina e gira lungo la costa（工作很有创意；没灵感时她就开车沿海岸转转）。' },
-        { q: `<img class="expr-face" src="${PERSON_CATERINA}" alt="Caterina"> Non ___ sposata né fidanzata. ___ volentieri e ___ sempre nuove persone.`, a: [['è'], ['viaggia'], ['conosce']], hint: 'essere / viaggiare / conoscere', explain: 'Non è sposata né fidanzata; viaggia volentieri e conosce sempre nuove persone（她未婚未订婚，乐于旅行，总认识新人）。' }
+        { q: `<b>Andrea</b>：Si ___ Andrea Fiorini e ___ 26 anni.`, a: [['chiama'], ['ha']], hint: 'si chiamare / avere', explain: 'Si chiama… e ha 26 anni（他叫安德烈亚，26 岁）。' },
+        { q: `<b>Andrea</b>：___ di Milano e ___ in centro, dove ___ in un’agenzia turistica.`, a: [['è'], ['abita'], ['lavora']], hint: 'essere / abitare / lavorare', explain: 'È di Milano, abita in centro e lavora in un’agenzia turistica（他是米兰人，住在市中心，在一家旅行社工作）。' },
+        { q: `<b>Andrea</b>：Di solito ___ a lavorare alle 9:00 e ___ alle 5:00.`, a: [['comincia'], ['finisce']], hint: 'cominciare / finire', explain: 'Comincia alle 9:00 e finisce alle 5:00（他通常 9 点开始工作，5 点结束）。' },
+        { q: `<b>Andrea</b>：___ a tennis con un amico tre volte alla settimana.`, a: [['gioca']], hint: 'giocare → lui', explain: 'Gioca a tennis（他每周和朋友打三次网球）。' },
+        { q: `<b>Andrea</b>：Non ___ fidanzato perché ___ rimanere libero e indipendente.`, a: [['è'], ['preferisce']], hint: 'essere / preferire', explain: 'Non è fidanzato e preferisce rimanere libero（他没有订婚，更喜欢保持自由独立）。' },
+        { q: `<b>Andrea</b>：___ molti amici e una vita molto attiva. La sera ___ spesso.`, a: [['ha'], ['esce']], hint: 'avere / uscire', explain: 'Ha molti amici e la sera esce spesso（他朋友很多，晚上常外出）。' },
+        { q: `<b>Veronica</b>：Si ___ Veronica Biaggi e ___ 49 anni.`, a: [['chiama'], ['ha']], hint: 'si chiamare / avere', explain: 'Si chiama… e ha 49 anni（她叫维罗妮卡，49 岁）。' },
+        { q: `<b>Veronica</b>：___ di Reggio Emilia, ma ___ a Bologna dove ___ in una scuola elementare.`, a: [['è'], ['vive'], ['insegna']], hint: 'essere / vivere / insegnare', explain: 'È di Reggio Emilia, vive a Bologna e insegna in una scuola elementare（她是雷焦艾米利亚人，住在博洛尼亚，在一所小学教书）。' },
+        { q: `<b>Veronica</b>：___ sposata e ___ due figli, un maschio e una femmina.`, a: [['è'], ['ha']], hint: 'essere / avere', explain: 'È sposata e ha due figli（她已婚，有两个孩子，一男一女）。' },
+        { q: `<b>Veronica</b>：Nel tempo libero ___ molto, ___ appassionata di libri e ___ molti soldi nelle librerie.`, a: [['legge'], ['è'], ['spende']], hint: 'leggere / essere / spendere', explain: 'Legge molto, è appassionata di libri e spende molti soldi nelle librerie（她常读书，酷爱书籍，在书店花很多钱）。' },
+        { q: `<b>Veronica</b>：Qualche volta ___ di scrivere un libro per bambini, ma ora non ___ molto tempo.`, a: [['pensa'], ['ha']], hint: 'pensare / avere', explain: 'Pensa di scrivere un libro per bambini, ma ora non ha molto tempo（她想写一本童书，但现在没什么时间）。' },
+        { q: `<b>Caterina</b>：Si ___ Caterina Cassu, ___ 28 anni.`, a: [['chiama'], ['ha']], hint: 'si chiamare / avere', explain: 'Si chiama… e ha 28 anni（她叫卡特琳娜，28 岁）。' },
+        { q: `<b>Caterina</b>：___ sarda e ___ a Nuoro, dove ___ in una società informatica come designer grafico.`, a: [['è'], ['vive'], ['lavora']], hint: 'essere / vivere / lavorare', explain: 'È sarda, vive a Nuoro e lavora in una società informatica（她是撒丁人，住在努奥罗，在一家信息技术公司做平面设计师）。' },
+        { q: `<b>Caterina</b>：___ un lavoro molto creativo e quando non ___ idee, ___ la macchina e ___ lungo la costa.`, a: [['è'], ['ha'], ['prende'], ['gira']], hint: 'essere / avere / prendere / girare', explain: 'È un lavoro creativo; quando non ha idee, prende la macchina e gira lungo la costa（工作很有创意；没灵感时她就开车沿海岸转转）。' },
+        { q: `<b>Caterina</b>：Non ___ sposata né fidanzata. ___ volentieri e ___ sempre nuove persone.`, a: [['è'], ['viaggia'], ['conosce']], hint: 'essere / viaggiare / conoscere', explain: 'Non è sposata né fidanzata; viaggia volentieri e conosce sempre nuove persone（她未婚未订婚，乐于旅行，总认识新人）。' }
       ]
     }
   ],

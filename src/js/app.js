@@ -823,7 +823,7 @@
     const tag = { choice: ['check-circle', '选择'], fill: ['pen', '填空'], order: ['layers', '组句'], match: ['layers', '配对'], chain: ['sparkles', '闯关'] }[ex.type] || ['pen', '练习'];
     const total = exTotal(ex);
     return `<div class="ex-head"><span class="ex-tag">${ico(tag[0])}${tag[1]}</span><div><h3>${esc(ex.title)}</h3></div></div>
-      <p class="ex-instruction">${ex.instruction}</p>`;
+      <div class="ex-instruction">${ex.instruction}</div>`;
   }
   function exScoreText(rec, total) {
     return rec ? `最佳：<b>${Math.min(total, rec.best || 0)}</b> / ${total}` : `共 ${total} 题 · 尚未作答`;
@@ -1893,10 +1893,11 @@
   function buildSearchIndex() {
     if (searchIndexCache) return searchIndexCache;
     const idx = [];
+    const plainInstr = s => stripHTML(String(s || '').replace(/data:image\/[a-z]+;base64,[^"'\s)]+/gi, ''));
     UNITS.forEach(u => {
       idx.push({
         kind: 'unit', id: u.id, title: `第 ${u.id} 单元 · ${u.titleIt} · ${u.titleZh}`, sub: u.tagline,
-        hay: norm(['第' + u.id + '单元', u.titleIt, u.titleZh, u.tagline, LEVELS[u.level].zh, LEVELS[u.level].it, ...u.objectives, ...u.ruleSections.map(s => s.title + ' ' + (s.it || '') + ' ' + s.blocks.map(b => b.html || b.text || (b.head || []).join(' ') + ' ' + (b.rows || []).map(r => r.join(' ')).join(' ') + ' ' + (b.items || []).map(x => typeof x === 'string' ? x : (x.it || '') + ' ' + (x.zh || '')).join(' ')).join(' ')).join(' '), ...u.quiz.map(q => stripHTML(q.q) + ' ' + (q.options || []).join(' ') + ' ' + (q.explain || '')), u.tip ? (u.tip.title || '') + ' ' + (u.tip.text || '') : '', ...u.exercises.map(ex => ex.title + ' ' + ex.instruction)].join(' '))
+        hay: norm(['第' + u.id + '单元', u.titleIt, u.titleZh, u.tagline, LEVELS[u.level].zh, LEVELS[u.level].it, ...u.objectives, ...u.ruleSections.map(s => s.title + ' ' + (s.it || '') + ' ' + s.blocks.map(b => b.html || b.text || (b.head || []).join(' ') + ' ' + (b.rows || []).map(r => r.join(' ')).join(' ') + ' ' + (b.items || []).map(x => typeof x === 'string' ? x : (x.it || '') + ' ' + (x.zh || '')).join(' ')).join(' ')).join(' '), ...u.quiz.map(q => stripHTML(q.q) + ' ' + (q.options || []).join(' ') + ' ' + (q.explain || '')), u.tip ? (u.tip.title || '') + ' ' + (u.tip.text || '') : '', ...u.exercises.map(ex => ex.title + ' ' + plainInstr(ex.instruction))].join(' '))
       });
     });
     AUDIO.forEach(t => {
