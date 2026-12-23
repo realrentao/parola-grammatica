@@ -134,9 +134,7 @@ const hashFiles = [
   'assets/css/app.css', 'assets/css/fonts.css',
   'assets/js/core.js', 'assets/js/units-a1.js', 'assets/js/units-a2.js',
   'assets/js/units-b1.js', 'assets/js/units-b2.js', 'assets/js/audio-data.js',
-  'assets/img/expr1.png', 'assets/img/expr2.png', 'assets/img/expr3.png',
-  'assets/img/expr4.png', 'assets/img/expr5.png', 'assets/img/expr6.png',
-  'assets/img/expr7.png', 'assets/img/expr8.png', 'assets/img/expr9.png'
+  ...fs.readdirSync(path.join(OUT, 'img')).sort().map(f => 'assets/img/' + f)
 ];
 const h = crypto.createHash('sha1');
 for (const f of hashFiles) h.update(fs.readFileSync(path.join(ROOT, f)));
