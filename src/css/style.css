@@ -517,6 +517,8 @@ svg { display: block; }
 @media (max-width: 420px) { .dialog-pic { margin: 0 8px 6px 0; } .dialog-pic img { width: 80px; height: 80px; } }
 .crossword-pic { margin: 0 0 12px 0; }
 .crossword-pic img { display: block; max-width: 100%; width: 420px; height: auto; border: 1px solid var(--line-strong); border-radius: 12px; background: #fff; }
+.obj-pic { display: inline-block; width: 60px; height: 46px; object-fit: contain; vertical-align: middle; margin: 0 8px 2px 0; border: 1px solid var(--line-strong); border-radius: 10px; background: #fff; }
+@media (max-width: 420px) { .obj-pic { width: 50px; height: 40px; margin-right: 6px; } }
 .q-body { margin-top: 10px; padding-left: 32px; }
 .blank {
   display: inline-block; min-width: 96px; width: auto; max-width: 100%; height: 34px; padding: 0 9px; margin: 0 2px;
